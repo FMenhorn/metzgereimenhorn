@@ -11,9 +11,10 @@ Thema aufgeteilt. Inhalte zentral in `src/_data/` (JSON).
 
 - **Hosting/Deploy:** **Netlify** (Build aus dem Git-Repo, `netlify.toml`). Code liegt
   auf **GitHub** (`FMenhorn/metzgereimenhorn`, Branch `main`) — Netlify baut & deployt
-  bei jedem Push (Netlify-Anbindung noch einzurichten).
-- **CMS (geplant, noch nicht eingebaut):** **Decap CMS** unter `/admin` mit Netlify
-  Identity + Git Gateway — damit der Inhaber Angebote/Texte ohne Code pflegt.
+  bei jedem Push.
+- **CMS:** **Decap CMS** unter `/admin` (`src/admin/config.yml`), Backend `github`,
+  Login per GitHub über Netlifys OAuth-Provider (kein Identity/Git Gateway — Git Gateway
+  ist deprecated). Pflegbar: `offers.json`, `site.json`. Jede Speicherung = Commit auf `main`.
   → Plan & nächste Schritte in **`BUILD_PLAN.md`**.
 
 ## Projektstruktur
@@ -28,10 +29,13 @@ src/
     nav.json          ← Navigationspunkte
     values.json       ← Werte-Leiste (Startseite)
     slides.json       ← Slider-Platzhalter
-  _includes/base.njk  ← gemeinsames Layout: <head>, Header (navy), Footer
+  _includes/base.njk  ← gemeinsames Layout: <head>, Header (navy), Footer;
+                         bettet site.hours als window.SITE_HOURS ein
+  admin/              ← Decap CMS (index.html + config.yml), 1:1 nach /admin kopiert
   assets/
     css/main.css      ← globale Tokens/Reset (--accent); restl. Styles inline
-    js/main.js        ← Slider (Crossfade) + Live-Öffnungsstatus
+    js/main.js        ← Slider (Crossfade), Mobil-Menü, Live-Öffnungsstatus
+                         (aus window.SITE_HOURS; Feld `days` 0=So…6=Sa)
   robots.txt
   index.njk           ← Startseite: Slider/Hero (Angebote-Karte), Werte-Leiste
                          (verlinkt zu Unterseiten), Öffnungszeiten — bewusst schlank,
@@ -71,8 +75,9 @@ Volle Liste in `docs/DESIGN.md`.
 - Inhalte zentral in `src/_data/*.json` halten — nicht ins Markup duplizieren.
 
 ## Offene TODOs
-- **Netlify** mit dem GitHub-Repo verbinden.
-- **Decap CMS** unter `/admin` einrichten (Config + Netlify Identity/Git Gateway).
+- **GitHub-OAuth-Provider in Netlify** eintragen (einmalig, siehe `BUILD_PLAN.md` Schritt 6),
+  sonst funktioniert der CMS-Login nicht.
+- **Wochenangebote** in `offers.json` sind veraltet (Juni 2026) — Inhaber pflegt per CMS.
 - **Echte Fotos** (Querformat, hochauflösend) — Slider + Bild-Flächen sind Platzhalter.
 - **Texte** für Partyservice und Über uns (vom Inhaber, nicht erfinden).
 - **Impressum & Datenschutz** — aktuell Platzhalter/Entwurf; echte Daten/Generator nötig.

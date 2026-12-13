@@ -9,15 +9,18 @@ für den Inhaber ohne Code editierbar (CMS). Code auf **GitHub**, Build & Hostin
 - **GitHub** — Repo = Single Source of Truth.
 - **Netlify** — baut bei jedem Push (`npm run build` → `_site/`) und deployt automatisch;
   HTTPS, Custom Domain, Rollbacks, Deploy-Previews inklusive.
-- **Decap CMS** (`/admin`) — Editor-Oberfläche; Auth & Commits über **Netlify Identity +
-  Git Gateway** (kein OAuth-Proxy nötig — genau dafür wurde Netlify gewählt).
+- **Decap CMS** (`/admin`) — Editor-Oberfläche; Login per **GitHub** über Netlifys
+  eingebauten **OAuth-Provider** (Backend `github`). Jede Speicherung = Commit auf `main`.
+  Bewusst **nicht** Netlify Identity + Git Gateway: Git Gateway ist laut Netlify-Doku
+  deprecated („new Git Gateway configurations are not recommended", Stand Sep 2026).
+  Voraussetzung: Editoren brauchen einen GitHub-Account mit Push-Rechten aufs Repo.
 - **Styling:** Inline an den Komponenten (aus der Design-Vorlage), global nur Reset +
   `--accent` in `src/assets/css/main.css`. (Tailwind bewusst nicht eingesetzt, um die
   pixelgenaue Vorlage 1:1 zu erhalten.)
 
 ### Warum Netlify (statt S3 + CloudFront)
-Decap braucht zum Login + Commit ein Backend. Netlify Identity + Git Gateway liefern das
-out-of-the-box, plus Build & Deploy on Push und Formulare. Auf reinem S3 müsste man einen
+Decap braucht zum Login + Commit einen OAuth-Endpunkt. Netlify liefert den
+out-of-the-box (OAuth-Provider für GitHub), plus Build & Deploy on Push und Formulare. Auf reinem S3 müsste man einen
 eigenen OAuth-Proxy (Lambda/Worker), eine CI-Pipeline und CloudFront/HTTPS selbst bauen —
 mehr Wartung ohne echten Mehrwert für eine Brochure-Site dieser Größe.
 
@@ -33,19 +36,21 @@ mehr Wartung ohne echten Mehrwert für eine Brochure-Site dieser Größe.
   das alte Design-Component-Laufzeitframework.
 - Build verifiziert (`npm run build` → 7 Seiten in `_site/`).
 
-### ▢ Als Nächstes — Repo & Deploy
-1. ✅ Git-Repo angelegt und nach GitHub gepusht (`FMenhorn/metzgereimenhorn`, Branch `main`).
-2. Netlify-Site mit dem GitHub-Repo verbinden (Build `npm run build`, Publish `_site`).
-   `netlify.toml` ist bereits hinterlegt.
+### ✅ Repo & Deploy
+1. Git-Repo auf GitHub (`FMenhorn/metzgereimenhorn`, Branch `main`).
+2. Netlify mit dem Repo verbunden (Build `npm run build`, Publish `_site`, via `netlify.toml`).
 
-### ▢ Als Nächstes — Decap CMS
-3. `admin/index.html` + `admin/config.yml` anlegen; `eleventyConfig.addPassthroughCopy("admin")`
-   in `.eleventy.js` wieder aktivieren (steht dort auskommentiert).
-4. Netlify **Identity** aktivieren + **Git Gateway** einschalten; Editor (Inhaber) einladen.
-5. Collections in `config.yml` auf die `_data`-Dateien mappen:
-   - `offers.json` (Zeitraum + Artikel-Liste) — wöchentliches Update durch den Inhaber.
-   - `site.json` (Öffnungszeiten, Kontakt).
-   - optional `values.json`, Texte für `ueber-uns`/`partyservice`.
+### Decap CMS
+3. ✅ `src/admin/index.html` + `src/admin/config.yml` angelegt, per Passthrough nach `/admin`
+   kopiert (in `.eleventy.js` vom Template-Rendering ausgenommen); `/admin/` in robots.txt gesperrt.
+4. ✅ Collections: `offers.json` (Wochenangebote) und `site.json` (Öffnungszeiten, Kontakt).
+5. ✅ Live-Öffnungsstatus liest die Zeiten aus `site.json` (`window.SITE_HOURS` im Layout;
+   Feld `days` = Wochentage 0–6 je Zeile) — CMS-Änderungen wirken also auch auf den Status.
+6. ▢ **Einmalig manuell:** GitHub-OAuth-App anlegen (Callback-URL
+   `https://api.netlify.com/auth/done`) und in Netlify unter *Project configuration →
+   Security → OAuth → Install Provider → GitHub* Client-ID/Secret eintragen.
+7. ▢ Optional später: `values.json` (Top-Level-Array — für Decap in ein Objekt umbauen),
+   Texte für `ueber-uns`/`partyservice`, Bild-Uploads (`src/assets/images/uploads`).
 
 ## Seiten
 - **index** — bewusst schlank: Slider/Hero mit Angebote-Karte (Top 4 aus `offers.json`),

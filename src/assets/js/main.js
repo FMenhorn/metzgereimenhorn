@@ -45,10 +45,17 @@
     var now = new Date();
     var day = now.getDay();                       // 0 = So, 1 = Mo, ...
     var m = now.getHours() * 60 + now.getMinutes();
+    // Zeiten kommen aus src/_data/site.json (window.SITE_HOURS, im Layout eingebettet).
+    // Format je Zeitspanne z. B. "7.00 – 13.00 Uhr"; Zeilen ohne Uhrzeit = geschlossen.
     var intervals = [];
-    if (day === 1) intervals = [[420, 780]];                  // Mo 7–13
-    else if (day >= 2 && day <= 5) intervals = [[420, 780], [900, 1080]]; // Di–Fr 7–13, 15–18
-    else if (day === 6) intervals = [[420, 720]];             // Sa 7–12
+    (window.SITE_HOURS || []).forEach(function (row) {
+      var days = (row.days || []).map(Number);
+      if (days.indexOf(day) === -1) return;
+      (row.times || []).forEach(function (t) {
+        var r = /(\d{1,2})[.:](\d{2})\s*[–-]\s*(\d{1,2})[.:](\d{2})/.exec(t);
+        if (r) intervals.push([+r[1] * 60 + +r[2], +r[3] * 60 + +r[4]]);
+      });
+    });
     var open = intervals.some(function (iv) { return m >= iv[0] && m < iv[1]; });
     els.forEach(function (el) {
       var text = el.querySelector('[data-openstatus-text]');

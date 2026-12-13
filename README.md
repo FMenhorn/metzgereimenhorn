@@ -7,8 +7,9 @@ Wochenangeboten, Über uns, Angebote, Partyservice, Kontakt, Impressum, Datensch
 ## Technik
 - **[Eleventy (11ty) v3](https://www.11ty.dev/)** — Static-Site-Generator, Nunjucks-Templates
 - Kein JS-Framework; kleines Vanilla-JS für Slider, Mobil-Menü und Live-Öffnungsstatus
-- Hosting: **Netlify** (Build bei jedem Push auf `main`) — Anbindung in Vorbereitung
-- CMS (geplant): **Decap CMS** unter `/admin`, damit Inhalte ohne Code gepflegt werden können
+- Hosting: **Netlify** (Build bei jedem Push auf `main`)
+- CMS: **Decap CMS** unter `/admin` — Login mit GitHub, Angebote und Öffnungszeiten/Kontakt
+  ohne Code pflegen; jede Speicherung löst einen neuen Build aus
 
 ## Lokal starten
 Voraussetzung: Node.js 20+
@@ -31,13 +32,16 @@ Alle Inhalte liegen zentral als JSON in `src/_data/`:
 | `values.json` | Werte-Leiste auf der Startseite |
 | `slides.json` | Slider (aktuell Platzhalter, echte Fotos folgen) |
 
-Datei ändern → speichern → `npm run dev` lädt neu. Nach dem Push baut Netlify die Live-Site.
+Am einfachsten über **`/admin`** auf der Live-Site (Angebote, Öffnungszeiten, Kontakt).
+Alternativ Datei direkt ändern → `npm run dev` lädt neu; nach dem Push baut Netlify die Live-Site.
+Der „Jetzt geöffnet"-Status wird aus den Öffnungszeiten in `site.json` berechnet.
 
 ## Projektstruktur
 ```
 src/
   _data/            Inhalte (JSON)
   _includes/        gemeinsames Layout (base.njk: Head, Header, Footer)
+  admin/            Decap CMS (Oberfläche + config.yml)
   assets/           CSS, JS, Bilder
   *.njk             eine Datei pro Seite (z. B. kontakt.njk → /kontakt/)
 docs/DESIGN.md      vollständige Design-Spezifikation (Farben, Typo, Maße)
@@ -49,5 +53,5 @@ netlify.toml        Netlify-Build-Konfiguration
 ```
 
 ## Status / offene Punkte
-Siehe [`BUILD_PLAN.md`](BUILD_PLAN.md). Kurz: Netlify verbinden, Decap CMS einrichten,
+Siehe [`BUILD_PLAN.md`](BUILD_PLAN.md). Kurz: GitHub-Login für das CMS in Netlify aktivieren,
 echte Fotos, Texte für Über uns/Partyservice, echte Angaben für Impressum & Datenschutz.

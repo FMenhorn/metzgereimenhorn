@@ -1,0 +1,82 @@
+# Decap CMS — Inhaltspflege unter /admin
+# Login: GitHub (über Netlifys OAuth-Provider, kein Git Gateway/Identity).
+# Jede Speicherung = ein Commit auf main → Netlify baut die Site neu.
+backend:
+  name: github
+  repo: FMenhorn/metzgereimenhorn
+  branch: main
+  commit_messages:
+    update: "CMS: {{collection}} „{{slug}}“ aktualisiert"
+
+locale: de
+site_url: /
+display_url: /
+media_folder: src/assets/images/uploads
+public_folder: /assets/images/uploads
+
+collections:
+  - name: inhalte
+    label: Inhalte
+    editor:
+      preview: false
+    files:
+      - name: offers
+        label: Angebote der Woche
+        file: src/_data/offers.json
+        fields:
+          - { name: range, label: "Zeitraum (z. B. 15.12. – 20.12.2026)", widget: string }
+          - { name: note, label: Hinweis, widget: string, default: "Solange der Vorrat reicht" }
+          - { name: unit, label: "Preis-Einheit", widget: string, default: "100 g" }
+          - name: items
+            label: Artikel
+            label_singular: Artikel
+            widget: list
+            summary: "{{fields.name}} — {{fields.price}}"
+            hint: "Die ersten 4 Artikel erscheinen auch auf der Startseite."
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: desc, label: Beschreibung, widget: string, required: false }
+              - { name: price, label: "Preis (z. B. 1,55 €)", widget: string }
+
+      - name: site
+        label: Öffnungszeiten & Kontakt
+        file: src/_data/site.json
+        fields:
+          - name: hours
+            label: Öffnungszeiten
+            label_singular: Zeile
+            widget: list
+            summary: "{{fields.day}}"
+            fields:
+              - { name: day, label: "Tag(e), wie angezeigt (z. B. Dienstag – Freitag)", widget: string }
+              - name: times
+                label: "Zeiten (je Zeile eine Spanne, z. B. 7.00 – 13.00 Uhr; oder „geschlossen“)"
+                widget: list
+                field: { name: time, label: Zeit, widget: string }
+              - name: days
+                label: "Wochentage für die Anzeige „Jetzt geöffnet“"
+                widget: select
+                multiple: true
+                options:
+                  - { label: Montag, value: 1 }
+                  - { label: Dienstag, value: 2 }
+                  - { label: Mittwoch, value: 3 }
+                  - { label: Donnerstag, value: 4 }
+                  - { label: Freitag, value: 5 }
+                  - { label: Samstag, value: 6 }
+                  - { label: Sonntag, value: 0 }
+          - { name: phone, label: "Telefon (Anzeige)", widget: string }
+          - { name: phoneTel, label: "Telefon für Anruf-Link (+49…, ohne Leerzeichen)", widget: string }
+          - { name: fax, label: Fax, widget: string }
+          - { name: email, label: E-Mail, widget: string }
+          - name: address
+            label: Adresse
+            widget: object
+            fields:
+              - { name: street, label: Straße, widget: string }
+              - { name: zip, label: PLZ, widget: string }
+              - { name: city, label: Ort, widget: string }
+          - { name: name, label: "Name (voll)", widget: string }
+          - { name: shortName, label: "Name (kurz)", widget: string }
+          - { name: city, label: Ort, widget: string }
+          - { name: eyebrow, label: "Zeile über der Startseiten-Überschrift", widget: string }
