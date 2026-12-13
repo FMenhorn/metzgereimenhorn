@@ -34,6 +34,9 @@ Alle Inhalte liegen zentral als JSON in `src/_data/`:
 | `awards.json` | Prämierungen (Über uns) |
 | `partyservice.json` | Speisen-Listen Partyservice |
 
+**Theken-Spiel** unter `/spiel/` („Darf's a bissel mehr sei?“): `src/spiel.njk`,
+`src/assets/js/spiel.js` (Logik, Pixelgrafik, Töne, fränkische Sprüche), `src/assets/css/spiel.css`.
+
 Am einfachsten über **`/admin`** auf der Live-Site (Angebote, Öffnungszeiten, Kontakt,
 Prämierungen, Partyservice-Speisen).
 Alternativ Datei direkt ändern → `npm run dev` lädt neu; nach dem Push baut Netlify die Live-Site.

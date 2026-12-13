@@ -12,6 +12,7 @@
   <link rel="preload" href="/assets/fonts/hanken-grotesk-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/fonts.css">
   <link rel="stylesheet" href="/assets/css/main.css">
+  {% if pageCss %}<link rel="stylesheet" href="{{ pageCss }}">{% endif %}
 </head>
 <body>
 <div id="top" style="font-family:'Hanken Grotesk',system-ui,sans-serif;color:#1c1b18;background:#f5efe6">
@@ -57,6 +58,7 @@
         <a href="/angebote/" style="text-decoration:none;color:rgba(243,238,226,.78)">Angebote</a>
         <a href="/partyservice/" style="text-decoration:none;color:rgba(243,238,226,.78)">Partyservice</a>
         <a href="/kontakt/" style="text-decoration:none;color:rgba(243,238,226,.78)">Kontakt</a>
+        <a href="/spiel/" style="text-decoration:none;color:rgba(243,238,226,.78)">Spiel</a>
         <a href="/impressum/" style="text-decoration:none;color:rgba(243,238,226,.78)">Impressum</a>
         <a href="/datenschutz/" style="text-decoration:none;color:rgba(243,238,226,.78)">Datenschutz</a>
       </nav>
@@ -67,5 +69,6 @@
 </div>
 <script>window.SITE_HOURS = {{ site.hours | dump | safe }};</script>
 <script src="/assets/js/main.js" defer></script>
+{% if pageJs %}<script src="{{ pageJs }}" defer></script>{% endif %}
 </body>
 </html>

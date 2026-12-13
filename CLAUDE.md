@@ -51,6 +51,13 @@ src/
                          keine vollen Teaser-Wiederholungen der Unterseiten
   ueber-uns.njk · angebote.njk · partyservice.njk · kontakt.njk
   impressum.njk · datenschutz.njk · 404.njk (→ /404.html, von Netlify genutzt)
+  spiel.njk           ← Theken-Spiel „Darf's a bissel mehr sei?“ (/spiel/): Canvas 320×200 im
+                         Pixel-Look, Logik assets/js/spiel.js, Styles assets/css/spiel.css,
+                         Pixel-Schrift fonts/press-start-2p-latin.woff2 (OFL). Modi: „theke“
+                         (Metzger, halten/loslassen) + Bonus „kunde“ (Ja/Na-Fragen, Geldbeutel).
+                         Dialog-Zeilen fränkisch (Objekt `L`, `TYPES`). Highscore/Ton im
+                         localStorage (in Datenschutz erwähnt). Seiten können per Front Matter
+                         `pageCss`/`pageJs` eigene Dateien laden.
 ```
 Pretty-URLs: `ueber-uns.njk` → `/ueber-uns/`. Aktive Nav wird via `page.url` hervorgehoben.
 
