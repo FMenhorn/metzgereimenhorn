@@ -92,7 +92,8 @@ Volle Liste in `docs/DESIGN.md`.
   Langtexte stehen im Markup, Listen in `_data/`. Prämierungen enden 2015 — ggf. ergänzen.
 - **Impressum & Datenschutz** — Pflichtangaben von der alten Site übernommen (Steuer-Nr. in
   `site.json`); Haftungsausschluss bewusst entfernt (nicht vorgeschrieben), Google-Analytics-Teil
-  entfällt (nicht genutzt). Datenschutzerklärung enthält Abschnitte zu Hosting (Netlify,
+  entfällt (nicht genutzt). Datenschutzerklärung ist auf diese Site zugeschnitten (keine
+  eRecht24-Bausteine/Quellverweis mehr) und enthält Abschnitte zu Hosting (Netlify,
   DPF/SCC, Art. 6 Abs. 1 lit. f), „keine Cookies/Tracking, Fonts lokal" und Betroffenenrechte
   (Aufsicht: BayLDA Ansbach). Bei neuen Diensten/Einbindungen (Karte, Formular, Analytics)
   die Datenschutzerklärung anpassen; vor Go-live rechtlich prüfen lassen.
