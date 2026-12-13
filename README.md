@@ -27,7 +27,7 @@ Alle Inhalte liegen zentral als JSON in `src/_data/`:
 | Datei | Inhalt |
 |---|---|
 | `site.json` | Name, Adresse, Telefon/Fax/E-Mail, Öffnungszeiten |
-| `offers.json` | Wochenangebote (Zeitraum + Artikel) — Startseite **und** `/angebote/` |
+| `offers.json` | Wochenangebote (Zeitraum, „gültig bis“, Artikel) — Startseite **und** `/angebote/`; nach Ablauf erscheint „Neue Angebote folgen in Kürze“ |
 | `nav.json` | Navigation |
 | `values.json` | Werte-Leiste auf der Startseite |
 | `slides.json` | Slider (Fotos der alten Site, übergangsweise) |

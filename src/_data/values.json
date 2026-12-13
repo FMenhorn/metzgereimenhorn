@@ -1,22 +1,22 @@
 [
   {
     "title": "Originalrezepte",
-    "text": "Seit Generationen unverändert weitergegeben und bewahrt.",
-    "href": "/angebote/"
+    "text": "Rezepturen von Friedrich Menhorn senior — überliefert und bis ins Detail verfeinert.",
+    "href": "/ueber-uns/#produktion"
   },
   {
     "title": "Eigene Produktion",
-    "text": "Wurst, Braten und Spezialitäten täglich frisch im Haus.",
+    "text": "Den Großteil unserer Wurstwaren stellen wir in der eigenen Wurstküche her.",
     "href": "/ueber-uns/#produktion"
   },
   {
     "title": "Partyservice",
-    "text": "Catering und Buffets für Feiern jeder Größe.",
+    "text": "Warme Speisen, kalte Platten und Buffets für Ihr Fest.",
     "href": "/partyservice/"
   },
   {
     "title": "Ausgezeichnet",
-    "text": "Prämierte Qualität aus dem Metzgerhandwerk.",
+    "text": "Prämiert bei der Qualitätsprüfung des bayerischen Fleischerverbands.",
     "href": "/ueber-uns/#praemierungen"
   }
 ]

@@ -25,6 +25,7 @@ collections:
         file: src/_data/offers.json
         fields:
           - { name: range, label: "Zeitraum (z. B. 15.12. – 20.12.2026)", widget: string }
+          - { name: validUntil, label: "Gültig bis (danach blendet die Website die Angebote aus)", widget: datetime, format: "YYYY-MM-DD", date_format: "DD.MM.YYYY", time_format: false, picker_utc: true }
           - { name: note, label: Hinweis, widget: string, default: "Solange der Vorrat reicht" }
           - { name: unit, label: "Preis-Einheit", widget: string, default: "100 g" }
           - name: items

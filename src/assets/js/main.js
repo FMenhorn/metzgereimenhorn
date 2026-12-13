@@ -67,3 +67,16 @@
   update();
   setInterval(update, 60000);
 })();
+
+// Wochenangebote nach Ablauf (offers.validUntil, JJJJ-MM-TT) ausblenden
+(function () {
+  var el = document.querySelector('[data-valid-until]');
+  if (!el) return;
+  var until = el.getAttribute('data-valid-until');
+  if (!/^\d{4}-\d{2}-\d{2}/.test(until)) return;
+  var now = new Date();
+  var today = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+  if (today <= until.slice(0, 10)) return;
+  document.querySelectorAll('[data-offers-current]').forEach(function (e) { e.hidden = true; e.style.display = 'none'; });
+  document.querySelectorAll('[data-offers-expired]').forEach(function (e) { e.hidden = false; });
+})();

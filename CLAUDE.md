@@ -25,7 +25,9 @@ package.json          ← Scripts: dev / build / clean
 src/
   _data/              ← Inhalte (Single Source of Truth)
     site.json         ← Name, Adresse, Tel/Fax/E-Mail, Öffnungszeiten
-    offers.json       ← Wochenangebote (Zeitraum + Artikel) — speist Startseite + /angebote
+    offers.json       ← Wochenangebote (Zeitraum, validUntil JJJJ-MM-TT, Artikel) — speist
+                         Startseite + /angebote; nach validUntil blendet main.js sie aus
+                         („Neue Angebote folgen in Kürze“)
     nav.json          ← Navigationspunkte
     values.json       ← Werte-Leiste (Startseite)
     slides.json       ← Slider-Platzhalter
@@ -43,7 +45,7 @@ src/
                          (verlinkt zu Unterseiten), Öffnungszeiten — bewusst schlank,
                          keine vollen Teaser-Wiederholungen der Unterseiten
   ueber-uns.njk · angebote.njk · partyservice.njk · kontakt.njk
-  impressum.njk · datenschutz.njk
+  impressum.njk · datenschutz.njk · 404.njk (→ /404.html, von Netlify genutzt)
 ```
 Pretty-URLs: `ueber-uns.njk` → `/ueber-uns/`. Aktive Nav wird via `page.url` hervorgehoben.
 
@@ -81,6 +83,8 @@ Volle Liste in `docs/DESIGN.md`.
   Ausnahme: das **Header-Hamburger-Menü** (≤ 900px) nutzt eine Media Query in
   `main.css` + kleinen Toggle in `main.js` (`.nav-toggle` / `.site-nav.is-open`).
 - Inhalte zentral in `src/_data/*.json` halten — nicht ins Markup duplizieren.
+- Werbe-Aussagen nur mit Beleg (alte Site/Inhaber) — z. B. kein „täglich frisch“, sondern
+  „zum Großteil in der eigenen Wurstküche hergestellt“.
 
 ## Offene TODOs
 - **GitHub-OAuth-Provider in Netlify** eintragen (einmalig, siehe `BUILD_PLAN.md` Schritt 6),
