@@ -83,7 +83,8 @@ Volle Liste in `docs/DESIGN.md`.
 - **GitHub-OAuth-Provider in Netlify** eintragen (einmalig, siehe `BUILD_PLAN.md` Schritt 6),
   sonst funktioniert der CMS-Login nicht.
 - **Wochenangebote** in `offers.json` sind veraltet (Juni 2026) — Inhaber pflegt per CMS.
-- **Echte Fotos** (Querformat, hochauflösend) — Slider + Bild-Flächen sind Platzhalter.
+- **Hochauflösende Fotos** — Slider, Über uns und Partyservice nutzen übergangsweise die kleinen
+  Fotos der alten Site (`src/assets/images/alte-website/`); Kontakt-Karte ist noch Platzhalter.
 - Texte Über uns/Partyservice sind von der alten Site übernommen (nur Tippfehler korrigiert);
   Langtexte stehen im Markup, Listen in `_data/`. Prämierungen enden 2015 — ggf. ergänzen.
 - **Impressum & Datenschutz** — Pflichtangaben von der alten Site übernommen (Steuer-Nr. in

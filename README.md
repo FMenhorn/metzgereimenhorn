@@ -30,7 +30,7 @@ Alle Inhalte liegen zentral als JSON in `src/_data/`:
 | `offers.json` | Wochenangebote (Zeitraum + Artikel) — Startseite **und** `/angebote/` |
 | `nav.json` | Navigation |
 | `values.json` | Werte-Leiste auf der Startseite |
-| `slides.json` | Slider (aktuell Platzhalter, echte Fotos folgen) |
+| `slides.json` | Slider (Fotos der alten Site, übergangsweise) |
 | `awards.json` | Prämierungen (Über uns) |
 | `partyservice.json` | Speisen-Listen Partyservice |
 
@@ -56,7 +56,6 @@ netlify.toml        Netlify-Build-Konfiguration
 ```
 
 ## Status / offene Punkte
-Siehe [`BUILD_PLAN.md`](BUILD_PLAN.md). Kurz: GitHub-Login für das CMS in Netlify aktivieren,
-echte Fotos, Impressum/Datenschutz vor Go-live gegenlesen.
+Siehe [`BUILD_PLAN.md`](BUILD_PLAN.md). Kurz: hochauflösende Fotos, Impressum/Datenschutz vor Go-live gegenlesen.
 
 Schriften sind selbst gehostet (`src/assets/fonts/`) — keine Verbindung zu Google Fonts.

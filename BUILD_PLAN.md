@@ -79,7 +79,7 @@ npm run build     # Build → _site/
 Deploy: Push nach GitHub → Netlify baut & veröffentlicht automatisch.
 
 ## Offene Punkte (vom Inhaber)
-- Echte, hochauflösende Fotos (Querformat) für Slider und Bild-Flächen.
+- Hochauflösende Fotos (Querformat) — übergangsweise Fotos der alten Site eingebunden.
 - ✅ Texte für Partyservice und Über uns von der alten Site übernommen (Listen im CMS pflegbar).
 - ✅ Impressum & Datenschutz von der alten Site übernommen (ohne Google Analytics).
 - ✅ Datenschutzerklärung um Hosting (Netlify), Cookies/Fonts und Betroffenenrechte ergänzt.

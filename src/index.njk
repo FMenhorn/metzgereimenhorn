@@ -8,8 +8,8 @@ description: "Wurst- und Fleischspezialitäten nach Originalrezepten, täglich f
 <section style="background:#0f2547;color:#f3eee2;overflow:hidden">
   <div style="position:relative;width:100%;height:clamp(220px,24vw,380px);overflow:hidden;background:#0a1730">
     {% for s in slides %}
-    <div data-slide style="position:absolute;inset:0;transition:opacity 1.2s ease;opacity:{% if loop.first %}1{% else %}0{% endif %};background-color:{{ s.tone }};background-image:radial-gradient(120% 150% at 30% 18%, rgba(255,255,255,.10), rgba(0,0,0,.18));display:flex;align-items:center;justify-content:center">
-      <span style="font-family:ui-monospace,monospace;font-size:13px;letter-spacing:.06em;color:rgba(255,255,255,.5)">[ Foto: {{ s.label }} ]</span>
+    <div data-slide style="position:absolute;inset:0;transition:opacity 1.2s ease;opacity:{% if loop.first %}1{% else %}0{% endif %};background-color:{{ s.tone }};{% if s.image %}background-image:url('{{ s.image }}');background-size:cover;background-position:center{% else %}background-image:radial-gradient(120% 150% at 30% 18%, rgba(255,255,255,.10), rgba(0,0,0,.18)){% endif %};display:flex;align-items:center;justify-content:center"{% if s.image %} role="img" aria-label="{{ s.label }}"{% endif %}>
+      {% if not s.image %}<span style="font-family:ui-monospace,monospace;font-size:13px;letter-spacing:.06em;color:rgba(255,255,255,.5)">[ Foto: {{ s.label }} ]</span>{% endif %}
     </div>
     {% endfor %}
     <div style="position:absolute;left:0;right:0;bottom:0;height:76px;background:linear-gradient(0deg,rgba(8,16,34,.62),rgba(8,16,34,0))"></div>

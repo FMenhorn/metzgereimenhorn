@@ -1,6 +1,22 @@
 [
-  { "label": "Verkaufstheke", "tone": "#1d3d62" },
-  { "label": "Unser Laden", "tone": "#22484f" },
-  { "label": "Wurst-Spezialitäten", "tone": "#3a2f4e" },
-  { "label": "Käse & Feines", "tone": "#244063" }
+  {
+    "label": "Verkaufstheke",
+    "tone": "#1d3d62",
+    "image": "/assets/images/alte-website/slider-theke.jpg"
+  },
+  {
+    "label": "Unser Laden",
+    "tone": "#22484f",
+    "image": "/assets/images/alte-website/slider-haus.jpg"
+  },
+  {
+    "label": "Wurst-Spezialitäten",
+    "tone": "#3a2f4e",
+    "image": "/assets/images/alte-website/slider-wurst.jpg"
+  },
+  {
+    "label": "Käse & Feines",
+    "tone": "#244063",
+    "image": "/assets/images/alte-website/slider-kaese.jpg"
+  }
 ]

@@ -10,7 +10,12 @@ erreichbar (z. B. `src/assets/images/theke.jpg` → `/assets/images/theke.jpg`).
 - Kleine Bildflächen (Über uns, Partyservice): ca. **1200 px** breit.
 - Dateinamen klein, ohne Leer-/Sonderzeichen (z. B. `wurst-spezialitaeten.jpg`).
 
-## Benötigte Fotos (ersetzen die aktuellen Platzhalter)
+## Übergangsweise: Fotos der alten Website
+`alte-website/` enthält die Fotos von metzgerei-menhorn.de (Slider 960×220, sonst 800×600).
+Eingebunden in Slider (`slides.json` → `image`), Über uns (3 Bilder) und Partyservice
+(Header + Galerie). Für scharfe Darstellung später durch hochauflösende Fotos ersetzen.
+
+## Benötigte Fotos (ersetzen die Übergangs-Fotos bzw. Platzhalter)
 | Platzhalter / Ort                         | Quelle im Code                  |
 |-------------------------------------------|---------------------------------|
 | Slider: Verkaufstheke, Laden, Wurst, Käse | `src/_data/slides.json`         |
