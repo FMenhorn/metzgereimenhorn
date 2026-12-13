@@ -102,7 +102,7 @@
     perfect: ['Bassd scho!', "Wie g’molt!", 'Des is fei genau!', 'Respekt, Meister!'],
     accept: ['Freilich!', 'Bassd scho, nimm i mit!', 'Gern, is ja bald Sonndooch!', 'No freilich, her damit!'],
     reject: ["Na! Des is fei z’viel!", "I hab {g} Gramm g’sacht!", "Etz übertreibst’s aber!"],
-    underS: ['A weng wenig … bassd scho.', 'Hm, a bissla mehr hätt’s sei derfn.'],
+    underS: ['A weng weng … bassd scho.', 'Hm, a bissla mehr hätt’s sei derfn.'],
     underB: ['Des is ja gar nix!', "Etz schneid halt g’scheit!"],
     leave: ["Etz langt’s mer!", 'I geh zum Bäck!', 'Des dauert mer zu lang!'],
     radla: 'Do, a Radla für di!',
