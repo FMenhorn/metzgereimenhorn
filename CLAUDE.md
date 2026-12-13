@@ -24,13 +24,14 @@ netlify.toml          ← Netlify-Build (npm run build → _site)
 package.json          ← Scripts: dev / build / clean
 src/
   _data/              ← Inhalte (Single Source of Truth)
-    site.json         ← Name, Adresse, Tel/Fax/E-Mail, Öffnungszeiten
+    site.json         ← Name, Adresse, Tel/Fax/E-Mail, Steuer-Nr., Öffnungszeiten,
+                         Karten-URLs (OSM-Embed, Google-Maps-Link)
     offers.json       ← Wochenangebote (Zeitraum, validUntil JJJJ-MM-TT, Artikel) — speist
                          Startseite + /angebote; nach validUntil blendet main.js sie aus
                          („Neue Angebote folgen in Kürze“)
     nav.json          ← Navigationspunkte
     values.json       ← Werte-Leiste (Startseite)
-    slides.json       ← Slider-Platzhalter
+    slides.json       ← Slider (label, tone, image)
     awards.json       ← Prämierungen (Über uns, #praemierungen)
     partyservice.json ← Speisen-Listen (Haupt, Beilagen, Salate, Desserts)
   _includes/base.njk  ← gemeinsames Layout: <head>, Header (navy), Footer;
@@ -38,9 +39,13 @@ src/
   admin/              ← Decap CMS (index.html + config.yml), 1:1 nach /admin kopiert
   assets/
     css/main.css      ← globale Tokens/Reset (--accent); restl. Styles inline
+    css/fonts.css     ← @font-face für die selbst gehosteten Schriften
+    fonts/            ← Newsreader + Hanken Grotesk (woff2, latin/latin-ext)
+    images/           ← Logo; alte-website/ = Übergangsfotos der alten Site
     js/main.js        ← Slider (Crossfade), Mobil-Menü, Live-Öffnungsstatus
-                         (aus window.SITE_HOURS; Feld `days` 0=So…6=Sa)
-  robots.txt
+                         (aus window.SITE_HOURS; Feld `days` 0=So…6=Sa), Ausblenden
+                         abgelaufener Angebote (data-valid-until)
+  robots.txt          ← /admin/ gesperrt
   index.njk           ← Startseite: Slider/Hero (Angebote-Karte), Werte-Leiste
                          (verlinkt zu Unterseiten), Öffnungszeiten — bewusst schlank,
                          keine vollen Teaser-Wiederholungen der Unterseiten
@@ -56,6 +61,7 @@ npm run dev      # lokaler Server mit Live-Reload → _site/
 npm run build    # Produktions-Build nach _site/
 ```
 Deploy läuft über Netlify automatisch beim Git-Push (kein manueller Upload).
+**Vor Code-Änderungen `git pull`** — der Inhaber committet über das CMS direkt auf `main`.
 
 ## Referenzdateien (Vorlage, nicht mehr ausgeliefert)
 - `source/Metzgerei Menhorn.dc.html` — ursprüngliche „Design Component"-Vorlage
@@ -87,13 +93,15 @@ Volle Liste in `docs/DESIGN.md`.
   „zum Großteil in der eigenen Wurstküche hergestellt“.
 
 ## Offene TODOs
-- **GitHub-OAuth-Provider in Netlify** eintragen (einmalig, siehe `BUILD_PLAN.md` Schritt 6),
-  sonst funktioniert der CMS-Login nicht.
-- **Wochenangebote** in `offers.json` sind veraltet (Juni 2026) — Inhaber pflegt per CMS.
+- **Wochenangebote** pflegt der Inhaber per CMS (inkl. „Gültig bis“); bis dahin zeigt die Site
+  „Neue Angebote folgen in Kürze“.
+- **Domain-Umzug** auf `metzgerei-menhorn.de` (siehe `BUILD_PLAN.md`): DNS nur für die Website
+  ändern, **MX/TXT (E-Mail) nicht anfassen**; danach Sitemap, OG-Tags, LocalBusiness-Daten.
 - **Hochauflösende Fotos** — Slider, Über uns und Partyservice nutzen übergangsweise die kleinen
   Fotos der alten Site (`src/assets/images/alte-website/`); Kontakt-Karte: OpenStreetMap.
-- Texte Über uns/Partyservice sind von der alten Site übernommen (nur Tippfehler korrigiert);
-  Langtexte stehen im Markup, Listen in `_data/`. Prämierungen enden 2015 — ggf. ergänzen.
+- Texte Über uns/Partyservice stammen von der alten Site, mit dem Inhaber abgeglichen
+  (Viehhändler/Abholung entfernt, Prämierungen bis 2015 — nichts zu ergänzen). Langtexte im
+  Markup, Listen in `_data/`.
 - **Impressum & Datenschutz** — Pflichtangaben von der alten Site übernommen (Steuer-Nr. in
   `site.json`); Haftungsausschluss bewusst entfernt (nicht vorgeschrieben), Google-Analytics-Teil
   entfällt (nicht genutzt). Datenschutzerklärung ist auf diese Site zugeschnitten (keine

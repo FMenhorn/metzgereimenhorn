@@ -29,12 +29,12 @@ mehr Wartung ohne echten Mehrwert für eine Brochure-Site dieser Größe.
 - Eleventy-Projekt aufgesetzt (`package.json`, `.eleventy.js`, `netlify.toml`).
 - Gemeinsames Layout `src/_includes/base.njk` (Header navy + Footer), aktive Nav via `page.url`.
 - Inhalte zentralisiert in `src/_data/`: `site.json`, `offers.json`, `nav.json`,
-  `values.json`, `slides.json`.
+  `values.json`, `slides.json`, `awards.json`, `partyservice.json`.
 - Sieben Seiten gebaut: `index`, `ueber-uns`, `angebote`, `partyservice`, `kontakt`,
-  `impressum`, `datenschutz`.
+  `impressum`, `datenschutz` — plus eigene `404`-Seite.
 - Slider + Live-Öffnungsstatus als kleines Vanilla-JS (`src/assets/js/main.js`), ersetzt
   das alte Design-Component-Laufzeitframework.
-- Build verifiziert (`npm run build` → 7 Seiten in `_site/`).
+- Schriften selbst gehostet (keine Google-Fonts-Verbindung).
 
 ### ✅ Repo & Deploy
 1. Git-Repo auf GitHub (`FMenhorn/metzgereimenhorn`, Branch `main`).
@@ -43,12 +43,12 @@ mehr Wartung ohne echten Mehrwert für eine Brochure-Site dieser Größe.
 ### Decap CMS
 3. ✅ `src/admin/index.html` + `src/admin/config.yml` angelegt, per Passthrough nach `/admin`
    kopiert (in `.eleventy.js` vom Template-Rendering ausgenommen); `/admin/` in robots.txt gesperrt.
-4. ✅ Collections: `offers.json` (Wochenangebote) und `site.json` (Öffnungszeiten, Kontakt).
+4. ✅ Collections: `offers.json` (Wochenangebote inkl. „Gültig bis“), `site.json` (Öffnungszeiten,
+   Kontakt, Steuer-Nr., Karten-URLs), `awards.json` (Prämierungen), `partyservice.json` (Speisen).
 5. ✅ Live-Öffnungsstatus liest die Zeiten aus `site.json` (`window.SITE_HOURS` im Layout;
    Feld `days` = Wochentage 0–6 je Zeile) — CMS-Änderungen wirken also auch auf den Status.
-6. ▢ **Einmalig manuell:** GitHub-OAuth-App anlegen (Callback-URL
-   `https://api.netlify.com/auth/done`) und in Netlify unter *Project configuration →
-   Security → OAuth → Install Provider → GitHub* Client-ID/Secret eintragen.
+6. ✅ GitHub-OAuth-App angelegt (Callback-URL `https://api.netlify.com/auth/done`) und in
+   Netlify unter *Project configuration → Security → OAuth → GitHub* eingetragen. Login funktioniert.
 7. ▢ Optional später: `values.json` (Top-Level-Array — für Decap in ein Objekt umbauen),
    Langtexte für `ueber-uns`/`partyservice` (stehen im Markup), Bild-Uploads (`src/assets/images/uploads`).
 
@@ -56,13 +56,15 @@ mehr Wartung ohne echten Mehrwert für eine Brochure-Site dieser Größe.
 - **index** — bewusst schlank: Slider/Hero mit Angebote-Karte (Top 4 aus `offers.json`),
   Werte-Leiste (jede Kachel verlinkt auf eine Unterseite), Öffnungszeiten. Keine vollen
   Wiederholungen der Unterseiten-Inhalte (Über uns / Partyservice / Kontakt nur via Links).
-- **ueber-uns** — Geschichte, Produktion, Laden, Prämierungen (`awards.json`); Texte von der alten Site, Fotos noch Platzhalter.
+- **ueber-uns** — Geschichte, Produktion, Laden, Prämierungen (`awards.json`); Texte von der alten Site (mit Inhaber abgeglichen), Übergangsfotos der alten Site.
 - **angebote** — vollständige Wochenangebote aus `offers.json` (gleiche Quelle wie Teaser).
 - **partyservice** — Intro, Speisen-Listen (`partyservice.json`), Platten/Buffet, Service, Anfrage-CTA; Texte von der alten Site.
 - **kontakt** — Adresse (Am Mühlbach 8, 91725 Ehingen), Tel/Fax/E-Mail, Öffnungszeiten,
   OpenStreetMap-Karte (direkt sichtbar) + Link „Route in Google Maps planen“. Optional Kontaktformular (Netlify Forms).
-- **impressum** + **datenschutz** — rechtlich Pflicht in DE. Aktuell Entwurf/Platzhalter;
-  echte Daten bzw. Generator/Anwalt verwenden — nichts erfinden.
+- **impressum** — nur Pflichtangaben nach § 5 DDG (Daten von der alten Site, Steuer-Nr.).
+- **datenschutz** — auf diese Site zugeschnitten: Verantwortlich, Hosting (Netlify), Cookies/Fonts,
+  OpenStreetMap, Betroffenenrechte. Vor Go-live rechtlich gegenlesen lassen.
+- **404** — eigene deutsche Fehlerseite (`/404.html`).
 
 ## Inhalte zentral (Single Source of Truth)
 - `offers.json` speist Startseiten-Teaser **und** `/angebote`.
@@ -78,9 +80,21 @@ npm run build     # Build → _site/
 ```
 Deploy: Push nach GitHub → Netlify baut & veröffentlicht automatisch.
 
+## Domain-Umzug (wenn fertig)
+1. Netlify → Domain management → `metzgerei-menhorn.de` (+ `www`) hinzufügen.
+2. Beim Domain-Anbieter: `A @ → 75.2.60.5` (Wert aus dem Netlify-Dashboard prüfen),
+   `CNAME www → <site>.netlify.app`; alte A/AAAA-Einträge entfernen, Weiterleitungen aus.
+   **MX- und TXT-Einträge (E-Mail) nicht ändern.**
+3. HTTPS (Let's Encrypt) in Netlify prüfen, Primary Domain setzen.
+4. Danach: Sitemap, Open-Graph-Tags (Link-Vorschau), LocalBusiness-Strukturdaten mit
+   absoluter Domain ergänzen.
+
 ## Offene Punkte (vom Inhaber)
 - Hochauflösende Fotos (Querformat) — übergangsweise Fotos der alten Site eingebunden.
 - ✅ Texte für Partyservice und Über uns von der alten Site übernommen (Listen im CMS pflegbar).
 - ✅ Impressum & Datenschutz von der alten Site übernommen (ohne Google Analytics).
 - ✅ Datenschutzerklärung um Hosting (Netlify), Cookies/Fonts und Betroffenenrechte ergänzt.
   ▢ Vor Go-live rechtlich gegenlesen lassen (z. B. eRecht24-Generator zum Abgleich).
+  ▢ DPF-Zertifizierung von Netlify nach dem 17.12.2026 erneut prüfen
+    (https://www.dataprivacyframework.gov/list).
+- ▢ Neue Wochenangebote im CMS eintragen.

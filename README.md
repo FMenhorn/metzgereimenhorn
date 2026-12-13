@@ -8,8 +8,8 @@ Wochenangeboten, Über uns, Angebote, Partyservice, Kontakt, Impressum, Datensch
 - **[Eleventy (11ty) v3](https://www.11ty.dev/)** — Static-Site-Generator, Nunjucks-Templates
 - Kein JS-Framework; kleines Vanilla-JS für Slider, Mobil-Menü und Live-Öffnungsstatus
 - Hosting: **Netlify** (Build bei jedem Push auf `main`)
-- CMS: **Decap CMS** unter `/admin` — Login mit GitHub, Angebote und Öffnungszeiten/Kontakt
-  ohne Code pflegen; jede Speicherung löst einen neuen Build aus
+- CMS: **Decap CMS** unter `/admin` — Login mit GitHub; Angebote, Öffnungszeiten/Kontakt,
+  Prämierungen und Partyservice-Speisen ohne Code pflegen; jede Speicherung löst einen neuen Build aus
 
 ## Lokal starten
 Voraussetzung: Node.js 20+
@@ -56,6 +56,7 @@ netlify.toml        Netlify-Build-Konfiguration
 ```
 
 ## Status / offene Punkte
-Siehe [`BUILD_PLAN.md`](BUILD_PLAN.md). Kurz: hochauflösende Fotos, Impressum/Datenschutz vor Go-live gegenlesen.
+Siehe [`BUILD_PLAN.md`](BUILD_PLAN.md). Kurz: neue Wochenangebote, hochauflösende Fotos, Impressum/Datenschutz gegenlesen, dann
+Domain-Umzug auf `metzgerei-menhorn.de`.
 
 Schriften sind selbst gehostet (`src/assets/fonts/`) — keine Verbindung zu Google Fonts.

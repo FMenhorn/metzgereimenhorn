@@ -16,12 +16,11 @@ Eingebunden in Slider (`slides.json` → `image`), Über uns (3 Bilder) und Part
 (Header + Galerie). Für scharfe Darstellung später durch hochauflösende Fotos ersetzen.
 
 ## Benötigte Fotos (ersetzen die Übergangs-Fotos bzw. Platzhalter)
-| Platzhalter / Ort                         | Quelle im Code                  |
-|-------------------------------------------|---------------------------------|
-| Slider: Verkaufstheke, Laden, Wurst, Käse | `src/_data/slides.json`         |
-| Über uns: Familie / Produktion            | `src/ueber-uns.njk`, `index.njk`|
-| Partyservice: Buffet / Platten            | `src/partyservice.njk`          |
-| Kontakt: Karte / Standort                 | `src/kontakt.njk`               |
+| Ort                                        | Quelle im Code                         |
+|--------------------------------------------|----------------------------------------|
+| Slider: Verkaufstheke, Laden, Wurst, Käse  | `src/_data/slides.json` (Feld `image`) |
+| Über uns: Geschichte, Produktion, Laden    | `src/ueber-uns.njk` (`<img src=…>`)    |
+| Partyservice: Header + Galerie (5 Bilder)  | `src/partyservice.njk`                 |
 
-Zum Einbinden: Bild hier ablegen und im jeweiligen Template/JSON den Platzhalter
-durch das Bild ersetzen (z. B. `background-image: url('/assets/images/...')`).
+Zum Austauschen: neues Bild hier ablegen und den Pfad im jeweiligen Template/JSON anpassen.
+(Die Kontakt-Karte ist eine eingebettete OpenStreetMap-Karte, kein Foto.)
