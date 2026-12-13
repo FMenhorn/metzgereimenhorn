@@ -54,6 +54,6 @@ netlify.toml        Netlify-Build-Konfiguration
 
 ## Status / offene Punkte
 Siehe [`BUILD_PLAN.md`](BUILD_PLAN.md). Kurz: GitHub-Login für das CMS in Netlify aktivieren,
-echte Fotos, Texte für Über uns/Partyservice, Datenschutzerklärung um Hosting ergänzen.
+echte Fotos, Texte für Über uns/Partyservice, Impressum/Datenschutz vor Go-live gegenlesen.
 
 Schriften sind selbst gehostet (`src/assets/fonts/`) — keine Verbindung zu Google Fonts.

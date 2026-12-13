@@ -82,4 +82,5 @@ Deploy: Push nach GitHub → Netlify baut & veröffentlicht automatisch.
 - Echte, hochauflösende Fotos (Querformat) für Slider und Bild-Flächen.
 - Texte für Partyservice und Über uns.
 - ✅ Impressum & Datenschutz von der alten Site übernommen (ohne Google Analytics).
-  ▢ Datenschutzerklärung um Hosting (Netlify) ergänzen — per Generator, vor Go-live.
+- ✅ Datenschutzerklärung um Hosting (Netlify), Cookies/Fonts und Betroffenenrechte ergänzt.
+  ▢ Vor Go-live rechtlich gegenlesen lassen (z. B. eRecht24-Generator zum Abgleich).

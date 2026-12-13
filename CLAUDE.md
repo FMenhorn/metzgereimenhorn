@@ -85,6 +85,7 @@ Volle Liste in `docs/DESIGN.md`.
 - **Texte** für Partyservice und Über uns (vom Inhaber, nicht erfinden).
 - **Impressum & Datenschutz** — Pflichtangaben von der alten Site übernommen (Steuer-Nr. in
   `site.json`); Haftungsausschluss bewusst entfernt (nicht vorgeschrieben), Google-Analytics-Teil
-  entfällt (nicht genutzt). Datenschutzerklärung deckt
-  **Hosting bei Netlify** (Server-Logs) noch nicht ab → vor Go-live per Generator (z. B.
-  eRecht24) vervollständigen lassen.
+  entfällt (nicht genutzt). Datenschutzerklärung enthält Abschnitte zu Hosting (Netlify,
+  DPF/SCC, Art. 6 Abs. 1 lit. f), „keine Cookies/Tracking, Fonts lokal" und Betroffenenrechte
+  (Aufsicht: BayLDA Ansbach). Bei neuen Diensten/Einbindungen (Karte, Formular, Analytics)
+  die Datenschutzerklärung anpassen; vor Go-live rechtlich prüfen lassen.
