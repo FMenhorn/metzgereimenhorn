@@ -68,9 +68,10 @@ Akzent `--accent: #2f6bff` · Navy `#0f2547`/`#13315c`/`#0a1f3d` · Creme `#f5ef
 Cyan-Eyebrow `#7fd0ec` · Fonts: **Newsreader** (Display/Serif) + **Hanken Grotesk** (UI) —
 **selbst gehostet** (`src/assets/fonts/`, `assets/css/fonts.css`, nur latin/latin-ext), kein
 Google-Fonts-CDN (Datenschutz). Keine externen Requests auf den öffentlichen Seiten einbauen,
-ohne die Datenschutzerklärung anzupassen. Einzige Ausnahme: Google Maps auf `/kontakt/` als
-**Zwei-Klick-Lösung** (`[data-map-load]` in `main.js`, URLs `mapEmbedUrl`/`mapUrl` in `site.json`;
-Abschnitt „Google Maps“ in der Datenschutzerklärung).
+ohne die Datenschutzerklärung anzupassen. Einzige Ausnahme: **OpenStreetMap-iframe** auf `/kontakt/`
+(direkt sichtbar, keine Cookies; `mapEmbedUrl`/`mapLargeUrl` in `site.json`, Abschnitt „OpenStreetMap“
+in der Datenschutzerklärung). Google Maps nur als einfacher Link (`mapUrl`) — **nicht** einbetten
+(bräuchte Einwilligung/Consent-Banner).
 Volle Liste in `docs/DESIGN.md`.
 
 ## Konventionen
@@ -86,7 +87,7 @@ Volle Liste in `docs/DESIGN.md`.
   sonst funktioniert der CMS-Login nicht.
 - **Wochenangebote** in `offers.json` sind veraltet (Juni 2026) — Inhaber pflegt per CMS.
 - **Hochauflösende Fotos** — Slider, Über uns und Partyservice nutzen übergangsweise die kleinen
-  Fotos der alten Site (`src/assets/images/alte-website/`); Kontakt-Karte: Google Maps (Zwei-Klick).
+  Fotos der alten Site (`src/assets/images/alte-website/`); Kontakt-Karte: OpenStreetMap.
 - Texte Über uns/Partyservice sind von der alten Site übernommen (nur Tippfehler korrigiert);
   Langtexte stehen im Markup, Listen in `_data/`. Prämierungen enden 2015 — ggf. ergänzen.
 - **Impressum & Datenschutz** — Pflichtangaben von der alten Site übernommen (Steuer-Nr. in

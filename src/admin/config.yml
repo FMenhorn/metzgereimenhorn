@@ -70,8 +70,9 @@ collections:
           - { name: fax, label: Fax, widget: string }
           - { name: email, label: E-Mail, widget: string }
           - { name: taxNumber, label: "Steuernummer (Impressum)", widget: string }
-          - { name: mapUrl, label: "Google-Maps-Link (Kontakt)", widget: string }
-          - { name: mapEmbedUrl, label: "Google-Maps-Einbettungs-URL (src aus dem iframe-Code)", widget: string }
+          - { name: mapUrl, label: "Google-Maps-Link für Routenplanung (Kontakt)", widget: string }
+          - { name: mapEmbedUrl, label: "OpenStreetMap-Einbettungs-URL (Kontakt-Karte)", widget: string }
+          - { name: mapLargeUrl, label: "OpenStreetMap-Link „Größere Karte“", widget: string }
           - name: address
             label: Adresse
             widget: object

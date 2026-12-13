@@ -26,14 +26,14 @@ description: "Metzgerei Menhorn, Am Mühlbach 8, 91725 Ehingen. Öffnungszeiten,
         E-Mail: <a href="mailto:{{ site.email }}" style="text-decoration:none;color:var(--accent);font-weight:600">{{ site.email }}</a>
       </div>
     </div>
-    <div data-map style="position:relative;min-height:360px;border-radius:20px;overflow:hidden;background:repeating-linear-gradient(135deg,#e8dec9 0,#e8dec9 11px,#dfd3ba 11px,#dfd3ba 22px);border:1px solid #e3d8c2">
-      {# Zwei-Klick-Lösung: Google Maps wird erst nach Klick geladen (Datenschutz). #}
-      <div data-map-consent style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:28px;text-align:center">
-        <div style="font-family:'Newsreader',serif;font-size:22px;font-weight:600;color:#13315c">So finden Sie uns</div>
-        <div style="font-size:15px;color:#5a5448">{{ site.address.street }}, {{ site.address.zip }} {{ site.address.city }}</div>
-        <button type="button" data-map-load data-src="{{ site.mapEmbedUrl }}" style="font:inherit;cursor:pointer;border:0;background:var(--accent);color:#fff;font-weight:600;font-size:15.5px;padding:13px 24px;border-radius:999px">Karte laden</button>
-        <a href="{{ site.mapUrl }}" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600;font-size:15px;text-decoration:none">In Google Maps öffnen →</a>
-        <p style="max-width:42ch;margin:4px 0 0;font-size:12.5px;line-height:1.5;color:#7a715f">Beim Laden der Karte werden Daten (u. a. Ihre IP-Adresse) an Google übertragen. Mehr dazu in der <a href="/datenschutz/#google-maps" style="color:inherit">Datenschutzerklärung</a>.</p>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      {# OpenStreetMap direkt eingebettet (keine Cookies; in der Datenschutzerklärung erwähnt). #}
+      <div style="position:relative;min-height:380px;flex:1;border-radius:20px;overflow:hidden;border:1px solid #e3d8c2;background:#e8dec9">
+        <iframe src="{{ site.mapEmbedUrl }}" title="Karte: Standort der Metzgerei Menhorn, {{ site.address.street }}, {{ site.address.city }}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>
+      </div>
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 18px;font-size:15px">
+        <a href="{{ site.mapUrl }}" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600;text-decoration:none">Route in Google Maps planen →</a>
+        <a href="{{ site.mapLargeUrl }}" target="_blank" rel="noopener" style="color:#7a715f;text-decoration:none">Größere Karte anzeigen</a>
       </div>
     </div>
   </div>

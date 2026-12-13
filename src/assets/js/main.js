@@ -67,20 +67,3 @@
   update();
   setInterval(update, 60000);
 })();
-
-// Google Maps erst nach Klick laden (Zwei-Klick-Lösung, Datenschutz)
-(function () {
-  document.querySelectorAll('[data-map-load]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var box = btn.closest('[data-map]');
-      var iframe = document.createElement('iframe');
-      iframe.src = btn.getAttribute('data-src');
-      iframe.title = 'Karte: Standort der Metzgerei Menhorn';
-      iframe.setAttribute('allowfullscreen', '');
-      iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
-      iframe.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0';
-      box.innerHTML = '';
-      box.appendChild(iframe);
-    });
-  });
-})();
