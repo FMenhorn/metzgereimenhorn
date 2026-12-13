@@ -80,6 +80,21 @@
                 accept: 0.7, k: 2.2, pat: [9, 12], grams: [100, 150, 200, 250],
                 lines: ['Grüß Gott! I hätt gern {g} Gramm {p}.', 'Servus! {g} Gramm {p}, bitte.', 'Hallo! {g} Gramm {p}, wenn’s geht.'] }
   };
+  // Spezialgäste: selten, höchstens einmal pro Schicht, doppelte Punkte
+  var SPECIALS = {
+    pfarrer: { top: '#1d1d24', bottom: '#1d1d24', hair: '#9a9a9a', style: 'short', collar: true, special: true,
+               accept: 0.85, k: 1.5, pat: [12, 15], grams: [150, 200, 250], arrive: 'bell',
+               lines: ['Grüß Gott, mei Sohn! {g} Gramm {p} fürs Pfarrhaus.', 'Grüß Gott! {g} Gramm {p} für die Haushälterin.'],
+               perfect: ['Vergelt’s Gott!', 'Des is a Segen!'],
+               accept2: ['Vergelt’s Gott, nimm i mit!', 'Der Herrgott wird’s verzeihn!'],
+               reject: ['Maßhalten is a Tugend, mei Sohn!'] },
+    kapelle: { top: '#ffffff', bottom: '#6b4a2b', hair: '#3b2a1e', style: 'tracht', braces: true, trumpet: true, special: true,
+               accept: 0.95, k: 0.8, pat: [15, 18], grams: [2000], speed: 6, arrive: 'oompah',
+               lines: ['Servus! Mir san die Kerwa-Kapelle — 2 Kilo {p}!', 'Zwaa Kilo {p}! Mir ham an Mordshunger!'],
+               perfect: ['Bassd! Tätärätää!', 'Prost — des is a Musi!'],
+               accept2: ['Je mehr, desto lustiger!', 'Freilich, mir san zu acht!'],
+               reject: ['Na, so vill Musi hamma ned!'] }
+  };
   var PLAYER = { top: '#ffd23f', bottom: '#1d2f55', hair: '#3b2a1e', style: 'short', skin: '#f1c7a5' };
 
   var L = {
@@ -131,6 +146,8 @@
     step: function () { tone(180, 0.04, 'triangle', 0.03); },
     start: function () { [523, 659, 784, 1046].forEach(function (f, i) { tone(f, 0.12, 'square', 0.05, i * 0.1); }); },
     end: function () { [784, 659, 523, 659, 784, 1046].forEach(function (f, i) { tone(f, 0.14, 'square', 0.05, i * 0.12); }); },
+    bell: function () { [0, 0.28, 0.56].forEach(function (d) { tone(1568, 0.45, 'triangle', 0.07, d); tone(2349, 0.3, 'sine', 0.03, d); }); },
+    oompah: function () { [[147, 0], [440, 0.18], [110, 0.36], [440, 0.54], [147, 0.72], [587, 0.9]].forEach(function (n) { tone(n[0], 0.16, n[0] < 200 ? 'triangle' : 'square', 0.06, n[1]); }); },
     sad: function () { [392, 370, 349, 330].forEach(function (f, i) { tone(f, 0.18, 'triangle', 0.06, i * 0.16); }); }
   };
   function sfx(n) { if (!muted && SFX[n]) SFX[n](); }
@@ -219,7 +236,7 @@
     // Waage-Display (auf der Front)
     rect(126, 131, 42, 13, '#0b1a12');
     var g = st ? Math.round(st.weight) : 0;
-    text(('000' + g).slice(-3) + 'g', 129, 141, st && st.over ? '#ff7a70' : '#7cff9b');
+    text(g < 1000 ? ('000' + g).slice(-3) + 'g' : (g / 1000).toFixed(1).replace('.', ',') + 'kg', 129, 141, st && st.over ? '#ff7a70' : '#7cff9b');
   }
   function drawScale(st) {
     rect(140, 117, 12, 5, '#9aa6b5');
@@ -318,6 +335,9 @@
     rect(fx + h(2), fy - h(40), h(6), h(17), col(shade(o.top)));
     rect(fx + h(2), fy - h(24), h(6), h(4), skin);
     if (o.bag) { rect(fx + h(5), fy - h(22), h(9), h(8), col('#7a3b2e')); rect(fx + h(7), fy - h(25), h(5), h(3), col('#5a2a20')); }
+    if (o.braces) { rect(fx - bw / 2 + 3, fy - h(42), 2, h(24), col('#4a3220')); rect(fx + bw / 2 - 5, fy - h(42), 2, h(24), col('#4a3220')); rect(fx - bw / 2 + 3, fy - h(32), bw - 6, 2, col('#4a3220')); }
+    if (o.collar && !silhouette) rect(fx - 2, fy - h(42), 4, 2, '#ffffff');
+    if (o.trumpet && !silhouette) { rect(fx + h(6), fy - h(46), h(14), 2, '#e0b030'); rect(fx + h(18), fy - h(48), 3, 6, '#f2c94c'); rect(fx + h(10), fy - h(44), 2, h(20), '#e0b030'); }
     // Kopf
     var face = mood === 'angry' && !silhouette ? '#f08f7a' : skin;
     rect(fx - h(7), fy - h(56), h(14), h(14), face);
@@ -326,6 +346,7 @@
     if (o.style === 'bun') { rect(fx - h(8), fy - h(58), h(15), h(5), hc); rect(fx - h(11), fy - h(60), h(6), h(6), hc); rect(fx - h(8), fy - h(55), h(4), h(7), hc); }
     else if (o.style === 'hat') { rect(fx - h(10), fy - h(57), h(21), h(2), col('#4a3a2a')); rect(fx - h(7), fy - h(63), h(14), h(7), col('#5a4632')); rect(fx - h(7), fy - h(58), h(14), h(1), col('#2f6bff')); }
     else if (o.style === 'cap') { rect(fx - h(8), fy - h(60), h(15), h(5), col('#e8453c')); rect(fx + h(5), fy - h(57), h(7), h(2), col('#e8453c')); rect(fx - h(8), fy - h(56), h(4), h(4), hc); }
+    else if (o.style === 'tracht') { rect(fx - h(8), fy - h(56), h(4), h(4), hc); rect(fx - h(10), fy - h(57), h(21), h(2), col('#2e5a32')); rect(fx - h(6), fy - h(63), h(12), h(6), col('#2e5a32')); rect(fx - h(6), fy - h(58), h(12), 1, col('#c9a24a')); rect(fx - h(9), fy - h(70), 2, h(9), col('#f3eee2')); }
     else if (o.style === 'long') { rect(fx - h(8), fy - h(59), h(15), h(5), hc); rect(fx - h(9), fy - h(56), h(6), h(16), hc); }
     else { rect(fx - h(8), fy - h(59), h(15), h(4), hc); rect(fx - h(8), fy - h(56), h(4), h(5), hc); }
     if (silhouette) return;
@@ -432,14 +453,18 @@
     var pool = [];
     Object.keys(TYPES).forEach(function (k) { for (var i = 0; i < TYPES[k].w; i++) pool.push(k); });
     var key = pick(pool), ty = TYPES[key];
+    if (S && S.mode === 'theke' && S.served >= 2 && Math.random() < 0.14) {
+      var free = Object.keys(SPECIALS).filter(function (k) { return !S.specialsUsed[k]; });
+      if (free.length) { key = pick(free); ty = SPECIALS[key]; S.specialsUsed[key] = true; }
+    }
     var prod = pick(PRODUCTS);
     var o = Object.assign({}, ty, { key: key, skin: pick(SKIN) });
     return { o: o, prod: prod, target: pick(ty.grams), pat: rnd(ty.pat[0], ty.pat[1]), patMax: 0, x: -30, mood: 'neutral' };
   }
   function startTheke() {
     S = baseState('theke');
-    S.time = 60; S.combo = 0; S.served = 0; S.queue = [newCustomer(), newCustomer()];
-    S.stats = { perfect: 0, mehr: 0, nein: 0, left: 0, served: 0 };
+    S.time = 60; S.combo = 0; S.served = 0; S.rush = false; S.specialsUsed = {}; S.queue = [newCustomer(), newCustomer()];
+    S.stats = { perfect: 0, mehr: 0, nein: 0, left: 0, served: 0, special: 0 };
     nextCustomer();
     controls('slice');
     setHud(['Punkte', 'Zeit', 'Kombo'], [0, 60, '–']);
@@ -474,7 +499,7 @@
       S.combo++; S.stats.perfect++;
       var pts = Math.round(100 * (1 + 0.25 * (S.combo - 1)));
       award(pts, 'Perfekt! +' + pts);
-      c.mood = 'happy'; bubble(bubbleC, pick(L.perfect), 'bubble-good');
+      c.mood = 'happy'; bubble(bubbleC, pick(c.o.perfect || L.perfect), 'bubble-good');
       confetti(146, 104, 26); sfx('ding');
       react(2.6);
     } else if (r > 0.03) {
@@ -500,13 +525,13 @@
       var pts = Math.round((40 + (w - t) * 0.5) * (1 + 0.15 * (S.combo - 1)));
       award(pts, 'Umsatz! +' + pts);
       c.mood = 'happy'; S.butcherMood = 'happy';
-      bubble(bubbleC, pick(L.accept), 'bubble-good');
+      bubble(bubbleC, pick(c.o.accept2 || L.accept), 'bubble-good');
       hearts(c.x + 4, FLOOR - 70); sfx('coin');
     } else {
       S.combo = 0; S.stats.nein++;
       award(-25, '-25');
       c.mood = 'angry'; S.butcherMood = 'sad';
-      bubble(bubbleC, fmt(pick(L.reject), { g: t }), 'bubble-bad');
+      bubble(bubbleC, fmt(pick(c.o.reject || L.reject), { g: t }), 'bubble-bad');
       puffs(c.x + 4, FLOOR - 66); sfx('buzz'); shake();
     }
     react(2.8);
@@ -534,17 +559,31 @@
     }
   }
   function award(pts, label) {
+    var m = 1, tag = '';
+    if (pts > 0 && S.mode === 'theke') {
+      if (S.cust && S.cust.o.special) { m *= 2; tag += ' ×2'; }
+      if (S.rush) { m *= 1.5; tag += ' ×1,5'; }
+    }
+    if (m !== 1) { var np = Math.round(pts * m); label = label.replace(String(pts), String(np)) + tag; pts = np; }
     S.score = Math.max(0, S.score + pts);
     floatText(label, pts < 0);
   }
   function updateTheke(dt) {
     var c = S.cust;
     if (S.phase === 'enter' || S.phase === 'order' || S.phase === 'slicing') S.time = Math.max(0, S.time - dt);
+    if (!S.rush && S.time <= 15) {
+      S.rush = true; sfx('bell'); root.classList.add('is-rush');
+      if (S.phase !== 'ask') bubble(bubbleB, 'Glei is Feierabend — Endspurt!', 'bubble-butcher-ask');
+      floatText('Endspurt! Punkte ×1,5');
+    }
     S.pt += dt;
     if (S.phase === 'enter') {
-      c.x = Math.min(CUST_X, c.x + 120 * dt);
+      c.x = Math.min(CUST_X, c.x + (S.rush ? 240 : 120) * dt);
       if (Math.floor(S.pt * 7) !== Math.floor((S.pt - dt) * 7)) sfx('step');
-      if (c.x >= CUST_X) { S.phase = 'order'; S.pt = 0; bubble(bubbleC, fmt(pick(c.o.lines), { g: c.target, p: c.prod.name })); }
+      if (c.x >= CUST_X) {
+        S.phase = 'order'; S.pt = 0; bubble(bubbleC, fmt(pick(c.o.lines), { g: c.target, p: c.prod.name }));
+        if (c.o.special) { S.stats.special++; floatText('Spezialgast! Punkte ×2'); sfx(c.o.arrive); confetti(c.x, FLOOR - 60, 16); }
+      }
     } else if (S.phase === 'order') {
       c.pat -= dt;
       if (S.time <= 0) return finish();
@@ -556,14 +595,14 @@
       }
     } else if (S.phase === 'slicing') {
       S.holdT += dt;
-      var base = Math.min(120, 62 + S.served * 3);
+      var base = Math.min(120, 62 + S.served * 3) * (S.cust.o.speed || 1);
       var rate = base * (1 + 0.9 * S.holdT);
       S.weight += rate * dt;
       humSet(rate);
       S.over = S.weight > S.target * 1.03;
       S.nextSlice -= rate * dt;
       if (S.nextSlice <= 0) {
-        S.nextSlice += S.prod.block ? 22 : 14;
+        S.nextSlice += (S.prod.block ? 22 : 14) * (S.cust.o.speed || 1);
         fly(S.prod, 182, 104, 146, 108 - Math.min(S.stack, 13) * 2, 0.28, function () { if (S) S.stack++; });
         sfx('tick');
       }
@@ -573,7 +612,7 @@
     } else if (S.phase === 'react') {
       if (S.pt > S.reactDur) { S.phase = 'leave'; S.pt = 0; bubble(bubbleC, ''); bubble(bubbleB, ''); S.butcherMood = 'happy'; }
     } else if (S.phase === 'leave') {
-      c.x -= 150 * dt;
+      c.x -= (S.rush ? 300 : 150) * dt;
       if (c.x < -40) nextCustomer();
     }
     if (S.phase !== 'react' && S.phase !== 'ask' && S.phase !== 'leave') S.blade += (S.cutting ? 30 : 0) * dt;
@@ -706,7 +745,8 @@
   // ---------- Ende ----------
   function finish(broke) {
     if (!S || !S.running) return;
-    S.running = false; humStop();
+    S.running = false; humStop(); root.classList.remove('is-rush');
+    if (S.mode === 'theke') sfx('bell');
     if (S.mode === 'theke') hudV[1].textContent = '0';
     var mode = S.mode, score = S.score, stats = [], rank, kicker;
     if (mode === 'theke') {
@@ -717,6 +757,7 @@
       stats.push('„A weng mehr" verkauft: ' + S.stats.mehr);
       stats.push('„Na, z\'viel!": ' + S.stats.nein);
       if (S.stats.left) stats.push('Davongelaufen: ' + S.stats.left);
+      if (S.stats.special) stats.push('Spezialgäste: ' + S.stats.special);
     } else {
       var bonus = broke ? 0 : Math.round(Math.max(0, S.money) * 50);
       score += bonus; S.score = score;
@@ -747,6 +788,7 @@
   }
 
   function start(mode) {
+    root.classList.remove('is-rush');
     audio();
     parts.length = 0;
     showScreen('none');
@@ -760,6 +802,7 @@
   qa('[data-start]').forEach(function (b) { b.addEventListener('click', function () { start(b.getAttribute('data-start')); }); });
   q('[data-again]').addEventListener('click', function () { start(lastMode); });
   function toMenu() {
+    root.classList.remove('is-rush');
     humStop(); holdEnd();
     S = null; parts.length = 0; controls('slice'); setGauge(0, 100);
     bubble(bubbleC, ''); bubble(bubbleB, ''); floatEl.hidden = true;
@@ -806,7 +849,7 @@
   function draw(t) {
     drawRoom(t);
     // Warteschlange (Silhouetten)
-    if (S && S.mode === 'theke' && S.running) { drawPerson(14, FLOOR - 6, S.queue[1].o, t, 'neutral', false, true); drawPerson(34, FLOOR - 3, S.queue[0].o, t, 'neutral', false, true); }
+    if (S && S.mode === 'theke' && S.running) { if (S.rush) drawPerson(-4, FLOOR - 8, S.queue[1].o, t, 'neutral', false, true); drawPerson(14, FLOOR - 6, S.queue[1].o, t, 'neutral', false, true); drawPerson(34, FLOOR - 3, S.queue[0].o, t, 'neutral', false, true); }
     drawCounter(S);
     drawScale(S);
     drawSlicer(S || { blade: t * 0.3 }, t);

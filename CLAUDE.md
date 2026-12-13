@@ -55,6 +55,8 @@ src/
                          Pixel-Look, Logik assets/js/spiel.js, Styles assets/css/spiel.css,
                          Pixel-Schrift fonts/press-start-2p-latin.woff2 (OFL). Modi: „theke“
                          (Metzger, halten/loslassen) + Bonus „kunde“ (Ja/Na-Fragen, Geldbeutel).
+                         Theke: Endspurt in den letzten 15 s (×1,5), seltene Spezialgäste
+                         (`SPECIALS`: Pfarrer, Kerwa-Kapelle mit 2 kg, ×2). ✕/Esc = Menü.
                          Dialog-Zeilen fränkisch (Objekt `L`, `TYPES`). Highscore/Ton im
                          localStorage (in Datenschutz erwähnt). Seiten können per Front Matter
                          `pageCss`/`pageJs` eigene Dateien laden.

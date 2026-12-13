@@ -112,7 +112,7 @@
 .gauge-fill { position: absolute; left: 0; top: 4px; bottom: 4px; width: 0; background: var(--yellow); }
 .gauge-fill.over { background: var(--red); }
 .gauge-target { position: absolute; top: 0; bottom: 0; width: 3px; background: #fff; }
-.gauge-read { font-size: clamp(10px, 2vw, 14px); color: var(--yellow); white-space: nowrap; flex: 0 0 13.5em; text-align: right; } /* feste Breite: Balken springt nicht */
+.gauge-read { font-size: clamp(10px, 2vw, 14px); color: var(--yellow); white-space: nowrap; flex: 0 0 15em; text-align: right; } /* feste Breite: Balken springt nicht */
 .gauge-of { color: #7fd0ec; }
 
 /* Steuerung */
@@ -147,3 +147,9 @@
 .screen-brand span { font-family: 'Newsreader', Georgia, serif; font-size: clamp(14px, 2.4vw, 20px); line-height: 1.05; text-align: left; }
 .screen-brand b { font-weight: 600; }
 .screen-brand small { display: block; font-family: var(--px); font-size: 7px; color: #7fd0ec; margin-top: 4px; letter-spacing: .05em; }
+
+/* Endspurt (letzte 15 s): Zeitanzeige blinkt rot */
+.game.is-rush .hud-box:nth-child(2) { border-color: var(--red); animation: rush-blink .6s steps(2) infinite; }
+.game.is-rush .hud-box:nth-child(2) .hud-val { color: var(--red); }
+@keyframes rush-blink { 50% { background: #3a1420; } }
+@media (prefers-reduced-motion: reduce) { .game.is-rush .hud-box:nth-child(2) { animation: none; } }
