@@ -60,7 +60,7 @@ mehr Wartung ohne echten Mehrwert für eine Brochure-Site dieser Größe.
 - **angebote** — vollständige Wochenangebote aus `offers.json` (gleiche Quelle wie Teaser).
 - **partyservice** — Intro, Speisen-Listen (`partyservice.json`), Platten/Buffet, Service, Anfrage-CTA; Texte von der alten Site.
 - **kontakt** — Adresse (Am Mühlbach 8, 91725 Ehingen), Tel/Fax/E-Mail, Öffnungszeiten,
-  Karten-Platzhalter. Optional Kontaktformular (Netlify Forms).
+  Google-Maps-Karte (lädt erst nach Klick) + Link. Optional Kontaktformular (Netlify Forms).
 - **impressum** + **datenschutz** — rechtlich Pflicht in DE. Aktuell Entwurf/Platzhalter;
   echte Daten bzw. Generator/Anwalt verwenden — nichts erfinden.
 
