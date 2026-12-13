@@ -65,7 +65,7 @@ mehr Wartung ohne echten Mehrwert für eine Brochure-Site dieser Größe.
 - **datenschutz** — auf diese Site zugeschnitten: Verantwortlich, Hosting (Netlify), Cookies/Fonts,
   OpenStreetMap, Betroffenenrechte. Vor Go-live rechtlich gegenlesen lassen.
 - **404** — eigene deutsche Fehlerseite (`/404.html`).
-- **spiel** — Theken-Spiel „Darf's a bissel mehr sei?“: Hauptmodus „Hinter der Theke“ +
+- **spiel** — Theken-Spiel „Derf's a weng mehr sei?“: Hauptmodus „Hinter der Theke“ +
   Bonus „Vor der Theke“; Retro-Pixel-Look, 8-Bit-Töne, fränkische Sprüche, Highscore lokal.
 
 ## Inhalte zentral (Single Source of Truth)

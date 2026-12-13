@@ -51,7 +51,7 @@ src/
                          keine vollen Teaser-Wiederholungen der Unterseiten
   ueber-uns.njk · angebote.njk · partyservice.njk · kontakt.njk
   impressum.njk · datenschutz.njk · 404.njk (→ /404.html, von Netlify genutzt)
-  spiel.njk           ← Theken-Spiel „Darf's a bissel mehr sei?“ (/spiel/): Canvas 320×200 im
+  spiel.njk           ← Theken-Spiel „Derf's a weng mehr sei?“ (/spiel/): Canvas 320×200 im
                          Pixel-Look, Logik assets/js/spiel.js, Styles assets/css/spiel.css,
                          Pixel-Schrift fonts/press-start-2p-latin.woff2 (OFL). Modi: „theke“
                          (Metzger, halten/loslassen) + Bonus „kunde“ (Ja/Na-Fragen, Geldbeutel).

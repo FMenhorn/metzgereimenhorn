@@ -1,4 +1,4 @@
-/* Theken-Spiel „Darf's a bissel mehr sei?" — Retro-Pixel-Look in den Markenfarben.
+/* Theken-Spiel „Derf's a weng mehr sei?" — Retro-Pixel-Look in den Markenfarben.
    Nur auf /spiel/ geladen (pageCss). Pixel-Schrift selbst gehostet (OFL). */
 @font-face {
   font-family: 'Press Start 2P';
@@ -42,6 +42,9 @@
 .hud-label { font-size: 8px; color: #7fd0ec; letter-spacing: .05em; }
 .hud-val { font-size: clamp(12px, 2.4vw, 18px); color: var(--yellow); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .hud-sound { font: inherit; font-size: 18px; width: 48px; border-radius: 6px; border: 3px solid #2f6bff; background: #13315c; color: #fff; cursor: pointer; }
+.hud-btns { display: flex; gap: 8px; }
+.hud-quit { border-color: #e8453c; }
+.game:not([data-state="play"]) .hud-quit { display: none; }
 .hud-sound[aria-pressed="true"] { color: #6a7a96; text-decoration: line-through; }
 
 /* Bühne */
@@ -109,7 +112,7 @@
 .gauge-fill { position: absolute; left: 0; top: 4px; bottom: 4px; width: 0; background: var(--yellow); }
 .gauge-fill.over { background: var(--red); }
 .gauge-target { position: absolute; top: 0; bottom: 0; width: 3px; background: #fff; }
-.gauge-read { font-size: clamp(10px, 2vw, 14px); color: var(--yellow); white-space: nowrap; min-width: 9.5em; text-align: right; }
+.gauge-read { font-size: clamp(10px, 2vw, 14px); color: var(--yellow); white-space: nowrap; flex: 0 0 13.5em; text-align: right; } /* feste Breite: Balken springt nicht */
 .gauge-of { color: #7fd0ec; }
 
 /* Steuerung */
@@ -137,3 +140,10 @@
 @media (prefers-reduced-motion: reduce) {
   .game-stage.shake, .bubble, .float-text, .end-best.new { animation: none; }
 }
+
+/* Marke im Startbildschirm (Logo + Hausschrift) */
+.screen-brand { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 10px; color: #f3eee2; }
+.screen-brand img { height: clamp(28px, 5vw, 40px); width: auto; }
+.screen-brand span { font-family: 'Newsreader', Georgia, serif; font-size: clamp(14px, 2.4vw, 20px); line-height: 1.05; text-align: left; }
+.screen-brand b { font-weight: 600; }
+.screen-brand small { display: block; font-family: var(--px); font-size: 7px; color: #7fd0ec; margin-top: 4px; letter-spacing: .05em; }

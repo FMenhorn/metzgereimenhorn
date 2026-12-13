@@ -122,7 +122,7 @@
     o.start(t0); o.stop(t0 + d + 0.02);
   }
   var SFX = {
-    tick: function () { tone(1400, 0.025, 'square', 0.025); },
+    tick: function () { tone(900, 0.03, 'triangle', 0.03, 0, 600); },
     ding: function () { tone(988, 0.09, 'square', 0.06); tone(1319, 0.3, 'square', 0.06, 0.09); },
     coin: function () { tone(1046, 0.07, 'square', 0.05); tone(1568, 0.18, 'square', 0.05, 0.07); },
     buzz: function () { tone(150, 0.35, 'sawtooth', 0.07, 0, 90); },
@@ -135,6 +135,7 @@
   };
   function sfx(n) { if (!muted && SFX[n]) SFX[n](); }
   function humStart() {
+    return; // Aufladegeräusch bewusst entfernt (Inhaber-Wunsch)
     var a = audio(); if (!a || hum) return;
     var o = a.createOscillator(), g = a.createGain();
     o.type = 'sawtooth'; o.frequency.value = 80; g.gain.value = 0.025;
@@ -172,6 +173,7 @@
   }
 
   // ---------- Szene ----------
+  var logo = new Image(); logo.src = '/assets/images/mm-logo-swung-1024.png';
   var HANG = [0, 3, 1, 6, 2, 5, 0, 3];
   function drawRoom(t) {
     // Wand + Fliesen
@@ -182,6 +184,7 @@
     rect(0, 0, W, 16, '#0a1f3d');
     rect(0, 16, W, 2, '#2f6bff');
     text('METZGEREI MENHORN', W / 2, 12, '#ffd23f', 'center');
+    if (logo.complete && logo.naturalWidth) { ctx.drawImage(logo, 74, 1, 15, 14); ctx.drawImage(logo, 231, 1, 15, 14); }
     // Wurst-Stange
     rect(128, 26, 186, 2, '#7f8b99');
     for (var i = 0; i < 8; i++) {
@@ -263,7 +266,7 @@
     rect(cx - 18, 72 + bob, 36, 2, '#e6edf4');
     rect(cx - 12, 84 + bob, 24, 42, '#13315c');
     rect(cx - 12, 84 + bob, 24, 2, '#2f6bff');
-    rect(cx - 3, 92 + bob, 6, 5, '#ffd23f');
+    if (logo.complete && logo.naturalWidth) ctx.drawImage(logo, cx - 5, 90 + bob, 10, 9); else rect(cx - 3, 92 + bob, 6, 5, '#ffd23f');
     // Arme
     var reach = slicing ? Math.round(Math.sin(t * 22) * 3) : 0;
     rect(cx - 32, 78 + bob, 16, 8, '#ffffff');
@@ -473,7 +476,7 @@
       award(pts, 'Perfekt! +' + pts);
       c.mood = 'happy'; bubble(bubbleC, pick(L.perfect), 'bubble-good');
       confetti(146, 104, 26); sfx('ding');
-      react(1.4);
+      react(2.6);
     } else if (r > 0.03) {
       S.phase = 'ask'; S.pt = 0; S.butcherMood = 'ask';
       bubble(bubbleB, L.ask, 'bubble-butcher-ask'); sfx('ask');
@@ -481,11 +484,11 @@
     } else if (r >= -0.12) {
       S.combo = 0; award(30, '+30');
       c.mood = 'neutral'; bubble(bubbleC, pick(L.underS));
-      sfx('coin'); react(1.4);
+      sfx('coin'); react(2.6);
     } else {
       S.combo = 0; award(-20, '-20');
       c.mood = 'angry'; bubble(bubbleC, pick(L.underB), 'bubble-bad');
-      sfx('buzz'); shake(); react(1.4);
+      sfx('buzz'); shake(); react(2.6);
     }
   }
   function decideMehr() {
@@ -506,7 +509,7 @@
       bubble(bubbleC, fmt(pick(L.reject), { g: t }), 'bubble-bad');
       puffs(c.x + 4, FLOOR - 66); sfx('buzz'); shake();
     }
-    react(1.5);
+    react(2.8);
   }
   function react(d) {
     S.phase = 'react'; S.pt = 0; S.reactDur = d;
@@ -526,8 +529,8 @@
           if (!S || !S.cust) return;
           award(10, 'Radla +10'); bubble(bubbleC, L.radlaThanks, 'bubble-good'); hearts(S.cust.x, FLOOR - 56);
         });
-      }, 650);
-      S.reactDur += 1.2;
+      }, 1100);
+      S.reactDur += 2;
     }
   }
   function award(pts, label) {
@@ -536,7 +539,7 @@
   }
   function updateTheke(dt) {
     var c = S.cust;
-    S.time = Math.max(0, S.time - dt);
+    if (S.phase === 'enter' || S.phase === 'order' || S.phase === 'slicing') S.time = Math.max(0, S.time - dt);
     S.pt += dt;
     if (S.phase === 'enter') {
       c.x = Math.min(CUST_X, c.x + 120 * dt);
@@ -549,7 +552,7 @@
         S.combo = 0; S.stats.left++;
         award(-15, '-15');
         c.mood = 'angry'; bubble(bubbleC, pick(L.leave), 'bubble-bad'); sfx('sad');
-        S.phase = 'react'; S.pt = 0; S.reactDur = 1.3;
+        S.phase = 'react'; S.pt = 0; S.reactDur = 2.4;
       }
     } else if (S.phase === 'slicing') {
       S.holdT += dt;
@@ -566,7 +569,7 @@
       }
       if (S.time <= 0) holdEnd();
     } else if (S.phase === 'ask') {
-      if (S.pt > 1.25) decideMehr();
+      if (S.pt > 1.7) decideMehr();
     } else if (S.phase === 'react') {
       if (S.pt > S.reactDur) { S.phase = 'leave'; S.pt = 0; bubble(bubbleC, ''); bubble(bubbleB, ''); S.butcherMood = 'happy'; }
     } else if (S.phase === 'leave') {
@@ -649,7 +652,7 @@
       if (Math.floor(S.pt * 7) !== Math.floor((S.pt - dt) * 7)) sfx('step');
       if (c.x >= CUST_X) startItem();
     } else if (S.phase === 'say') {
-      if (S.pt > 1.2) startCut();
+      if (S.pt > 2.2) startCut();
     } else if (S.phase === 'cut') {
       var u = clamp(S.pt / S.cutDur, 0, 1);
       var prev = S.weight;
@@ -679,7 +682,7 @@
       }
     } else if (S.phase === 'pause') {
       S.butcherMood = 'happy';
-      if (S.pt > 0.6) S.after();
+      if (S.pt > 1.2) S.after();
     } else if (S.phase === 'sneak') {
       if (S.pt > 0.3 && !S.sneakDone) {
         S.sneakDone = true;
@@ -687,15 +690,15 @@
         fly(S.prod, 182, 104, 146, 108 - Math.min(S.stack, 13) * 2, 0.28, function () { if (S) S.stack++; });
         sfx('tick');
       }
-      if (S.pt > 1.3) { S.sneakDone = false; pay(); }
+      if (S.pt > 2.2) { S.sneakDone = false; pay(); }
     } else if (S.phase === 'paid') {
-      if (S.pt > 1.3) {
+      if (S.pt > 2.4) {
         S.idx++;
         if (S.idx >= S.list.length) return finish();
         hudKunde(); startItem();
       }
     } else if (S.phase === 'broke') {
-      if (S.pt > 1.6) return finish(true);
+      if (S.pt > 2.4) return finish(true);
     }
     setGauge(S.weight, S.target);
   }
@@ -756,10 +759,15 @@
   // ---------- Eingaben ----------
   qa('[data-start]').forEach(function (b) { b.addEventListener('click', function () { start(b.getAttribute('data-start')); }); });
   q('[data-again]').addEventListener('click', function () { start(lastMode); });
-  q('[data-menu]').addEventListener('click', function () {
+  function toMenu() {
+    humStop(); holdEnd();
     S = null; parts.length = 0; controls('slice'); setGauge(0, 100);
+    bubble(bubbleC, ''); bubble(bubbleB, ''); floatEl.hidden = true;
     showScreen('menu'); root.setAttribute('data-state', 'menu');
-  });
+  }
+  q('[data-menu]').addEventListener('click', toMenu);
+  q('[data-quit]').addEventListener('click', toMenu);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && playing()) toMenu(); });
   function down(e) { if (!playing() || S.mode !== 'theke') return; e.preventDefault(); if (e.pointerId !== undefined && e.currentTarget.setPointerCapture) { try { e.currentTarget.setPointerCapture(e.pointerId); } catch (x) {} } holdStart(); }
   function up() { holdEnd(); }
   [btnSlice, cv].forEach(function (el) {
