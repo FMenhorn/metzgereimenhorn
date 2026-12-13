@@ -30,41 +30,6 @@ pageJs: /assets/js/spiel.js
       <div class="bubble bubble-left" data-bubble-customer hidden aria-live="polite"></div>
       <div class="bubble bubble-right" data-bubble-butcher hidden aria-live="polite"></div>
       <div class="float-text" data-float hidden></div>
-
-      <!-- Startbildschirm -->
-      <div class="screen" data-screen="menu">
-        <div class="screen-card">
-          <div class="screen-brand"><img src="/assets/images/mm-logo-swung.svg" alt="" width="48" height="44"><span>Metzgerei <b>Menhorn</b><small>präsentiert</small></span></div>
-          <div class="screen-title">Derf's a weng<br>mehr sei?</div>
-          <div class="mode-list">
-            <button type="button" class="mode-btn" data-start="theke">
-              <span class="mode-name">▶ Hinter der Theke</span>
-              <span class="mode-desc">Du bist der Metzger. Halten zum Schneiden, loslassen zum Servieren. Zu viel? Dann frag: „Derf's a weng mehr sei?"</span>
-              <span class="mode-best">Rekord: <b data-best="theke">0</b></span>
-            </button>
-            <button type="button" class="mode-btn mode-btn-bonus" data-start="kunde">
-              <span class="mode-name">★ Bonus: Vor der Theke</span>
-              <span class="mode-desc">Du bist der Kunde. Der Metzger fragt und fragt … Sag rechtzeitig „Na, langt!" — sonst is der Geldbeutel leer.</span>
-              <span class="mode-best">Rekord: <b data-best="kunde">0</b></span>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Ergebnis -->
-      <div class="screen" data-screen="end" hidden>
-        <div class="screen-card">
-          <div class="screen-kicker" data-end-kicker>Feierabend!</div>
-          <div class="screen-title" data-end-rank>Geselle</div>
-          <div class="end-score"><span data-end-score>0</span> Punkte</div>
-          <ul class="end-stats" data-end-stats></ul>
-          <div class="end-best" data-end-best></div>
-          <div class="end-actions">
-            <button type="button" class="px-btn" data-again>Nochmal</button>
-            <button type="button" class="px-btn px-btn-ghost" data-menu>Menü</button>
-          </div>
-        </div>
-      </div>
     </div>
 
     <div class="game-gauge" data-gauge aria-hidden="true">
@@ -85,6 +50,42 @@ pageJs: /assets/js/spiel.js
       <div class="answer-timer" data-answer-timer hidden><div data-answer-timer-fill></div></div>
     </div>
     <p class="game-help" data-help>Tastatur: Leertaste halten = schneiden · J / N = antworten</p>
+
+    <!-- Menü/Ergebnis liegen über dem ganzen Spiel (mehr Platz am Handy) -->
+    <!-- Startbildschirm -->
+    <div class="screen" data-screen="menu">
+      <div class="screen-card">
+        <div class="screen-brand"><img src="/assets/images/mm-logo-swung.svg" alt="" width="48" height="44"><span>Metzgerei <b>Menhorn</b><small>präsentiert</small></span></div>
+        <div class="screen-title">Derf's a weng<br>mehr sei?</div>
+        <div class="mode-list">
+          <button type="button" class="mode-btn" data-start="theke">
+            <span class="mode-name">▶ Hinter der Theke</span>
+            <span class="mode-desc">Du bist der Metzger. Halten zum Schneiden, loslassen zum Servieren. Zu viel? Dann frag: „Derf's a weng mehr sei?"</span>
+            <span class="mode-best">Rekord: <b data-best="theke">0</b></span>
+          </button>
+          <button type="button" class="mode-btn mode-btn-bonus" data-start="kunde">
+            <span class="mode-name">★ Bonus: Vor der Theke</span>
+            <span class="mode-desc">Du bist der Kunde. Der Metzger fragt und fragt … Sag rechtzeitig „Na, langt!" — sonst is der Geldbeutel leer.</span>
+            <span class="mode-best">Rekord: <b data-best="kunde">0</b></span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ergebnis -->
+    <div class="screen" data-screen="end" hidden>
+      <div class="screen-card">
+        <div class="screen-kicker" data-end-kicker>Feierabend!</div>
+        <div class="screen-title" data-end-rank>Geselle</div>
+        <div class="end-score"><span data-end-score>0</span> Punkte</div>
+        <ul class="end-stats" data-end-stats></ul>
+        <div class="end-best" data-end-best></div>
+        <div class="end-actions">
+          <button type="button" class="px-btn" data-again>Nochmal</button>
+          <button type="button" class="px-btn px-btn-ghost" data-menu>Menü</button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <div class="game-note">

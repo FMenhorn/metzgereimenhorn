@@ -419,7 +419,7 @@
     for (var i = 0; i < 3; i++) { if (labels) hudL[i].textContent = labels[i]; hudV[i].textContent = vals[i]; }
   }
   function setGauge(w, t) {
-    var max = Math.max(t * 1.6, 10);
+    var max = Math.max(t * 1.4, 10);
     gaugeZone.style.left = (t * 0.97 / max * 100) + '%';
     gaugeZone.style.width = (t * 0.06 / max * 100) + '%';
     gaugeTarget.style.left = (t / max * 100) + '%';
