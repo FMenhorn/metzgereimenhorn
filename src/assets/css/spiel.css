@@ -38,12 +38,12 @@
 }
 
 /* HUD */
-.game-hud { display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 8px; align-items: stretch; margin-bottom: 10px; }
-.hud-box { background: #13315c; border: 3px solid #2f6bff; border-radius: 6px; padding: 7px 10px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.game-hud { display: grid; grid-template-columns: 1.35fr 1fr 1fr auto; gap: clamp(5px, 1.5vw, 8px); align-items: stretch; margin-bottom: 10px; }
+.hud-box { background: #13315c; border: 3px solid #2f6bff; border-radius: 6px; padding: 7px clamp(5px, 1.6vw, 10px); display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .hud-label { font-size: 8px; color: #7fd0ec; letter-spacing: .05em; }
-.hud-val { font-size: clamp(12px, 2.4vw, 18px); color: var(--yellow); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.hud-sound { font: inherit; font-size: 18px; width: 48px; border-radius: 6px; border: 3px solid #2f6bff; background: #13315c; color: #fff; cursor: pointer; }
-.hud-btns { display: flex; gap: 8px; }
+.hud-val { font-size: clamp(10px, 2.6vw, 18px); color: var(--yellow); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hud-sound { font: inherit; font-size: clamp(13px, 2.6vw, 18px); width: clamp(34px, 7vw, 48px); border-radius: 6px; border: 3px solid #2f6bff; background: #13315c; color: #fff; cursor: pointer; }
+.hud-btns { display: flex; gap: clamp(5px, 1.5vw, 8px); }
 .hud-quit { border-color: #e8453c; }
 .game:not([data-state="play"]) .hud-quit { display: none; }
 .hud-sound[aria-pressed="true"] { color: #6a7a96; text-decoration: line-through; }

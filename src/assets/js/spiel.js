@@ -453,9 +453,10 @@
     var pool = [];
     Object.keys(TYPES).forEach(function (k) { for (var i = 0; i < TYPES[k].w; i++) pool.push(k); });
     var key = pick(pool), ty = TYPES[key];
-    if (S && S.mode === 'theke' && S.served >= 2 && Math.random() < 0.14) {
-      var free = Object.keys(SPECIALS).filter(function (k) { return !S.specialsUsed[k]; });
-      if (free.length) { key = pick(free); ty = SPECIALS[key]; S.specialsUsed[key] = true; }
+    // Spezialgäste fest eingeplant: einer sicher (4.–6. Kunde), der zweite oft (7.–8. Kunde)
+    if (S && S.mode === 'theke') {
+      var slot = S.specialPlan[S.spawned++];
+      if (slot) { key = slot; ty = SPECIALS[key]; }
     }
     var prod = pick(PRODUCTS);
     var o = Object.assign({}, ty, { key: key, skin: pick(SKIN) });
@@ -463,7 +464,11 @@
   }
   function startTheke() {
     S = baseState('theke');
-    S.time = 60; S.combo = 0; S.served = 0; S.rush = false; S.specialsUsed = {}; S.queue = [newCustomer(), newCustomer()];
+    S.time = 60; S.combo = 0; S.served = 0; S.rush = false; S.spawned = 0;
+    var sp = Math.random() < 0.5 ? ['pfarrer', 'kapelle'] : ['kapelle', 'pfarrer'];
+    S.specialPlan = {}; S.specialPlan[3 + Math.floor(Math.random() * 3)] = sp[0];
+    if (Math.random() < 0.6) S.specialPlan[6 + Math.floor(Math.random() * 2)] = sp[1];
+    S.queue = [newCustomer(), newCustomer()];
     S.stats = { perfect: 0, mehr: 0, nein: 0, left: 0, served: 0, special: 0 };
     nextCustomer();
     controls('slice');
