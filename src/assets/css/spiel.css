@@ -155,3 +155,13 @@
 .game.is-rush .hud-box:nth-child(2) .hud-val { color: var(--red); }
 @keyframes rush-blink { 50% { background: #3a1420; } }
 @media (prefers-reduced-motion: reduce) { .game.is-rush .hud-box:nth-child(2) { animation: none; } }
+
+/* Ansage-Banner (Spezialgast, Endspurt) */
+.game-banner { position: absolute; left: 50%; top: 34%; transform: translateX(-50%); z-index: 3; pointer-events: none;
+  background: var(--yellow); color: var(--ink); border: 3px solid var(--ink); border-radius: 6px; box-shadow: 4px 4px 0 rgba(10, 31, 61, .6);
+  padding: 10px 14px; text-align: center; white-space: nowrap; animation: banner 3.2s steps(16) forwards; }
+.game-banner[hidden] { display: none; }
+.banner-head { font-size: clamp(11px, 2.6vw, 18px); color: #c0281f; margin-bottom: 6px; }
+.banner-sub { font-size: clamp(7px, 1.4vw, 10px); }
+@keyframes banner { 0% { opacity: 0; transform: translateX(-50%) scale(.5) } 8% { opacity: 1; transform: translateX(-50%) scale(1.1) } 12%, 85% { opacity: 1; transform: translateX(-50%) scale(1) } 100% { opacity: 0; transform: translateX(-50%) scale(1) } }
+@media (prefers-reduced-motion: reduce) { .game-banner { animation: none; } }

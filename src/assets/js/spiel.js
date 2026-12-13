@@ -82,14 +82,14 @@
   };
   // Spezialgäste: selten, höchstens einmal pro Schicht, doppelte Punkte
   var SPECIALS = {
-    pfarrer: { top: '#1d1d24', bottom: '#1d1d24', hair: '#9a9a9a', style: 'short', collar: true, special: true,
+    pfarrer: { title: 'Der Herr Pfarrer', top: '#1d1d24', bottom: '#1d1d24', hair: '#9a9a9a', style: 'short', collar: true, special: true,
                accept: 0.85, k: 1.5, pat: [12, 15], grams: [150, 200, 250], arrive: 'bell',
                lines: ['Grüß Gott, mei Sohn! {g} Gramm {p} fürs Pfarrhaus.', 'Grüß Gott! {g} Gramm {p} für die Haushälterin.'],
                perfect: ['Vergelt’s Gott!', 'Des is a Segen!'],
                accept2: ['Vergelt’s Gott, nimm i mit!', 'Der Herrgott wird’s verzeihn!'],
                reject: ['Maßhalten is a Tugend, mei Sohn!'] },
-    kapelle: { top: '#ffffff', bottom: '#6b4a2b', hair: '#3b2a1e', style: 'tracht', braces: true, trumpet: true, special: true,
-               accept: 0.95, k: 0.8, pat: [15, 18], grams: [2000], speed: 6, arrive: 'oompah',
+    kapelle: { title: 'Die Kerwa-Kapelle', top: '#ffffff', bottom: '#6b4a2b', hair: '#3b2a1e', style: 'tracht', braces: true, trumpet: true, special: true,
+               accept: 0.95, k: 0.8, pat: [15, 18], grams: [2000], arrive: 'oompah',
                lines: ['Servus! Mir san die Kerwa-Kapelle — 2 Kilo {p}!', 'Zwaa Kilo {p}! Mir ham an Mordshunger!'],
                perfect: ['Bassd! Tätärätää!', 'Prost — des is a Musi!'],
                accept2: ['Je mehr, desto lustiger!', 'Freilich, mir san zu acht!'],
@@ -411,6 +411,20 @@
     floatEl.hidden = false;
     floatEl.style.animation = 'none'; void floatEl.offsetWidth; floatEl.style.animation = '';
   }
+  // Ansage-Banner (Spezialgast, Endspurt): bleibt ~3 s stehen, unabhängig von den Punkte-Einblendungen
+  var banner = document.createElement('div');
+  banner.className = 'game-banner'; banner.hidden = true; banner.setAttribute('aria-live', 'polite');
+  stage.appendChild(banner);
+  var bannerT = null;
+  function announce(head, sub) {
+    banner.innerHTML = '';
+    var h = document.createElement('div'); h.className = 'banner-head'; h.textContent = head;
+    var s = document.createElement('div'); s.className = 'banner-sub'; s.textContent = sub;
+    banner.appendChild(h); banner.appendChild(s);
+    banner.hidden = false;
+    banner.style.animation = 'none'; void banner.offsetWidth; banner.style.animation = '';
+    clearTimeout(bannerT); bannerT = setTimeout(function () { banner.hidden = true; }, 3200);
+  }
   function shake() {
     if (reduceMotion) return;
     stage.classList.remove('shake'); void stage.offsetWidth; stage.classList.add('shake');
@@ -579,7 +593,7 @@
     if (!S.rush && S.time <= 15) {
       S.rush = true; sfx('bell'); root.classList.add('is-rush');
       if (S.phase !== 'ask') bubble(bubbleB, 'Glei is Feierabend — Endspurt!', 'bubble-butcher-ask');
-      floatText('Endspurt! Punkte ×1,5');
+      announce('Endspurt!', 'Glei is Feierabend · Punkte ×1,5');
     }
     S.pt += dt;
     if (S.phase === 'enter') {
@@ -587,7 +601,7 @@
       if (Math.floor(S.pt * 7) !== Math.floor((S.pt - dt) * 7)) sfx('step');
       if (c.x >= CUST_X) {
         S.phase = 'order'; S.pt = 0; bubble(bubbleC, fmt(pick(c.o.lines), { g: c.target, p: c.prod.name }));
-        if (c.o.special) { S.stats.special++; floatText('Spezialgast! Punkte ×2'); sfx(c.o.arrive); confetti(c.x, FLOOR - 60, 16); }
+        if (c.o.special) { S.stats.special++; announce('★ Spezialgast ★', c.o.title + ' · Punkte ×2'); sfx(c.o.arrive); confetti(c.x, FLOOR - 60, 16); }
       }
     } else if (S.phase === 'order') {
       c.pat -= dt;
@@ -600,14 +614,16 @@
       }
     } else if (S.phase === 'slicing') {
       S.holdT += dt;
-      var base = Math.min(120, 62 + S.served * 3) * (S.cust.o.speed || 1);
-      var rate = base * (1 + 0.9 * S.holdT);
+      // Tempo relativ zur Bestellmenge: Ziel ist nach ~T0 Sekunden Halten erreicht,
+      // egal ob 50 g oder 2 kg. Wird pro Kunde etwas schneller, im Endspurt nochmal.
+      var T0 = Math.max(1.3, 2.1 - S.served * 0.07) * (S.rush ? 0.85 : 1);
+      var rate = S.target / (T0 + 0.45 * T0 * T0) * (1 + 0.9 * S.holdT);
       S.weight += rate * dt;
       humSet(rate);
       S.over = S.weight > S.target * 1.03;
       S.nextSlice -= rate * dt;
       if (S.nextSlice <= 0) {
-        S.nextSlice += (S.prod.block ? 22 : 14) * (S.cust.o.speed || 1);
+        S.nextSlice += S.target / (S.prod.block ? 6 : 9);
         fly(S.prod, 182, 104, 146, 108 - Math.min(S.stack, 13) * 2, 0.28, function () { if (S) S.stack++; });
         sfx('tick');
       }
@@ -793,6 +809,7 @@
   }
 
   function start(mode) {
+    banner.hidden = true;
     root.classList.remove('is-rush');
     audio();
     parts.length = 0;
@@ -807,6 +824,7 @@
   qa('[data-start]').forEach(function (b) { b.addEventListener('click', function () { start(b.getAttribute('data-start')); }); });
   q('[data-again]').addEventListener('click', function () { start(lastMode); });
   function toMenu() {
+    banner.hidden = true;
     root.classList.remove('is-rush');
     humStop(); holdEnd();
     S = null; parts.length = 0; controls('slice'); setGauge(0, 100);
@@ -867,6 +885,7 @@
         var f = clamp(c.pat / c.patMax, 0, 1);
         rect(c.x - 13, FLOOR - 72, 26, 5, '#0a1f3d');
         rect(c.x - 12, FLOOR - 71, Math.round(24 * f), 3, f > 0.5 ? '#3fbf6f' : f > 0.25 ? '#ffd23f' : '#e8453c');
+        if (c.o.special) text('×2', c.x, FLOOR - 76 - Math.round(Math.abs(Math.sin(t * 4)) * 2), '#ffd23f', 'center');
       }
     }
     drawParts();
