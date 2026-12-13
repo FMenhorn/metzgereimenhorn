@@ -1,0 +1,14 @@
+{
+  "intro": "Alle zwei Jahre nehmen wir beim bayerischen Fleischerverband an der Qualitätsprüfung teil. Immer mit großem Erfolg. Alle unsere bisher eingereichten Produkte wurden ausgezeichnet.",
+  "years": [
+    { "year": "2015", "items": ["Balkanwürstchen", "Fleischwurst – am offenen Buchenholz geräuchert"] },
+    { "year": "2013/2014", "items": ["Feiner Leberkäse – ausgezeichnet mit Höchstpunktzahl", "Wiener – am offenen Buchenholzfeuer geräuchert"] },
+    { "year": "2011/2012", "items": ["Grober Leberkäse", "Gekochte Krakauer"] },
+    { "year": "2009/2010", "items": ["Mittelgrobe Mettwurst", "Weißer Presssack"] },
+    { "year": "2007/2008", "items": ["Bayerische Bierwurst", "Apfelleberwurst"] },
+    { "year": "2006/2007", "items": ["Gelbwurst", "Schinkenkrakauer"] },
+    { "year": "2004/2005", "items": ["Geräucherte Bratwurst", "Frühstücksrolle"] },
+    { "year": "2000/2001", "items": ["Frische Bratwurst", "Balkanwürstchen", "Kümmelwurst"] },
+    { "year": "1999/2000", "items": ["Fleischwurst", "Hausmacher", "Jagdwurst"] }
+  ]
+}

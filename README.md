@@ -31,8 +31,11 @@ Alle Inhalte liegen zentral als JSON in `src/_data/`:
 | `nav.json` | Navigation |
 | `values.json` | Werte-Leiste auf der Startseite |
 | `slides.json` | Slider (aktuell Platzhalter, echte Fotos folgen) |
+| `awards.json` | Prämierungen (Über uns) |
+| `partyservice.json` | Speisen-Listen Partyservice |
 
-Am einfachsten über **`/admin`** auf der Live-Site (Angebote, Öffnungszeiten, Kontakt).
+Am einfachsten über **`/admin`** auf der Live-Site (Angebote, Öffnungszeiten, Kontakt,
+Prämierungen, Partyservice-Speisen).
 Alternativ Datei direkt ändern → `npm run dev` lädt neu; nach dem Push baut Netlify die Live-Site.
 Der „Jetzt geöffnet"-Status wird aus den Öffnungszeiten in `site.json` berechnet.
 
@@ -54,6 +57,6 @@ netlify.toml        Netlify-Build-Konfiguration
 
 ## Status / offene Punkte
 Siehe [`BUILD_PLAN.md`](BUILD_PLAN.md). Kurz: GitHub-Login für das CMS in Netlify aktivieren,
-echte Fotos, Texte für Über uns/Partyservice, Impressum/Datenschutz vor Go-live gegenlesen.
+echte Fotos, Impressum/Datenschutz vor Go-live gegenlesen.
 
 Schriften sind selbst gehostet (`src/assets/fonts/`) — keine Verbindung zu Google Fonts.

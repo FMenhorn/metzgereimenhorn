@@ -1,8 +1,10 @@
 ---
 layout: base.njk
 title: "Partyservice & Catering · Metzgerei Menhorn"
-description: "Partyservice und Catering der Metzgerei Menhorn in Ehingen — kalte Buffets, warme Menüs und Platten, frisch zubereitet und pünktlich geliefert."
+description: "Partyservice der Metzgerei Menhorn in Ehingen — warme Speisen, kalte Platten und Buffets für Geburtstag, Jubiläum und Familienfest."
 ---
+{# Texte übernommen von der bisherigen Website (metzgerei-menhorn.de/partyservice/).
+   Speisen-Listen: src/_data/partyservice.json (im CMS pflegbar). #}
 
 <section style="background:#13315c;color:#f3eee2;position:relative;overflow:hidden">
   <div style="position:absolute;inset:0;opacity:.5;background:repeating-linear-gradient(135deg,#14335f 0,#14335f 16px,#16386a 16px,#16386a 32px)"></div>
@@ -10,7 +12,7 @@ description: "Partyservice und Catering der Metzgerei Menhorn in Ehingen — kal
     <div>
       <span style="display:inline-block;text-transform:uppercase;letter-spacing:.2em;font-size:13px;font-weight:700;color:#7fd0ec;margin-bottom:18px">Partyservice &amp; Catering</span>
       <h1 style="font-family:'Newsreader',serif;font-weight:500;font-size:clamp(32px,4vw,50px);line-height:1.06;margin:0 0 20px;letter-spacing:-.01em">Sie planen ein Fest?<br>Wir kümmern uns um den Rest.</h1>
-      <p style="font-size:18px;line-height:1.6;color:rgba(243,238,226,.82);max-width:50ch;margin:0 0 30px">Vom kalten Buffet bis zum warmen Menü — frisch zubereitet, liebevoll angerichtet und pünktlich geliefert. Sprechen Sie uns einfach an, wir beraten Sie gerne.</p>
+      <p style="font-size:18px;line-height:1.6;color:rgba(243,238,226,.82);max-width:50ch;margin:0 0 30px">Ob kalt oder warm, ob Platten, kaltes Buffet oder kalt-warmes Buffet — Kochen ist unsere Leidenschaft! Und besonders gerne kochen wir für Sie.</p>
       <div style="display:flex;gap:14px;flex-wrap:wrap">
         <a href="/kontakt/" style="text-decoration:none;background:var(--accent);color:#fff;font-weight:600;font-size:16px;padding:16px 28px;border-radius:999px">Jetzt anfragen</a>
         <a href="tel:{{ site.phoneTel }}" style="text-decoration:none;border:1.5px solid rgba(243,238,226,.4);color:#f3eee2;font-weight:600;font-size:16px;padding:16px 28px;border-radius:999px">{{ site.phone }}</a>
@@ -22,10 +24,67 @@ description: "Partyservice und Catering der Metzgerei Menhorn in Ehingen — kal
   </div>
 </section>
 
+<section style="max-width:1200px;margin:0 auto;padding:84px 28px 40px">
+  <div style="max-width:64ch">
+    <span style="display:inline-block;text-transform:uppercase;letter-spacing:.2em;font-size:13px;font-weight:700;color:var(--accent);margin-bottom:14px">Für Ihr Fest</span>
+    <h2 style="font-family:'Newsreader',serif;font-weight:500;font-size:clamp(26px,3.2vw,38px);line-height:1.1;color:#13315c;margin:0 0 18px">Sie wählen mit uns zusammen aus.</h2>
+    <p style="font-size:17.5px;line-height:1.65;color:#4a463d;margin:0 0 16px">Ob Geburtstag, Jubiläum, Familienfest und Ähnliches: Gerne beliefern wir Sie mit frisch gekochten Speisen oder mit kalten, festlichen Platten. Sie wählen mit uns zusammen aus, und wir sorgen dafür, dass Ihr Fest ein kulinarischer Genuss für Sie und Ihre Gäste wird.</p>
+    <p style="font-size:17.5px;line-height:1.65;color:#4a463d;margin:0 0 16px;margin:0">Auch neue Dinge nehmen wir gerne in Angriff. Kommen Sie mit Ihren Wünschen zu uns, und wir geben unser Bestes!</p>
+  </div>
+</section>
+
+<section style="background:#fdf6e3;border-top:1px solid #efe6cf;border-bottom:1px solid #efe6cf">
+  <div style="max-width:1200px;margin:0 auto;padding:72px 28px">
+    <span style="display:inline-block;text-transform:uppercase;letter-spacing:.2em;font-size:13px;font-weight:700;color:var(--accent);margin-bottom:14px">Ganz oben auf der Wunschliste</span>
+    <h2 style="font-family:'Newsreader',serif;font-weight:500;font-size:clamp(26px,3.2vw,38px);line-height:1.1;color:#13315c;margin:0 0 18px">Eine kleine Auswahl unserer Speisen</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;align-items:start;margin-top:30px">
+      <div style="background:#fffdf8;border:1px solid #ece1cd;border-radius:18px;padding:24px 24px 14px">
+        <h3 style="font-family:'Newsreader',serif;font-weight:600;font-size:22px;color:#13315c;margin:0 0 12px">Hauptgerichte</h3>
+        <ul style="list-style:none;margin:0;padding:0;font-size:15.5px;line-height:1.45;color:#4a463d">
+          {% for i in partyservice.mains %}<li style="padding:9px 0;border-top:1px solid #f0e7d5">{{ i }}</li>{% endfor %}
+        </ul>
+      </div>
+      <div style="display:grid;gap:18px">
+      <div style="background:#fffdf8;border:1px solid #ece1cd;border-radius:18px;padding:24px 24px 14px">
+        <h3 style="font-family:'Newsreader',serif;font-weight:600;font-size:22px;color:#13315c;margin:0 0 12px">Beilagen</h3>
+        <ul style="list-style:none;margin:0;padding:0;font-size:15.5px;line-height:1.45;color:#4a463d">
+          {% for i in partyservice.sides %}<li style="padding:9px 0;border-top:1px solid #f0e7d5">{{ i }}</li>{% endfor %}
+        </ul>
+      </div>
+      <div style="background:#fffdf8;border:1px solid #ece1cd;border-radius:18px;padding:24px 24px 14px">
+        <h3 style="font-family:'Newsreader',serif;font-weight:600;font-size:22px;color:#13315c;margin:0 0 12px">Salate</h3>
+        <ul style="list-style:none;margin:0;padding:0;font-size:15.5px;line-height:1.45;color:#4a463d">
+          {% for i in partyservice.salads %}<li style="padding:9px 0;border-top:1px solid #f0e7d5">{{ i }}</li>{% endfor %}
+        </ul>
+      </div>
+      </div>
+      <div style="background:#fffdf8;border:1px solid #ece1cd;border-radius:18px;padding:24px">
+        <h3 style="font-family:'Newsreader',serif;font-weight:600;font-size:22px;color:#13315c;margin:0 0 12px">Desserts</h3>
+        <p style="font-size:15.5px;line-height:1.6;color:#4a463d;margin:0">{{ partyservice.desserts }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="max-width:1200px;margin:0 auto;padding:84px 28px 0">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:48px">
+    <div>
+      <h2 style="font-family:'Newsreader',serif;font-weight:500;font-size:clamp(26px,3.2vw,38px);line-height:1.1;color:#13315c;margin:0 0 18px">Kalte Platten &amp; Buffet</h2>
+      <p style="font-size:17.5px;line-height:1.65;color:#4a463d;margin:0 0 16px">Kalte Platten für Ihr Buffet stellen wir gerne für Sie her. Ob Aufschnitt-, Käse-, Fisch- oder Bauernplatte — die Auswahl ist groß.</p>
+      <p style="font-size:17.5px;line-height:1.65;color:#4a463d;margin:0 0 16px;margin:0">Auch verschiedene Salate, Häppchen oder kleine Snacks für Ihre Gäste sind kein Problem für uns. Wenn Sie wünschen, bauen wir das Buffet auch bei Ihnen zu Hause auf. Themenbuffets verwirklichen wir nach Ihren Wünschen.</p>
+    </div>
+    <div>
+      <h2 style="font-family:'Newsreader',serif;font-weight:500;font-size:clamp(26px,3.2vw,38px);line-height:1.1;color:#13315c;margin:0 0 18px">Rundum-Service</h2>
+      <p style="font-size:17.5px;line-height:1.65;color:#4a463d;margin:0 0 16px">Geschirr und Besteck können Sie sich von uns leihen. Ebenso nehmen wir jederzeit Ihr Schmutzgeschirr wieder mit und spülen es für Sie.</p>
+      <p style="font-size:17.5px;line-height:1.65;color:#4a463d;margin:0 0 16px;margin:0">Für Ihren Service stehen wir zur Verfügung, damit Sie Ihr Fest in Ruhe genießen können!</p>
+    </div>
+  </div>
+</section>
+
 <section style="max-width:1200px;margin:0 auto;padding:84px 28px">
   <div style="max-width:60ch">
-    <h2 style="font-family:'Newsreader',serif;font-weight:500;font-size:clamp(26px,3.2vw,38px);line-height:1.1;color:#13315c;margin:0 0 18px">So einfach geht's</h2>
-    <p style="font-size:17.5px;line-height:1.65;color:#4a463d;margin:0 0 26px">Rufen Sie uns an oder schreiben Sie uns eine E-Mail mit Anlass, Personenzahl und Wunschtermin — wir stellen Ihr Angebot zusammen.</p>
+    <h2 style="font-family:'Newsreader',serif;font-weight:500;font-size:clamp(26px,3.2vw,38px);line-height:1.1;color:#13315c;margin:0 0 18px">Planen Sie Ihr Fest mit uns</h2>
+    <p style="font-size:17.5px;line-height:1.65;color:#4a463d;margin:0 0 26px">Kommen Sie einfach vorbei, rufen Sie uns an oder schreiben Sie uns — und planen Sie Ihr Fest mit uns. Wir sorgen für gutes Gelingen.</p>
     <div style="display:flex;gap:14px;flex-wrap:wrap">
       <a href="tel:{{ site.phoneTel }}" style="text-decoration:none;background:var(--accent);color:#fff;font-weight:600;font-size:16px;padding:15px 28px;border-radius:999px">{{ site.phone }}</a>
       <a href="mailto:{{ site.email }}" style="text-decoration:none;border:1.5px solid #c9bda3;color:#13315c;font-weight:600;font-size:16px;padding:15px 28px;border-radius:999px">{{ site.email }}</a>
@@ -33,5 +92,3 @@ description: "Partyservice und Catering der Metzgerei Menhorn in Ehingen — kal
   </div>
 </section>
 
-{# TODO (Inhalte vom Inhaber): konkrete Buffet-/Platten-Angebote, Preise pro Person,
-   Vorlaufzeiten, Liefergebiet — vom Inhaber einholen, nicht erfinden. #}

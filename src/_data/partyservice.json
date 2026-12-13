@@ -1,0 +1,37 @@
+{
+  "mains": [
+    "Schäufele gebraten mit leckerer Dunkelbiersoße",
+    "Schäufeleswürfel in Dunkelbiersoße",
+    "Krustenbraten mit knuspriger Schwarte",
+    "Schweinebraten mit feiner dunkler Soße",
+    "Kalbsbraten mit feiner Soße",
+    "Gemischter Braten in schmackhafter Bratensoße",
+    "Rinderbraten mit herzhafter Bratensoße",
+    "Gefüllter Schweinebraten in eigener Bratensoße",
+    "Dunkelbierbraten mit herzhafter Biersoße",
+    "Schnitzel „Wiener Art“ vom Schwein",
+    "Paprikaschnitzel, Jägerschnitzel in passender, cremiger Soße",
+    "Lendenmedaillons in feiner Champignonrahmsoße",
+    "Lende im Blätterteig",
+    "Gyros vom Schwein oder von der Pute",
+    "Fränkische Bratwürste mit Kraut"
+  ],
+  "sides": [
+    "Kartoffelklöße",
+    "Spätzle (hausgemacht)",
+    "Kartoffelgratin",
+    "Tomatenreis",
+    "Gedünsteter Reis mit und ohne Gemüse",
+    "Kroketten",
+    "Kartoffelsalat (hausgemacht)",
+    "Gemüse jeder Art"
+  ],
+  "salads": [
+    "Gemischter Salat",
+    "Gemischter Salat italienischer Art",
+    "Gurkensalat",
+    "Tomatensalat",
+    "Karottenrohkost"
+  ],
+  "desserts": "Von Apfelseccoeis bis Schokobrunnen, von Bayerischer Creme bis Obstsalat. Für jedes Leckermaul ist etwas dabei."
+}

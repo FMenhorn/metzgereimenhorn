@@ -81,3 +81,39 @@ collections:
           - { name: shortName, label: "Name (kurz)", widget: string }
           - { name: city, label: Ort, widget: string }
           - { name: eyebrow, label: "Zeile über der Startseiten-Überschrift", widget: string }
+
+      - name: awards
+        label: Prämierungen (Über uns)
+        file: src/_data/awards.json
+        fields:
+          - { name: intro, label: Einleitungstext, widget: text }
+          - name: years
+            label: Jahrgänge
+            label_singular: Jahrgang
+            widget: list
+            summary: "{{fields.year}}"
+            hint: "Neueste zuerst — Reihenfolge per Ziehen ändern."
+            fields:
+              - { name: year, label: "Jahr (z. B. 2015 oder 2013/2014)", widget: string }
+              - name: items
+                label: Ausgezeichnete Produkte
+                widget: list
+                field: { name: item, label: Produkt, widget: string }
+
+      - name: partyservice
+        label: Partyservice-Speisen
+        file: src/_data/partyservice.json
+        fields:
+          - name: mains
+            label: Hauptgerichte
+            widget: list
+            field: { name: item, label: Gericht, widget: string }
+          - name: sides
+            label: Beilagen
+            widget: list
+            field: { name: item, label: Beilage, widget: string }
+          - name: salads
+            label: Salate
+            widget: list
+            field: { name: item, label: Salat, widget: string }
+          - { name: desserts, label: Desserts, widget: text }

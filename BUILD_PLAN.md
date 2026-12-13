@@ -50,15 +50,15 @@ mehr Wartung ohne echten Mehrwert für eine Brochure-Site dieser Größe.
    `https://api.netlify.com/auth/done`) und in Netlify unter *Project configuration →
    Security → OAuth → Install Provider → GitHub* Client-ID/Secret eintragen.
 7. ▢ Optional später: `values.json` (Top-Level-Array — für Decap in ein Objekt umbauen),
-   Texte für `ueber-uns`/`partyservice`, Bild-Uploads (`src/assets/images/uploads`).
+   Langtexte für `ueber-uns`/`partyservice` (stehen im Markup), Bild-Uploads (`src/assets/images/uploads`).
 
 ## Seiten
 - **index** — bewusst schlank: Slider/Hero mit Angebote-Karte (Top 4 aus `offers.json`),
   Werte-Leiste (jede Kachel verlinkt auf eine Unterseite), Öffnungszeiten. Keine vollen
   Wiederholungen der Unterseiten-Inhalte (Über uns / Partyservice / Kontakt nur via Links).
-- **ueber-uns** — Handwerk/Produktion. Ausführliche Texte/Fotos vom Inhaber (TODO).
+- **ueber-uns** — Geschichte, Produktion, Laden, Prämierungen (`awards.json`); Texte von der alten Site, Fotos noch Platzhalter.
 - **angebote** — vollständige Wochenangebote aus `offers.json` (gleiche Quelle wie Teaser).
-- **partyservice** — Catering/Buffet, Anfrage-CTA. Detail-Inhalte vom Inhaber (TODO).
+- **partyservice** — Intro, Speisen-Listen (`partyservice.json`), Platten/Buffet, Service, Anfrage-CTA; Texte von der alten Site.
 - **kontakt** — Adresse (Am Mühlbach 8, 91725 Ehingen), Tel/Fax/E-Mail, Öffnungszeiten,
   Karten-Platzhalter. Optional Kontaktformular (Netlify Forms).
 - **impressum** + **datenschutz** — rechtlich Pflicht in DE. Aktuell Entwurf/Platzhalter;
@@ -80,7 +80,7 @@ Deploy: Push nach GitHub → Netlify baut & veröffentlicht automatisch.
 
 ## Offene Punkte (vom Inhaber)
 - Echte, hochauflösende Fotos (Querformat) für Slider und Bild-Flächen.
-- Texte für Partyservice und Über uns.
+- ✅ Texte für Partyservice und Über uns von der alten Site übernommen (Listen im CMS pflegbar).
 - ✅ Impressum & Datenschutz von der alten Site übernommen (ohne Google Analytics).
 - ✅ Datenschutzerklärung um Hosting (Netlify), Cookies/Fonts und Betroffenenrechte ergänzt.
   ▢ Vor Go-live rechtlich gegenlesen lassen (z. B. eRecht24-Generator zum Abgleich).

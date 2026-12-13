@@ -14,7 +14,7 @@ Thema aufgeteilt. Inhalte zentral in `src/_data/` (JSON).
   bei jedem Push.
 - **CMS:** **Decap CMS** unter `/admin` (`src/admin/config.yml`), Backend `github`,
   Login per GitHub über Netlifys OAuth-Provider (kein Identity/Git Gateway — Git Gateway
-  ist deprecated). Pflegbar: `offers.json`, `site.json`. Jede Speicherung = Commit auf `main`.
+  ist deprecated). Pflegbar: `offers.json`, `site.json`, `awards.json`, `partyservice.json`. Jede Speicherung = Commit auf `main`.
   → Plan & nächste Schritte in **`BUILD_PLAN.md`**.
 
 ## Projektstruktur
@@ -29,6 +29,8 @@ src/
     nav.json          ← Navigationspunkte
     values.json       ← Werte-Leiste (Startseite)
     slides.json       ← Slider-Platzhalter
+    awards.json       ← Prämierungen (Über uns, #praemierungen)
+    partyservice.json ← Speisen-Listen (Haupt, Beilagen, Salate, Desserts)
   _includes/base.njk  ← gemeinsames Layout: <head>, Header (navy), Footer;
                          bettet site.hours als window.SITE_HOURS ein
   admin/              ← Decap CMS (index.html + config.yml), 1:1 nach /admin kopiert
@@ -82,7 +84,8 @@ Volle Liste in `docs/DESIGN.md`.
   sonst funktioniert der CMS-Login nicht.
 - **Wochenangebote** in `offers.json` sind veraltet (Juni 2026) — Inhaber pflegt per CMS.
 - **Echte Fotos** (Querformat, hochauflösend) — Slider + Bild-Flächen sind Platzhalter.
-- **Texte** für Partyservice und Über uns (vom Inhaber, nicht erfinden).
+- Texte Über uns/Partyservice sind von der alten Site übernommen (nur Tippfehler korrigiert);
+  Langtexte stehen im Markup, Listen in `_data/`. Prämierungen enden 2015 — ggf. ergänzen.
 - **Impressum & Datenschutz** — Pflichtangaben von der alten Site übernommen (Steuer-Nr. in
   `site.json`); Haftungsausschluss bewusst entfernt (nicht vorgeschrieben), Google-Analytics-Teil
   entfällt (nicht genutzt). Datenschutzerklärung enthält Abschnitte zu Hosting (Netlify,
