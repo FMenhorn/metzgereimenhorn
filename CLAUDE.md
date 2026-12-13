@@ -63,7 +63,10 @@ Deploy läuft über Netlify automatisch beim Git-Push (kein manueller Upload).
 
 ## Design-Token (Kurz)
 Akzent `--accent: #2f6bff` · Navy `#0f2547`/`#13315c`/`#0a1f3d` · Creme `#f5efe6` ·
-Cyan-Eyebrow `#7fd0ec` · Fonts: **Newsreader** (Display/Serif) + **Hanken Grotesk** (UI).
+Cyan-Eyebrow `#7fd0ec` · Fonts: **Newsreader** (Display/Serif) + **Hanken Grotesk** (UI) —
+**selbst gehostet** (`src/assets/fonts/`, `assets/css/fonts.css`, nur latin/latin-ext), kein
+Google-Fonts-CDN (Datenschutz). Keine externen Requests auf den öffentlichen Seiten einbauen,
+ohne die Datenschutzerklärung anzupassen.
 Volle Liste in `docs/DESIGN.md`.
 
 ## Konventionen
@@ -80,4 +83,7 @@ Volle Liste in `docs/DESIGN.md`.
 - **Wochenangebote** in `offers.json` sind veraltet (Juni 2026) — Inhaber pflegt per CMS.
 - **Echte Fotos** (Querformat, hochauflösend) — Slider + Bild-Flächen sind Platzhalter.
 - **Texte** für Partyservice und Über uns (vom Inhaber, nicht erfinden).
-- **Impressum & Datenschutz** — aktuell Platzhalter/Entwurf; echte Daten/Generator nötig.
+- **Impressum & Datenschutz** — von der alten Site übernommen (eRecht24-Disclaimer, Steuer-Nr.
+  in `site.json`); Google-Analytics-Teil entfällt (nicht genutzt). Datenschutzerklärung deckt
+  **Hosting bei Netlify** (Server-Logs) noch nicht ab → vor Go-live per Generator (z. B.
+  eRecht24) vervollständigen lassen.

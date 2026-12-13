@@ -69,6 +69,7 @@ collections:
           - { name: phoneTel, label: "Telefon für Anruf-Link (+49…, ohne Leerzeichen)", widget: string }
           - { name: fax, label: Fax, widget: string }
           - { name: email, label: E-Mail, widget: string }
+          - { name: taxNumber, label: "Steuernummer (Impressum)", widget: string }
           - name: address
             label: Adresse
             widget: object
