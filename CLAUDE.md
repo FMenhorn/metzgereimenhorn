@@ -83,7 +83,8 @@ Volle Liste in `docs/DESIGN.md`.
 - **Wochenangebote** in `offers.json` sind veraltet (Juni 2026) — Inhaber pflegt per CMS.
 - **Echte Fotos** (Querformat, hochauflösend) — Slider + Bild-Flächen sind Platzhalter.
 - **Texte** für Partyservice und Über uns (vom Inhaber, nicht erfinden).
-- **Impressum & Datenschutz** — von der alten Site übernommen (eRecht24-Disclaimer, Steuer-Nr.
-  in `site.json`); Google-Analytics-Teil entfällt (nicht genutzt). Datenschutzerklärung deckt
+- **Impressum & Datenschutz** — Pflichtangaben von der alten Site übernommen (Steuer-Nr. in
+  `site.json`); Haftungsausschluss bewusst entfernt (nicht vorgeschrieben), Google-Analytics-Teil
+  entfällt (nicht genutzt). Datenschutzerklärung deckt
   **Hosting bei Netlify** (Server-Logs) noch nicht ab → vor Go-live per Generator (z. B.
   eRecht24) vervollständigen lassen.
