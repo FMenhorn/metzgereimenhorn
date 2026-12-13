@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:#f5efe6;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  ::selection{background:var(--accent,#2350d8);color:#fff}
+  html{scroll-behavior:smooth}
+</style>
+</helmet>
+
+<div id="top" style="font-family:'Hanken Grotesk',system-ui,sans-serif;color:#1c1b18;background:#f5efe6">
+
+  <header style="position:sticky;top:0;z-index:50;background:#0a1f3d;border-bottom:1px solid rgba(255,255,255,.08)">
+    <div style="max-width:1200px;margin:0 auto;padding:15px 28px;display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap">
+      <a href="#top" style="display:flex;align-items:center;gap:12px;text-decoration:none;flex-shrink:0">
+        <span style="width:44px;height:44px;border-radius:12px;background:var(--accent,#2f6bff);color:#fff;display:grid;place-items:center;font-family:'Newsreader',serif;font-style:italic;font-weight:600;font-size:21px">MM</span>
+        <span style="line-height:1.05">
+          <span style="display:block;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.66);font-weight:700">Metzgerei</span>
+          <span style="display:block;font-family:'Newsreader',serif;font-size:23px;color:#fff;font-weight:600">Menhorn</span>
+        </span>
+      </a>
+      <nav style="display:flex;align-items:center;gap:26px;flex-wrap:wrap">
+        <sc-for list="{{ nav }}" as="item" hint-placeholder-count="5">
+          <a href="{{ item.href }}" style="text-decoration:none;color:rgba(255,255,255,.9);font-weight:500;font-size:15px;padding:4px 0">{{ item.label }}</a>
+        </sc-for>
+      </nav>
+      <div style="display:flex;align-items:center;gap:18px;flex-shrink:0">
+        <span style="font-size:14px;color:rgba(255,255,255,.75);font-weight:600;white-space:nowrap">(0 98 35) 96 823</span>
+        <a href="#kontakt" style="text-decoration:none;background:var(--accent,#2f6bff);color:#fff;font-weight:600;font-size:14.5px;padding:11px 20px;border-radius:999px">Kontakt</a>
+      </div>
+    </div>
+  </header>
+
+  <section style="background:#0f2547;color:#f3eee2;overflow:hidden">
+    <div style="position:relative;width:100%;height:clamp(220px,24vw,380px);overflow:hidden;background:#0a1730">
+      <sc-for list="{{ slides }}" as="s" hint-placeholder-count="1">
+        <div style="position:absolute;inset:0;transition:opacity 1.2s ease;opacity:{{ s.op }};background-color:{{ s.tone }};background-image:radial-gradient(120% 150% at 30% 18%, rgba(255,255,255,.10), rgba(0,0,0,.18));display:flex;align-items:center;justify-content:center">
+          <span style="font-family:ui-monospace,monospace;font-size:13px;letter-spacing:.06em;color:rgba(255,255,255,.5)">[ Foto: {{ s.label }} ]</span>
+        </div>
+      </sc-for>
+      <div style="position:absolute;left:0;right:0;bottom:0;height:76px;background:linear-gradient(0deg,rgba(8,16,34,.62),rgba(8,16,34,0))"></div>
+      <div style="position:absolute;left:0;right:0;bottom:0;z-index:2">
+        <div style="max-width:1200px;margin:0 auto;padding:0 28px 18px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px">
+          <sc-if value="{{ showStatus }}" hint-placeholder-val="{{ true }}">
+            <span style="display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:600;color:rgba(255,255,255,.92)"><span style="width:8px;height:8px;border-radius:50%;background:{{ openDot }}"></span>{{ openText }}</span>
+          </sc-if>
+          <div style="display:flex;gap:8px">
+            <sc-for list="{{ slides }}" as="s" hint-placeholder-count="4"><span style="height:8px;border-radius:999px;transition:all .4s;width:{{ s.dotW }};background:{{ s.dotbg }}"></span></sc-for>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="max-width:1200px;margin:0 auto;padding:48px 28px 60px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:44px;align-items:center">
+      <div>
+        <span style="display:inline-block;text-transform:uppercase;letter-spacing:.2em;font-size:13px;font-weight:700;color:#7fd0ec;margin-bottom:18px">Ehingen · Metzgerhandwerk seit über 30 Jahren</span>
+        <h1 style="font-family:'Newsreader',serif;font-weight:500;font-size:clamp(40px,5.2vw,62px);line-height:1.0;letter-spacing:-.015em;margin:0;color:#fff;max-width:15ch">Handwerk, das man schmeckt.</h1>
+        <p style="font-size:clamp(16px,1.4vw,19px);line-height:1.6;max-width:48ch;margin:22px 0 30px;color:rgba(243,238,226,.85)">Wurst- und Fleischspezialitäten nach Originalrezepten, täglich frisch im eigenen Haus produziert. Dazu Partyservice und Catering für jeden Anlass.</p>
+        <div style="display:flex;gap:14px;flex-wrap:wrap">
+          <a href="#partyservice" style="text-decoration:none;background:var(--accent,#2f6bff);color:#fff;font-weight:600;font-size:16px;padding:15px 28px;border-radius:999px;box-shadow:0 10px 28px rgba(47,107,255,.34)">Partyservice anfragen</a>
+          <a href="#angebote" style="text-decoration:none;border:1.5px solid rgba(255,255,255,.42);color:#fff;font-weight:600;font-size:16px;padding:15px 28px;border-radius:999px">Angebote der Woche</a>
+        </div>
+      </div>
+      <sc-if value="{{ showOffers }}" hint-placeholder-val="{{ true }}">
+      <div style="background:#fff;border-radius:20px;padding:24px 24px 20px;box-shadow:0 22px 50px rgba(0,0,0,.32);width:100%;max-width:420px;justify-self:end;color:#1c1b18">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding-bottom:14px;border-bottom:1px solid #ece1cd;margin-bottom:4px">
+          <span style="font-family:'Newsreader',serif;font-size:20px;font-weight:600;color:#13315c">Angebote der Woche</span>
+          <span style="font-size:12.5px;font-weight:700;color:var(--accent,#2f6bff);white-space:nowrap">{{ offerRange }}</span>
+        </div>
+        <sc-for list="{{ offersTeaser }}" as="o" hint-placeholder-count="4">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0;border-bottom:1px solid #f3ebda">
+            <span style="line-height:1.3">
+              <span style="display:block;font-weight:600;font-size:15px;color:#2c2a24">{{ o.name }}</span>
+              <span style="display:block;font-size:12.5px;color:#9a8f7a">{{ o.desc }}</span>
+            </span>
+            <span style="font-family:'Newsreader',serif;font-size:19px;font-weight:600;color:var(--accent,#2f6bff);white-space:nowrap">{{ o.price }}</span>
+          </div>
+        </sc-for>
+        <a href="#angebote" style="display:flex;align-items:center;justify-content:space-between;text-decoration:none;color:var(--accent,#2f6bff);font-weight:600;font-size:14.5px;padding-top:14px">Alle Angebote ansehen <span>→</span></a>
+      </div>
+      </sc-if>
+    </div>
+  </section>
+
+  <section style="background:#fffdf8;border-bottom:1px solid #ece1cd">
+    <div style="max-width:1200px;margin:0 auto;padding:46px 28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:34px">
+      <sc-for list="{{ values }}" as="v" hint-placeholder-count="4">
+        <div>
+          <div style="width:32px;height:3px;background:var(--accent,#2350d8);border-radius:2px;margin-bottom:15px"></div>
+          <h3 style="font-family:'Newsreader',serif;font-size:21px;font-weight:600;color:#13315c;margin:0 0 6px">{{ v.title }}</h3>
+          <p style="margin:0;font-size:15px;line-height:1.5;color:#7a715f">{{ v.text }}</p>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section id="handwerk" style="max-width:1200px;margin:0 auto;padding:84px 28px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:56px;align-items:center">
+      <div style="position:relative;aspect-ratio:4/3.4;border-radius:20px;overflow:hidden;background:repeating-linear-gradient(135deg,#e8dec9 0,#e8dec9 11px,#dfd3ba 11px,#dfd3ba 22px);border:1px solid #e3d8c2">
+        <span style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:ui-monospace,monospace;font-size:12.5px;color:#8a7f6a;text-align:center;line-height:1.6">[ Familie Menhorn<br>+ Produktion ]</span>
+      </div>
+      <div>
+        <span style="display:inline-block;text-transform:uppercase;letter-spacing:.2em;font-size:13px;font-weight:700;color:var(--accent,#2350d8);margin-bottom:18px">Über uns</span>
+        <h2 style="font-family:'Newsreader',serif;font-weight:500;font-size:clamp(30px,4vw,46px);line-height:1.08;color:#13315c;margin:0 0 22px;letter-spacing:-.01em">Wir produzieren noch echte<br>handwerkliche Qualität.</h2>
+        <p style="font-size:17.5px;line-height:1.65;color:#4a463d;margin:0 0 16px;max-width:52ch">Nach Originalrezepten, mit Zeit und Sorgfalt — so wie Metzgerhandwerk sein soll. Von der Wurst über den Braten bis zur Spezialität entsteht bei uns alles in der eigenen Produktion.</p>
+        <p style="font-size:17.5px;line-height:1.65;color:#4a463d;margin:0;max-width:52ch">Gerne begrüßen wir Sie auch persönlich bei uns im Geschäft in Ehingen.</p>
+        <a href="#kontakt" style="display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:var(--accent,#2350d8);font-weight:600;font-size:16px;margin-top:26px">Besuchen Sie uns →</a>
+      </div>
+    </div>
+  </section>
+
+  <sc-if value="{{ showOffers }}" hint-placeholder-val="{{ true }}">
+  <section id="angebote" style="background:#fdf6e3;border-top:1px solid #efe6cf;border-bottom:1px solid #efe6cf">
+    <div style="max-width:1200px;margin:0 auto;padding:84px 28px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:44px">
+        <div>
+          <span style="display:inline-block;text-transform:uppercase;letter-spacing:.2em;font-size:13px;font-weight:700;color:var(--accent,#2350d8);margin-bottom:14px">Frisch aus der Theke</span>
+          <h2 style="font-family:'Newsreader',serif;font-weight:500;font-size:clamp(30px,4vw,46px);line-height:1.05;color:#13315c;margin:0;letter-spacing:-.01em">Angebote der Woche</h2>
+        </div>
+        <div style="text-align:right">
+          <div style="font-weight:700;font-size:17px;color:#13315c">{{ offerRange }}</div>
+          <div style="font-size:14px;color:#9a8f7a;margin-top:3px">Solange der Vorrat reicht</div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px">
+        <sc-for list="{{ offers }}" as="o" hint-placeholder-count="6">
+          <article style="background:#fffdf8;border:1px solid #ece1cd;border-radius:16px;padding:24px 24px 20px;display:flex;flex-direction:column">
+            <h3 style="font-family:'Newsreader',serif;font-size:22px;font-weight:600;color:#13315c;margin:0">{{ o.name }}</h3>
+            <p style="margin:7px 0 0;color:#7a715f;font-size:15px;line-height:1.45">{{ o.desc }}</p>
+            <div style="margin-top:18px;padding-top:16px;border-top:1px dashed #e3d8c2;display:flex;align-items:baseline;justify-content:space-between">
+              <span style="font-size:12.5px;color:#9a8f7a;text-transform:uppercase;letter-spacing:.1em;font-weight:600">100 g</span>
+              <span style="font-family:'Newsreader',serif;font-size:27px;font-weight:600;color:var(--accent,#2350d8)">{{ o.price }}</span>
+            </div>
+          </article>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+  </sc-if>
+
+  <section id="partyservice" style="background:#13315c;color:#f3eee2;position:relative;overflow:hidden">
+    <div style="position:absolute;inset:0;opacity:.5;background:repeating-linear-gradient(135deg,#14335f 0,#14335f 16px,#16386a 16px,#16386a 32px)"></div>
+    <div style="position:relative;max-width:1200px;margin:0 auto;padding:84px 28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:48px;align-items:center">
+      <div>
+        <span style="display:inline-block;text-transform:uppercase;letter-spacing:.2em;font-size:13px;font-weight:700;color:#7fd0ec;margin-bottom:18px">Partyservice &amp; Catering</span>
+        <h2 style="font-family:'Newsreader',serif;font-weight:500;font-size:clamp(30px,4vw,48px);line-height:1.06;margin:0 0 20px;letter-spacing:-.01em">Sie planen ein Fest?<br>Wir kümmern uns um den Rest.</h2>
+        <p style="font-size:18px;line-height:1.6;color:rgba(243,238,226,.82);max-width:50ch;margin:0 0 30px">Vom kalten Buffet bis zum warmen Menü — frisch zubereitet, liebevoll angerichtet und pünktlich geliefert. Sprechen Sie uns einfach an, wir beraten Sie gerne.</p>
+        <div style="display:flex;gap:14px;flex-wrap:wrap">
+          <a href="#kontakt" style="text-decoration:none;background:var(--accent,#2350d8);color:#fff;font-weight:600;font-size:16px;padding:16px 28px;border-radius:999px">Jetzt anfragen</a>
+          <a href="tel:+4998359 6823" style="text-decoration:none;border:1.5px solid rgba(243,238,226,.4);color:#f3eee2;font-weight:600;font-size:16px;padding:16px 28px;border-radius:999px">(0 98 35) 96 823</a>
+        </div>
+      </div>
+      <div style="position:relative;aspect-ratio:4/3.2;border-radius:20px;overflow:hidden;background:repeating-linear-gradient(135deg,#1b3a68 0,#1b3a68 11px,#1f3f70 11px,#1f3f70 22px);border:1px solid rgba(255,255,255,.12)">
+        <span style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:ui-monospace,monospace;font-size:12.5px;color:rgba(243,238,226,.55);text-align:center;line-height:1.6">[ Buffet / Platten<br>Foodfoto ]</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="kontakt" style="max-width:1200px;margin:0 auto;padding:84px 28px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:48px">
+      <div>
+        <span style="display:inline-block;text-transform:uppercase;letter-spacing:.2em;font-size:13px;font-weight:700;color:var(--accent,#2350d8);margin-bottom:16px">Öffnungszeiten</span>
+        <h2 style="font-family:'Newsreader',serif;font-weight:500;font-size:clamp(28px,3.4vw,40px);line-height:1.08;color:#13315c;margin:0 0 24px">Wann wir für Sie da sind</h2>
+        <div style="background:#fffdf8;border:1px solid #ece1cd;border-radius:18px;overflow:hidden">
+          <sc-for list="{{ hours }}" as="row" hint-placeholder-count="4">
+            <div style="display:flex;justify-content:space-between;gap:20px;padding:16px 22px;border-bottom:1px solid #f0e7d5">
+              <span style="font-weight:600;color:#2c2a24;font-size:15.5px">{{ row.day }}</span>
+              <span style="text-align:right">
+
+                <sc-for list="{{ row.times }}" as="t" hint-placeholder-count="1">
+                  <span style="display:block;color:#5a5448;font-size:15.5px">{{ t }}</span>
+                </sc-for>
+              </span>
+            </div>
+          </sc-for>
+        </div>
+        <div style="margin-top:28px;line-height:1.7;font-size:16px;color:#4a463d">
+          <div style="font-family:'Newsreader',serif;font-size:20px;color:#13315c;font-weight:600;margin-bottom:8px">Metzgerei Friedrich Menhorn</div>
+          Am Mühlbach 8 · 91725 Ehingen<br>
+          Tel.: <a href="tel:+4998359 6823" style="text-decoration:none;color:var(--accent,#2350d8);font-weight:600">(0 98 35) 96 823</a> · Fax: (0 98 35) 96 824<br>
+          E-Mail: <a href="mailto:info@metzgerei-menhorn.de" style="text-decoration:none;color:var(--accent,#2350d8);font-weight:600">info@metzgerei-menhorn.de</a>
+        </div>
+      </div>
+      <div style="position:relative;min-height:340px;border-radius:20px;overflow:hidden;background:repeating-linear-gradient(135deg,#e8dec9 0,#e8dec9 11px,#dfd3ba 11px,#dfd3ba 22px);border:1px solid #e3d8c2">
+        <span style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:ui-monospace,monospace;font-size:12.5px;color:#8a7f6a;text-align:center;line-height:1.6">[ Karte / Standort<br>Am Mühlbach 8, Ehingen ]</span>
+      </div>
+    </div>
+  </section>
+
+  <footer style="background:#0f2547;color:rgba(243,238,226,.72)">
+    <div style="max-width:1200px;margin:0 auto;padding:48px 28px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap">
+      <div style="display:flex;align-items:center;gap:12px">
+        <span style="width:38px;height:38px;border-radius:11px;background:var(--accent,#2350d8);color:#fff;display:grid;place-items:center;font-family:'Newsreader',serif;font-style:italic;font-weight:600;font-size:18px">MM</span>
+        <span style="font-family:'Newsreader',serif;font-size:19px;color:#f3eee2;font-weight:600">Metzgerei Menhorn</span>
+      </div>
+      <nav style="display:flex;gap:24px;flex-wrap:wrap;font-size:14.5px">
+        <a href="#angebote" style="text-decoration:none;color:rgba(243,238,226,.78)">Angebote</a>
+        <a href="#partyservice" style="text-decoration:none;color:rgba(243,238,226,.78)">Partyservice</a>
+        <a href="#kontakt" style="text-decoration:none;color:rgba(243,238,226,.78)">Kontakt</a>
+        <a href="#kontakt" style="text-decoration:none;color:rgba(243,238,226,.78)">Impressum</a>
+      </nav>
+      <div style="font-size:13.5px;color:rgba(243,238,226,.5)">© {{ year }} Metzgerei Menhorn · Ehingen</div>
+    </div>
+  </footer>
+
+  <template id="__bundler_thumbnail">
+    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <rect width="100" height="100" rx="16" fill="#0f2547"></rect>
+      <text x="50" y="50" dy="0.34em" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="700" font-size="36" fill="#2f6bff">MM</text>
+    </svg>
+  </template>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;accent&quot;: { &quot;editor&quot;:&quot;color&quot;, &quot;default&quot;:&quot;#2f6bff&quot;, &quot;tsType&quot;:&quot;string&quot;, &quot;options&quot;:[&quot;#2f6bff&quot;,&quot;#13315c&quot;,&quot;#1f8a5b&quot;,&quot;#b5532e&quot;], &quot;section&quot;:&quot;Stil&quot; },
+  &quot;showWeeklyOffers&quot;: { &quot;editor&quot;:&quot;boolean&quot;, &quot;default&quot;:true, &quot;tsType&quot;:&quot;boolean&quot;, &quot;section&quot;:&quot;Inhalt&quot; },
+  &quot;showOpenStatus&quot;: { &quot;editor&quot;:&quot;boolean&quot;, &quot;default&quot;:true, &quot;tsType&quot;:&quot;boolean&quot;, &quot;section&quot;:&quot;Inhalt&quot; }
+}">
+class Component extends DCLogic {
+  state = { idx: 0 };
+  photos(){
+    return [
+      { label:'Verkaufstheke', tone:'#1d3d62' },
+      { label:'Unser Laden', tone:'#22484f' },
+      { label:'Wurst-Spezialitäten', tone:'#3a2f4e' },
+      { label:'Käse & Feines', tone:'#244063' }
+    ];
+  }
+  componentDidMount(){
+    this.applyAccent();
+    this._t = setInterval(()=>this.forceUpdate(), 60000);
+    const n = this.photos().length;
+    this._s = setInterval(()=>this.setState(s=>({ idx:(s.idx+1)%n })), 3800);
+  }
+  componentDidUpdate(){ this.applyAccent(); }
+  componentWillUnmount(){ clearInterval(this._t); clearInterval(this._s); }
+  applyAccent(){
+    try { document.documentElement.style.setProperty('--accent', this.props.accent || '#2f6bff'); } catch(e){}
+  }
+  openStatus(){
+    const now = new Date();
+    const day = now.getDay();
+    const m = now.getHours()*60 + now.getMinutes();
+    let intervals = [];
+    if (day === 1) intervals = [[420,780]];
+    else if (day >= 2 && day <= 5) intervals = [[420,780],[900,1080]];
+    else if (day === 6) intervals = [[420,720]];
+    const open = intervals.some(([a,b]) => m >= a && m < b);
+    return open
+      ? { text: 'Jetzt geöffnet', color: '#3a9b5c' }
+      : { text: 'Aktuell geschlossen', color: '#b07a52' };
+  }
+  renderVals(){
+    const st = this.openStatus();
+    const idx = this.state.idx;
+    const slides = this.photos().map((p, i) => ({
+      label: p.label, tone: p.tone,
+      op: i === idx ? 1 : 0,
+      dotbg: i === idx ? '#ffffff' : 'rgba(255,255,255,.45)',
+      dotW: i === idx ? '22px' : '8px'
+    }));
+    const offers = [
+      { name:'Champignonwurst', desc:'mit Champignoneinlage', price:'1,55 €' },
+      { name:'Balkanwürstchen', desc:'traditionell geräuchert', price:'1,65 €' },
+      { name:'Krustenbraten', desc:'mit knuspriger Grillkruste', price:'1,69 €' },
+      { name:'Blutwurst', desc:'traditionell geräuchert', price:'1,09 €' },
+      { name:'Grünländer', desc:'nussig im Geschmack', price:'1,85 €' },
+      { name:'Schnitzel vom Schwein', desc:'aus der Oberschale', price:'1,09 €' }
+    ];
+    return {
+      slides,
+      nav: [
+        { label:'Startseite', href:'#top' },
+        { label:'Über uns', href:'#handwerk' },
+        { label:'Angebote', href:'#angebote' },
+        { label:'Partyservice', href:'#partyservice' },
+        { label:'Kontakt', href:'#kontakt' }
+      ],
+      values: [
+        { title:'Originalrezepte', text:'Seit Generationen unverändert weitergegeben und bewahrt.' },
+        { title:'Eigene Produktion', text:'Wurst, Braten und Spezialitäten täglich frisch im Haus.' },
+        { title:'Partyservice', text:'Catering und Buffets für Feiern jeder Größe.' },
+        { title:'Ausgezeichnet', text:'Prämierte Qualität aus dem Metzgerhandwerk.' }
+      ],
+      offers,
+      offersTeaser: offers.slice(0, 4),
+      offerRange: '29.06. – 04.07.2026',
+      hours: [
+        { day:'Montag', times:['7.00 – 13.00 Uhr'] },
+        { day:'Dienstag – Freitag', times:['7.00 – 13.00 Uhr','15.00 – 18.00 Uhr'] },
+        { day:'Samstag', times:['7.00 – 12.00 Uhr'] },
+        { day:'Sonntag', times:['geschlossen'] }
+      ],
+      openText: st.text,
+      openDot: st.color,
+      showStatus: this.props.showOpenStatus !== false,
+      showOffers: this.props.showWeeklyOffers !== false,
+      year: new Date().getFullYear()
+    };
+  }
+}
+</script>
+</body>
+</html>

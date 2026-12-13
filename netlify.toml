@@ -1,0 +1,8 @@
+# Netlify-Build-Konfiguration für die Eleventy-Site.
+# Decap CMS (Git Gateway + Identity) wird im Netlify-Dashboard aktiviert.
+[build]
+  command = "npm run build"
+  publish = "_site"
+
+[build.environment]
+  NODE_VERSION = "20"

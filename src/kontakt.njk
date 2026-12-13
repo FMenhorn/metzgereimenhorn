@@ -1,0 +1,36 @@
+---
+layout: base.njk
+title: "Kontakt & Öffnungszeiten · Metzgerei Menhorn"
+description: "Metzgerei Menhorn, Am Mühlbach 8, 91725 Ehingen. Öffnungszeiten, Telefon, E-Mail und Anfahrt."
+---
+
+<section style="max-width:1200px;margin:0 auto;padding:84px 28px">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:48px">
+    <div>
+      <span style="display:inline-block;text-transform:uppercase;letter-spacing:.2em;font-size:13px;font-weight:700;color:var(--accent);margin-bottom:16px">Öffnungszeiten</span>
+      <h1 style="font-family:'Newsreader',serif;font-weight:500;font-size:clamp(30px,3.6vw,44px);line-height:1.08;color:#13315c;margin:0 0 24px">Wann wir für Sie da sind</h1>
+      <div style="background:#fffdf8;border:1px solid #ece1cd;border-radius:18px;overflow:hidden">
+        {% for row in site.hours %}
+        <div style="display:flex;justify-content:space-between;gap:20px;padding:16px 22px;border-bottom:1px solid #f0e7d5">
+          <span style="font-weight:600;color:#2c2a24;font-size:15.5px">{{ row.day }}</span>
+          <span style="text-align:right">
+            {% for t in row.times %}<span style="display:block;color:#5a5448;font-size:15.5px">{{ t }}</span>{% endfor %}
+          </span>
+        </div>
+        {% endfor %}
+      </div>
+      <div style="margin-top:28px;line-height:1.7;font-size:16px;color:#4a463d">
+        <div style="font-family:'Newsreader',serif;font-size:20px;color:#13315c;font-weight:600;margin-bottom:8px">{{ site.name }}</div>
+        {{ site.address.street }} · {{ site.address.zip }} {{ site.address.city }}<br>
+        Tel.: <a href="tel:{{ site.phoneTel }}" style="text-decoration:none;color:var(--accent);font-weight:600">{{ site.phone }}</a> · Fax: {{ site.fax }}<br>
+        E-Mail: <a href="mailto:{{ site.email }}" style="text-decoration:none;color:var(--accent);font-weight:600">{{ site.email }}</a>
+      </div>
+    </div>
+    <div style="position:relative;min-height:340px;border-radius:20px;overflow:hidden;background:repeating-linear-gradient(135deg,#e8dec9 0,#e8dec9 11px,#dfd3ba 11px,#dfd3ba 22px);border:1px solid #e3d8c2">
+      <span style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:ui-monospace,monospace;font-size:12.5px;color:#8a7f6a;text-align:center;line-height:1.6">[ Karte / Standort<br>{{ site.address.street }}, {{ site.address.city }} ]</span>
+    </div>
+  </div>
+</section>
+
+{# TODO: echte Karte/Anfahrt einbetten (z. B. OpenStreetMap-iframe oder Google Maps).
+   Optional Kontaktformular über externen Dienst (Netlify Forms / Formspree). #}

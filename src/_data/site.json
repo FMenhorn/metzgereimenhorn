@@ -1,0 +1,21 @@
+{
+  "name": "Metzgerei Friedrich Menhorn",
+  "shortName": "Metzgerei Menhorn",
+  "city": "Ehingen",
+  "eyebrow": "Ehingen · Metzgerhandwerk seit über 30 Jahren",
+  "address": {
+    "street": "Am Mühlbach 8",
+    "zip": "91725",
+    "city": "Ehingen"
+  },
+  "phone": "(0 98 35) 96 823",
+  "phoneTel": "+49983596823",
+  "fax": "(0 98 35) 96 824",
+  "email": "info@metzgerei-menhorn.de",
+  "hours": [
+    { "day": "Montag", "times": ["7.00 – 13.00 Uhr"] },
+    { "day": "Dienstag – Freitag", "times": ["7.00 – 13.00 Uhr", "15.00 – 18.00 Uhr"] },
+    { "day": "Samstag", "times": ["7.00 – 12.00 Uhr"] },
+    { "day": "Sonntag", "times": ["geschlossen"] }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "range": "29.06. – 04.07.2026",
+  "note": "Solange der Vorrat reicht",
+  "unit": "100 g",
+  "items": [
+    { "name": "Champignonwurst", "desc": "mit Champignoneinlage", "price": "1,55 €" },
+    { "name": "Balkanwürstchen", "desc": "traditionell geräuchert", "price": "1,65 €" },
+    { "name": "Krustenbraten", "desc": "mit knuspriger Grillkruste", "price": "1,69 €" },
+    { "name": "Blutwurst", "desc": "traditionell geräuchert", "price": "1,09 €" },
+    { "name": "Grünländer", "desc": "nussig im Geschmack", "price": "1,85 €" },
+    { "name": "Schnitzel vom Schwein", "desc": "aus der Oberschale", "price": "1,09 €" }
+  ]
+}

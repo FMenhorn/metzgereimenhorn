@@ -1,0 +1,78 @@
+# CLAUDE.md — Metzgerei Menhorn Website
+
+## Was das ist
+Statische Website für die Metzgerei Menhorn (Ehingen). Dunkelblauer Marken-Look,
+Foto-Banner-Slider, Wochenangebote, Öffnungszeiten, Partyservice, Kontakt.
+
+## Architektur: Multi-Page SSG (umgesetzt)
+**Eleventy (11ty) v3**, mehrseitige statische Site mit gemeinsamem Layout
+(Header/Footer/Navigation). Die alte Single-Page-Vorlage ist in einzelne Seiten je
+Thema aufgeteilt. Inhalte zentral in `src/_data/` (JSON).
+
+- **Hosting/Deploy:** **Netlify** (Build aus dem Git-Repo, `netlify.toml`). Code liegt
+  auf **GitHub** (`FMenhorn/metzgereimenhorn`, Branch `main`) — Netlify baut & deployt
+  bei jedem Push (Netlify-Anbindung noch einzurichten).
+- **CMS (geplant, noch nicht eingebaut):** **Decap CMS** unter `/admin` mit Netlify
+  Identity + Git Gateway — damit der Inhaber Angebote/Texte ohne Code pflegt.
+  → Plan & nächste Schritte in **`BUILD_PLAN.md`**.
+
+## Projektstruktur
+```
+.eleventy.js          ← Eleventy-Konfig (input src/, output _site/)
+netlify.toml          ← Netlify-Build (npm run build → _site)
+package.json          ← Scripts: dev / build / clean
+src/
+  _data/              ← Inhalte (Single Source of Truth)
+    site.json         ← Name, Adresse, Tel/Fax/E-Mail, Öffnungszeiten
+    offers.json       ← Wochenangebote (Zeitraum + Artikel) — speist Startseite + /angebote
+    nav.json          ← Navigationspunkte
+    values.json       ← Werte-Leiste (Startseite)
+    slides.json       ← Slider-Platzhalter
+  _includes/base.njk  ← gemeinsames Layout: <head>, Header (navy), Footer
+  assets/
+    css/main.css      ← globale Tokens/Reset (--accent); restl. Styles inline
+    js/main.js        ← Slider (Crossfade) + Live-Öffnungsstatus
+  robots.txt
+  index.njk           ← Startseite: Slider/Hero (Angebote-Karte), Werte-Leiste
+                         (verlinkt zu Unterseiten), Öffnungszeiten — bewusst schlank,
+                         keine vollen Teaser-Wiederholungen der Unterseiten
+  ueber-uns.njk · angebote.njk · partyservice.njk · kontakt.njk
+  impressum.njk · datenschutz.njk
+```
+Pretty-URLs: `ueber-uns.njk` → `/ueber-uns/`. Aktive Nav wird via `page.url` hervorgehoben.
+
+## Build & Dev
+```
+npm install
+npm run dev      # lokaler Server mit Live-Reload → _site/
+npm run build    # Produktions-Build nach _site/
+```
+Deploy läuft über Netlify automatisch beim Git-Push (kein manueller Upload).
+
+## Referenzdateien (Vorlage, nicht mehr ausgeliefert)
+- `source/Metzgerei Menhorn.dc.html` — ursprüngliche „Design Component"-Vorlage
+  (Markup + Logik + Inline-Styles). Quelle für Layout/Inhalte. `support.js` nur Laufzeit.
+- `preview/index.html` — gebündelter Single-File-Stand der alten Startseite (visuelle Referenz).
+- `docs/DESIGN.md` — **vollständige Design-Spezifikation** (Farben, Typo, Maße, Sektionen).
+  Maßgeblich für pixelgenaue Umsetzung.
+- `screenshots/` — High-Fidelity-Referenz je Sektion.
+
+## Design-Token (Kurz)
+Akzent `--accent: #2f6bff` · Navy `#0f2547`/`#13315c`/`#0a1f3d` · Creme `#f5efe6` ·
+Cyan-Eyebrow `#7fd0ec` · Fonts: **Newsreader** (Display/Serif) + **Hanken Grotesk** (UI).
+Volle Liste in `docs/DESIGN.md`.
+
+## Konventionen
+- Styling ist überwiegend **inline** an den Komponenten (wie in der Vorlage); global nur
+  Reset + `--accent` in `src/assets/css/main.css`.
+- Responsiv ohne Media Queries: `clamp()`, `flex-wrap`, `grid auto-fit minmax()`.
+  Ausnahme: das **Header-Hamburger-Menü** (≤ 900px) nutzt eine Media Query in
+  `main.css` + kleinen Toggle in `main.js` (`.nav-toggle` / `.site-nav.is-open`).
+- Inhalte zentral in `src/_data/*.json` halten — nicht ins Markup duplizieren.
+
+## Offene TODOs
+- **Netlify** mit dem GitHub-Repo verbinden.
+- **Decap CMS** unter `/admin` einrichten (Config + Netlify Identity/Git Gateway).
+- **Echte Fotos** (Querformat, hochauflösend) — Slider + Bild-Flächen sind Platzhalter.
+- **Texte** für Partyservice und Über uns (vom Inhaber, nicht erfinden).
+- **Impressum & Datenschutz** — aktuell Platzhalter/Entwurf; echte Daten/Generator nötig.

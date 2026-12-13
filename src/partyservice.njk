@@ -1,0 +1,37 @@
+---
+layout: base.njk
+title: "Partyservice & Catering · Metzgerei Menhorn"
+description: "Partyservice und Catering der Metzgerei Menhorn in Ehingen — kalte Buffets, warme Menüs und Platten, frisch zubereitet und pünktlich geliefert."
+---
+
+<section style="background:#13315c;color:#f3eee2;position:relative;overflow:hidden">
+  <div style="position:absolute;inset:0;opacity:.5;background:repeating-linear-gradient(135deg,#14335f 0,#14335f 16px,#16386a 16px,#16386a 32px)"></div>
+  <div style="position:relative;max-width:1200px;margin:0 auto;padding:84px 28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:48px;align-items:center">
+    <div>
+      <span style="display:inline-block;text-transform:uppercase;letter-spacing:.2em;font-size:13px;font-weight:700;color:#7fd0ec;margin-bottom:18px">Partyservice &amp; Catering</span>
+      <h1 style="font-family:'Newsreader',serif;font-weight:500;font-size:clamp(32px,4vw,50px);line-height:1.06;margin:0 0 20px;letter-spacing:-.01em">Sie planen ein Fest?<br>Wir kümmern uns um den Rest.</h1>
+      <p style="font-size:18px;line-height:1.6;color:rgba(243,238,226,.82);max-width:50ch;margin:0 0 30px">Vom kalten Buffet bis zum warmen Menü — frisch zubereitet, liebevoll angerichtet und pünktlich geliefert. Sprechen Sie uns einfach an, wir beraten Sie gerne.</p>
+      <div style="display:flex;gap:14px;flex-wrap:wrap">
+        <a href="/kontakt/" style="text-decoration:none;background:var(--accent);color:#fff;font-weight:600;font-size:16px;padding:16px 28px;border-radius:999px">Jetzt anfragen</a>
+        <a href="tel:{{ site.phoneTel }}" style="text-decoration:none;border:1.5px solid rgba(243,238,226,.4);color:#f3eee2;font-weight:600;font-size:16px;padding:16px 28px;border-radius:999px">{{ site.phone }}</a>
+      </div>
+    </div>
+    <div style="position:relative;aspect-ratio:4/3.2;border-radius:20px;overflow:hidden;background:repeating-linear-gradient(135deg,#1b3a68 0,#1b3a68 11px,#1f3f70 11px,#1f3f70 22px);border:1px solid rgba(255,255,255,.12)">
+      <span style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:ui-monospace,monospace;font-size:12.5px;color:rgba(243,238,226,.55);text-align:center;line-height:1.6">[ Buffet / Platten<br>Foodfoto ]</span>
+    </div>
+  </div>
+</section>
+
+<section style="max-width:1200px;margin:0 auto;padding:84px 28px">
+  <div style="max-width:60ch">
+    <h2 style="font-family:'Newsreader',serif;font-weight:500;font-size:clamp(26px,3.2vw,38px);line-height:1.1;color:#13315c;margin:0 0 18px">So einfach geht's</h2>
+    <p style="font-size:17.5px;line-height:1.65;color:#4a463d;margin:0 0 26px">Rufen Sie uns an oder schreiben Sie uns eine E-Mail mit Anlass, Personenzahl und Wunschtermin — wir stellen Ihr Angebot zusammen.</p>
+    <div style="display:flex;gap:14px;flex-wrap:wrap">
+      <a href="tel:{{ site.phoneTel }}" style="text-decoration:none;background:var(--accent);color:#fff;font-weight:600;font-size:16px;padding:15px 28px;border-radius:999px">{{ site.phone }}</a>
+      <a href="mailto:{{ site.email }}" style="text-decoration:none;border:1.5px solid #c9bda3;color:#13315c;font-weight:600;font-size:16px;padding:15px 28px;border-radius:999px">{{ site.email }}</a>
+    </div>
+  </div>
+</section>
+
+{# TODO (Inhalte vom Inhaber): konkrete Buffet-/Platten-Angebote, Preise pro Person,
+   Vorlaufzeiten, Liefergebiet — vom Inhaber einholen, nicht erfinden. #}

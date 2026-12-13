@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a1f3d">
+  <link rel="icon" type="image/svg+xml" href="/assets/images/mm-logo-swung.svg">
+  <link rel="apple-touch-icon" href="/assets/images/mm-logo-swung-1024.png">
+  <title>{{ title }}</title>
+  <meta name="description" content="{{ description }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/main.css">
+</head>
+<body>
+<div id="top" style="font-family:'Hanken Grotesk',system-ui,sans-serif;color:#1c1b18;background:#f5efe6">
+
+  <header style="position:sticky;top:0;z-index:50;background:#0a1f3d;border-bottom:1px solid rgba(255,255,255,.08)">
+    <div style="max-width:1200px;margin:0 auto;padding:15px 28px;display:flex;align-items:center;justify-content:space-between;gap:22px">
+      <a href="/" style="display:flex;align-items:center;gap:12px;text-decoration:none;flex-shrink:0">
+        <img src="/assets/images/mm-logo-swung.svg" alt="Metzgerei Menhorn" width="48" height="44" style="height:44px;width:auto;display:block;flex-shrink:0">
+        <span style="line-height:1.05">
+          <span style="display:block;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.66);font-weight:700">Metzgerei</span>
+          <span style="display:block;font-family:'Newsreader',serif;font-size:23px;color:#fff;font-weight:600">Menhorn</span>
+        </span>
+      </a>
+
+      <button type="button" class="nav-toggle" aria-label="Menü öffnen" aria-expanded="false" aria-controls="site-nav">
+        <span></span><span></span><span></span>
+      </button>
+
+      <div class="site-nav" id="site-nav">
+        <nav class="site-nav__links">
+          {% for item in nav %}
+          <a href="{{ item.href }}" style="text-decoration:none;color:{% if page.url == item.href %}#fff{% else %}rgba(255,255,255,.9){% endif %};font-weight:{% if page.url == item.href %}600{% else %}500{% endif %};font-size:15px;padding:4px 0">{{ item.label }}</a>
+          {% endfor %}
+        </nav>
+        <div class="site-nav__actions">
+          <span style="font-size:14px;color:rgba(255,255,255,.75);font-weight:600;white-space:nowrap">{{ site.phone }}</span>
+          <a href="/kontakt/" class="nav-cta" style="text-decoration:none;background:var(--accent);color:#fff;font-weight:600;font-size:14.5px;padding:11px 20px;border-radius:999px">Kontakt</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  {{ content | safe }}
+
+  <footer style="background:#0f2547;color:rgba(243,238,226,.72)">
+    <div style="max-width:1200px;margin:0 auto;padding:48px 28px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap">
+      <div style="display:flex;align-items:center;gap:12px">
+        <img src="/assets/images/mm-logo-swung.svg" alt="" width="41" height="38" style="height:38px;width:auto;display:block;flex-shrink:0">
+        <span style="font-family:'Newsreader',serif;font-size:19px;color:#f3eee2;font-weight:600">Metzgerei Menhorn</span>
+      </div>
+      <nav style="display:flex;gap:24px;flex-wrap:wrap;font-size:14.5px">
+        <a href="/angebote/" style="text-decoration:none;color:rgba(243,238,226,.78)">Angebote</a>
+        <a href="/partyservice/" style="text-decoration:none;color:rgba(243,238,226,.78)">Partyservice</a>
+        <a href="/kontakt/" style="text-decoration:none;color:rgba(243,238,226,.78)">Kontakt</a>
+        <a href="/impressum/" style="text-decoration:none;color:rgba(243,238,226,.78)">Impressum</a>
+        <a href="/datenschutz/" style="text-decoration:none;color:rgba(243,238,226,.78)">Datenschutz</a>
+      </nav>
+      <div style="font-size:13.5px;color:rgba(243,238,226,.5)">© {{ "" | year }} Metzgerei Menhorn · Ehingen</div>
+    </div>
+  </footer>
+
+</div>
+<script src="/assets/js/main.js" defer></script>
+</body>
+</html>

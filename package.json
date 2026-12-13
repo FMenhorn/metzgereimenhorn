@@ -1,0 +1,14 @@
+{
+  "name": "metzgerei-menhorn",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Statische Website der Metzgerei Menhorn (Ehingen) — Eleventy Multi-Page SSG",
+  "scripts": {
+    "dev": "eleventy --serve",
+    "build": "eleventy",
+    "clean": "rm -rf _site"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.0.0"
+  }
+}

@@ -1,0 +1,81 @@
+/* Globale Tokens & Reset — restliche Styles sind (vorerst) inline an den Komponenten,
+   wie in der Design-Vorlage. Akzentfarbe zentral als CSS-Custom-Property. */
+:root {
+  --accent: #2f6bff;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+/* Navy auf dem Wurzelelement = Farbe der Überscroll-Fläche oben (wie der Header).
+   Der eigentliche Seiteninhalt bleibt cremefarben (body). */
+html { scroll-behavior: smooth; background-color: #0a1f3d; }
+body {
+  background: #f5efe6;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+::selection { background: var(--accent); color: #fff; }
+
+/* Verlinkte Werte-Kacheln auf der Startseite */
+.value-card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  transition: transform .2s ease;
+}
+.value-card:hover { transform: translateY(-3px); }
+.value-card:hover h3 { color: var(--accent); }
+
+/* Header-Navigation: Desktop inline (wie gehabt), Mobil als Hamburger-Menü.
+   .site-nav nutzt display:contents, damit Links + Aktionen auf Desktop direkt im
+   Header-Flex liegen (Logo | Links | Aktionen). Unter 900px klappt alles ins Menü. */
+.nav-toggle { display: none; }
+.site-nav { display: contents; }
+.site-nav__links { display: flex; align-items: center; gap: 26px; flex-wrap: wrap; }
+.site-nav__actions { display: flex; align-items: center; gap: 18px; flex-shrink: 0; }
+
+@media (max-width: 900px) {
+  .nav-toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, .22);
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  .nav-toggle span {
+    display: block;
+    width: 20px;
+    height: 2px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 2px;
+    transition: transform .25s ease, opacity .2s ease;
+  }
+  .nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .site-nav {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    background: #0a1f3d;
+    border-bottom: 1px solid rgba(255, 255, 255, .08);
+    padding: 6px 28px 20px;
+  }
+  .site-nav.is-open { display: flex; }
+  .site-nav__links { flex-direction: column; align-items: stretch; gap: 0; }
+  .site-nav__links a { padding: 13px 0 !important; border-bottom: 1px solid rgba(255, 255, 255, .08); }
+  .site-nav__actions { align-items: stretch; gap: 12px; margin-top: 16px; }
+  .nav-cta { text-align: center; }
+}
