@@ -146,7 +146,14 @@
     step: function () { tone(180, 0.04, 'triangle', 0.03); },
     start: function () { [523, 659, 784, 1046].forEach(function (f, i) { tone(f, 0.12, 'square', 0.05, i * 0.1); }); },
     end: function () { [784, 659, 523, 659, 784, 1046].forEach(function (f, i) { tone(f, 0.14, 'square', 0.05, i * 0.12); }); },
-    door: function () { tone(520, 0.12, 'sawtooth', 0.015, 0, 380); [2093, 2637, 2349, 2794, 2489].forEach(function (f, i) { tone(f, 0.35, 'triangle', 0.035, 0.08 + i * 0.06); }); },
+    // Klassischer Türgong „Ding-Dong": Glockenklang aus Grundton + unharmonischen Obertönen, langes Ausklingen
+    door: function () {
+      [[659.3, 0], [523.3, 0.42]].forEach(function (n) {
+        [[1, 0.07, 1.4], [2.0, 0.025, 0.9], [2.76, 0.018, 0.6], [5.4, 0.008, 0.3]].forEach(function (p) {
+          tone(n[0] * p[0], p[2], 'sine', p[1], n[1]);
+        });
+      });
+    },
     bell: function () { [0, 0.28, 0.56].forEach(function (d) { tone(1568, 0.45, 'triangle', 0.07, d); tone(2349, 0.3, 'sine', 0.03, d); }); },
     oompah: function () { [[147, 0], [440, 0.18], [110, 0.36], [440, 0.54], [147, 0.72], [587, 0.9]].forEach(function (n) { tone(n[0], 0.16, n[0] < 200 ? 'triangle' : 'square', 0.06, n[1]); }); },
     sad: function () { [392, 370, 349, 330].forEach(function (f, i) { tone(f, 0.18, 'triangle', 0.06, i * 0.16); }); }
