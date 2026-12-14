@@ -146,6 +146,7 @@
     step: function () { tone(180, 0.04, 'triangle', 0.03); },
     start: function () { [523, 659, 784, 1046].forEach(function (f, i) { tone(f, 0.12, 'square', 0.05, i * 0.1); }); },
     end: function () { [784, 659, 523, 659, 784, 1046].forEach(function (f, i) { tone(f, 0.14, 'square', 0.05, i * 0.12); }); },
+    door: function () { tone(520, 0.12, 'sawtooth', 0.015, 0, 380); [2093, 2637, 2349, 2794, 2489].forEach(function (f, i) { tone(f, 0.35, 'triangle', 0.035, 0.08 + i * 0.06); }); },
     bell: function () { [0, 0.28, 0.56].forEach(function (d) { tone(1568, 0.45, 'triangle', 0.07, d); tone(2349, 0.3, 'sine', 0.03, d); }); },
     oompah: function () { [[147, 0], [440, 0.18], [110, 0.36], [440, 0.54], [147, 0.72], [587, 0.9]].forEach(function (n) { tone(n[0], 0.16, n[0] < 200 ? 'triangle' : 'square', 0.06, n[1]); }); },
     sad: function () { [392, 370, 349, 330].forEach(function (f, i) { tone(f, 0.18, 'triangle', 0.06, i * 0.16); }); }
@@ -432,8 +433,11 @@
   function setHud(labels, vals) {
     for (var i = 0; i < 3; i++) { if (labels) hudL[i].textContent = labels[i]; hudV[i].textContent = vals[i]; }
   }
+  // Skala je Bestellung zufällig → Ziel steht mal weiter links, mal weiter rechts (ca. 53–87 %)
+  var gaugeSpan = 1.4;
+  function newGaugeSpan() { gaugeSpan = rnd(1.15, 1.9); }
   function setGauge(w, t) {
-    var max = Math.max(t * 1.4, 10);
+    var max = Math.max(t * gaugeSpan, 10);
     gaugeZone.style.left = (t * 0.97 / max * 100) + '%';
     gaugeZone.style.width = (t * 0.06 / max * 100) + '%';
     gaugeTarget.style.left = (t / max * 100) + '%';
@@ -496,7 +500,8 @@
     S.cust = c; S.prod = c.prod; S.target = c.target; S.weight = 0; S.stack = 0; S.over = false;
     S.phase = 'enter'; S.pt = 0; S.butcherMood = 'happy';
     bubble(bubbleC, ''); bubble(bubbleB, '');
-    setGauge(0, c.target);
+    newGaugeSpan(); setGauge(0, c.target);
+    sfx('door');
   }
   function holdStart() {
     if (!S || S.mode !== 'theke' || !S.running) return;
@@ -656,13 +661,13 @@
     controls('answer'); setAnswerEnabled(false);
     setGauge(0, S.target);
     hudKunde();
-    sfx('start');
+    sfx('door'); sfx('start');
   }
   function hudKunde() { setHud(['Punkte', 'Geldbeutel', 'Artikel'], [S.score, euro(Math.max(0, S.money)), Math.min(S.idx + 1, 5) + '/5']); }
   function startItem() {
     var it = S.list[S.idx];
     S.prod = it.prod; S.target = it.target; S.weight = 0; S.stack = 0; S.over = false; S.asks = 0;
-    setGauge(0, S.target);
+    newGaugeSpan(); setGauge(0, S.target);
     bubble(bubbleB, '');
     bubble(bubbleC, fmt(L.order, { g: it.target, p: it.prod.name }));
     S.phase = 'say'; S.pt = 0;
@@ -728,7 +733,7 @@
       if (u >= 1) {
         S.cutting = false; humStop();
         S.phase = 'ask'; S.pt = 0; S.asks++;
-        S.window = Math.max(0.75, 1.9 - S.idx * 0.22 - S.asks * 0.06);
+        S.window = Math.max(1.3, 2.8 - S.idx * 0.25 - S.asks * 0.05);
         S.butcherMood = 'ask';
         bubble(bubbleC, ''); bubble(bubbleB, L.ask, 'bubble-butcher-ask'); sfx('ask');
         setAnswerEnabled(true);
