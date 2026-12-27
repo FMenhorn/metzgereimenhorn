@@ -14,7 +14,7 @@ description: "Partyservice der Metzgerei Menhorn in Ehingen — warme Speisen, k
       <h1 style="font-family:'Newsreader',serif;font-weight:500;font-size:clamp(32px,4vw,50px);line-height:1.06;margin:0 0 20px;letter-spacing:-.01em">Sie planen ein Fest?<br>Wir kümmern uns um den Rest.</h1>
       <p style="font-size:18px;line-height:1.6;color:rgba(243,238,226,.82);max-width:50ch;margin:0 0 30px">Ob kalt oder warm, ob Platten, kaltes Buffet oder kalt-warmes Buffet — Kochen ist unsere Leidenschaft! Und besonders gerne kochen wir für Sie.</p>
       <div style="display:flex;gap:14px;flex-wrap:wrap">
-        <a href="/kontakt/" style="text-decoration:none;background:var(--accent);color:#fff;font-weight:600;font-size:16px;padding:16px 28px;border-radius:999px">Jetzt anfragen</a>
+        <a href="#anfrage" style="text-decoration:none;background:var(--accent);color:#fff;font-weight:600;font-size:16px;padding:16px 28px;border-radius:999px">Jetzt anfragen</a>
         <a href="tel:{{ site.phoneTel }}" style="text-decoration:none;border:1.5px solid rgba(243,238,226,.4);color:#f3eee2;font-weight:600;font-size:16px;padding:16px 28px;border-radius:999px">{{ site.phone }}</a>
       </div>
     </div>
@@ -89,14 +89,33 @@ description: "Partyservice der Metzgerei Menhorn in Ehingen — warme Speisen, k
   </div>
 </section>
 
-<section style="max-width:1200px;margin:0 auto;padding:84px 28px">
-  <div style="max-width:60ch">
-    <h2 style="font-family:'Newsreader',serif;font-weight:500;font-size:clamp(26px,3.2vw,38px);line-height:1.1;color:#13315c;margin:0 0 18px">Planen Sie Ihr Fest mit uns</h2>
-    <p style="font-size:17.5px;line-height:1.65;color:#4a463d;margin:0 0 26px">Kommen Sie einfach vorbei, rufen Sie uns an oder schreiben Sie uns — und planen Sie Ihr Fest mit uns. Wir sorgen für gutes Gelingen.</p>
-    <div style="display:flex;gap:14px;flex-wrap:wrap">
-      <a href="tel:{{ site.phoneTel }}" style="text-decoration:none;background:var(--accent);color:#fff;font-weight:600;font-size:16px;padding:15px 28px;border-radius:999px">{{ site.phone }}</a>
-      <a href="mailto:{{ site.email }}" style="text-decoration:none;border:1.5px solid #c9bda3;color:#13315c;font-weight:600;font-size:16px;padding:15px 28px;border-radius:999px">{{ site.email }}</a>
+<section id="anfrage" style="max-width:1200px;margin:0 auto;padding:84px 28px;scroll-margin-top:60px">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:48px;align-items:start">
+    <div>
+      <h2 style="font-family:'Newsreader',serif;font-weight:500;font-size:clamp(26px,3.2vw,38px);line-height:1.1;color:#13315c;margin:0 0 18px">Planen Sie Ihr Fest mit uns</h2>
+      <p style="font-size:17.5px;line-height:1.65;color:#4a463d;margin:0 0 26px">Kommen Sie einfach vorbei, rufen Sie uns an oder schreiben Sie uns — und planen Sie Ihr Fest mit uns. Wir sorgen für gutes Gelingen.</p>
+      <div style="display:flex;gap:14px;flex-wrap:wrap">
+        <a href="tel:{{ site.phoneTel }}" style="text-decoration:none;background:var(--accent);color:#fff;font-weight:600;font-size:16px;padding:15px 28px;border-radius:999px">{{ site.phone }}</a>
+        <a href="mailto:{{ site.email }}" style="text-decoration:none;border:1.5px solid #c9bda3;color:#13315c;font-weight:600;font-size:16px;padding:15px 28px;border-radius:999px">{{ site.email }}</a>
+      </div>
     </div>
+    {# Netlify Forms: Formularerkennung muss im Netlify-Dashboard aktiv sein (Forms → Enable form detection). #}
+    <form name="partyservice-anfrage" method="POST" action="/anfrage-gesendet/" data-netlify="true" netlify-honeypot="website" class="inquiry">
+      <input type="hidden" name="subject" value="Partyservice-Anfrage über die Website">
+      <p hidden><label>Bitte leer lassen: <input name="website" tabindex="-1" autocomplete="off"></label></p>
+      <h3>Anfrage senden</h3>
+      <label>Name *<input type="text" name="name" autocomplete="name" maxlength="100" required></label>
+      <div class="inquiry__row">
+        <label>E-Mail *<input type="email" name="email" autocomplete="email" maxlength="150" required></label>
+        <label>Telefon<input type="tel" name="telefon" autocomplete="tel" maxlength="40"></label>
+      </div>
+      <div class="inquiry__row">
+        <label>Datum des Festes<input type="date" name="datum"></label>
+        <label>Anzahl Gäste (ca.)<input type="number" name="gaeste" min="1" max="2000" inputmode="numeric"></label>
+      </div>
+      <label>Ihre Wünsche *<textarea name="wuensche" rows="5" maxlength="3000" required placeholder="Anlass, warme Speisen oder kalte Platten …"></textarea></label>
+      <button type="submit">Anfrage senden</button>
+      <p class="inquiry__note">Ihre Anfrage ist unverbindlich. * Pflichtfelder. Wie wir Ihre Angaben verarbeiten, steht in der <a href="/datenschutz/#anfrage">Datenschutzerklärung</a>.</p>
+    </form>
   </div>
 </section>
-

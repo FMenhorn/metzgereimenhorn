@@ -53,6 +53,7 @@ src/
                          keine vollen Teaser-Wiederholungen der Unterseiten
   ueber-uns.njk · angebote.njk · partyservice.njk · kontakt.njk
   impressum.njk · datenschutz.njk · 404.njk (→ /404.html, von Netlify genutzt)
+  anfrage-gesendet.njk ← Danke-Seite des Formulars (noindex)
   spiel.njk           ← Theken-Spiel „Derf's a weng mehr sei?“ (/spiel/): Canvas 320×200 im
                          Pixel-Look, Logik assets/js/spiel.js, Styles assets/css/spiel.css,
                          Pixel-Schrift fonts/press-start-2p-latin.woff2 (OFL). Modi: „theke“
@@ -92,6 +93,11 @@ ohne die Datenschutzerklärung anzupassen. Einzige Ausnahme: **OpenStreetMap-ifr
 in der Datenschutzerklärung). Google Maps nur als einfacher Link (`mapUrl`) — **nicht** einbetten
 (bräuchte Einwilligung/Consent-Banner).
 Volle Liste in `docs/DESIGN.md`.
+
+## Anfrageformular
+`/partyservice/#anfrage` nutzt **Netlify Forms** (Formular `partyservice-anfrage`, Honeypot `website`).
+Voraussetzung im Netlify-Dashboard: Forms → *Enable form detection* **vor** dem Deploy, dazu
+E-Mail-Benachrichtigung einrichten. Neue Felder auch in der Datenschutzerklärung (#anfrage) ergänzen.
 
 ## Konventionen
 - Styling ist überwiegend **inline** an den Komponenten (wie in der Vorlage); global nur

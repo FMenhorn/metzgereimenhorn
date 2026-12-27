@@ -58,9 +58,9 @@ mehr Wartung ohne echten Mehrwert für eine Brochure-Site dieser Größe.
   Wiederholungen der Unterseiten-Inhalte (Über uns / Partyservice / Kontakt nur via Links).
 - **ueber-uns** — Geschichte, Produktion, Laden, Prämierungen (`awards.json`); Texte von der alten Site (mit Inhaber abgeglichen), Übergangsfotos der alten Site.
 - **angebote** — vollständige Wochenangebote aus `offers.json` (gleiche Quelle wie Teaser).
-- **partyservice** — Intro, Speisen-Listen (`partyservice.json`), Platten/Buffet, Service, Anfrage-CTA; Texte von der alten Site.
+- **partyservice** — Intro, Speisen-Listen (`partyservice.json`), Platten/Buffet, Service, Anfrageformular (Netlify Forms); Texte von der alten Site.
 - **kontakt** — Adresse (Am Mühlbach 8, 91725 Ehingen), Tel/Fax/E-Mail, Öffnungszeiten,
-  OpenStreetMap-Karte (direkt sichtbar) + Link „Route in Google Maps planen“. Optional Kontaktformular (Netlify Forms).
+  OpenStreetMap-Karte (direkt sichtbar) + Link „Route in Google Maps planen“.
 - **impressum** — nur Pflichtangaben nach § 5 DDG (Daten von der alten Site, Steuer-Nr.).
 - **datenschutz** — auf diese Site zugeschnitten: Verantwortlich, Hosting (Netlify), Cookies/Fonts,
   OpenStreetMap, Betroffenenrechte. Vor Go-live rechtlich gegenlesen lassen.
