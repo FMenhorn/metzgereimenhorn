@@ -4,6 +4,8 @@ title: "Metzgerei Menhorn · Ehingen — Handwerk, das man schmeckt"
 description: "Metzgerei Menhorn in Ehingen seit 1950: Wurstwaren nach überlieferten Rezepten aus der eigenen Wurstküche, Wochenangebote und Partyservice."
 ---
 
+<div data-closure-notice hidden role="status" style="background:#ffd23f;color:#0a1f3d;font-weight:600;font-size:16px;line-height:1.5;text-align:center;padding:13px 28px"></div>
+
 <!-- Slider + Hero -->
 <section style="background:#0f2547;color:#f3eee2;overflow:hidden">
   <div style="position:relative;width:100%;height:clamp(220px,24vw,380px);overflow:hidden;background:#0a1730">
@@ -23,47 +25,56 @@ description: "Metzgerei Menhorn in Ehingen seit 1950: Wurstwaren nach überliefe
     </div>
   </div>
 
-  <div style="max-width:1200px;margin:0 auto;padding:48px 28px 60px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:44px;align-items:center">
+  <div style="max-width:1200px;margin:0 auto;padding:48px 28px 60px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:44px;align-items:center">
     <div>
       <span style="display:inline-block;text-transform:uppercase;letter-spacing:.2em;font-size:13px;font-weight:700;color:#7fd0ec;margin-bottom:18px">{{ site.eyebrow }}</span>
       <h1 style="font-family:'Newsreader',serif;font-weight:500;font-size:clamp(40px,5.2vw,62px);line-height:1.0;letter-spacing:-.015em;margin:0;color:#fff;max-width:15ch">Handwerk, das man schmeckt.</h1>
       <p style="font-size:clamp(16px,1.4vw,19px);line-height:1.6;max-width:48ch;margin:22px 0 30px;color:rgba(243,238,226,.85)">Wurst- und Fleischspezialitäten nach überlieferten Rezepten — zum Großteil in unserer eigenen Wurstküche hergestellt. Dazu unser Partyservice für Ihr Fest.</p>
       <div style="display:flex;gap:14px;flex-wrap:wrap">
         <a href="/partyservice/" style="text-decoration:none;background:var(--accent);color:#fff;font-weight:600;font-size:16px;padding:15px 28px;border-radius:999px;box-shadow:0 10px 28px rgba(47,107,255,.34)">Partyservice anfragen</a>
-        <a href="/angebote/" style="text-decoration:none;border:1.5px solid rgba(255,255,255,.42);color:#fff;font-weight:600;font-size:16px;padding:15px 28px;border-radius:999px">Angebote der Woche</a>
+        <a data-offers-current href="/angebote/" style="text-decoration:none;border:1.5px solid rgba(255,255,255,.42);color:#fff;font-weight:600;font-size:16px;padding:15px 28px;border-radius:999px">Angebote der Woche</a>
+        <span data-offers-expired hidden><a href="/kontakt/" style="display:block;text-decoration:none;border:1.5px solid rgba(255,255,255,.42);color:#fff;font-weight:600;font-size:16px;padding:15px 28px;border-radius:999px">Kontakt &amp; Anfahrt</a></span>
       </div>
     </div>
-    <div style="background:#fff;border-radius:20px;padding:24px 24px 20px;box-shadow:0 22px 50px rgba(0,0,0,.32);width:100%;max-width:420px;justify-self:end;color:#1c1b18">
+    <div data-offers-current data-valid-until="{{ offers.validUntil }}" style="background:#fff;border-radius:20px;padding:24px 24px 20px;box-shadow:0 22px 50px rgba(0,0,0,.32);width:100%;max-width:420px;justify-self:end;color:#1c1b18">
       <div style="display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding-bottom:14px;border-bottom:1px solid #ece1cd;margin-bottom:4px">
         <span style="font-family:'Newsreader',serif;font-size:20px;font-weight:600;color:#13315c">Angebote der Woche</span>
-        <span data-offers-current style="font-size:12.5px;font-weight:700;color:var(--accent);white-space:nowrap">{{ offers.range }}</span>
+        <span style="font-size:12.5px;font-weight:700;color:var(--accent-text);white-space:nowrap">{{ offers.range }}</span>
       </div>
-      <div data-offers-expired hidden style="padding:18px 0 6px;font-size:15px;line-height:1.55;color:#4a463d">Neue Angebote folgen in Kürze — fragen Sie gerne im Laden nach.</div>
-      <div data-offers-current data-valid-until="{{ offers.validUntil }}">
+      <div>
       {% for o in offers.items %}{% if loop.index <= 4 %}
       <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0;border-bottom:1px solid #f3ebda">
         <span style="line-height:1.3">
           <span style="display:block;font-weight:600;font-size:15px;color:#2c2a24">{{ o.name }}</span>
-          <span style="display:block;font-size:12.5px;color:#9a8f7a">{{ o.desc }}</span>
+          <span style="display:block;font-size:12.5px;color:#6f6553">{{ o.desc }}</span>
         </span>
-        <span style="font-family:'Newsreader',serif;font-size:19px;font-weight:600;color:var(--accent);white-space:nowrap">{{ o.price }}</span>
+        <span style="font-family:'Newsreader',serif;font-size:19px;font-weight:600;color:var(--accent-text);white-space:nowrap">{{ o.price }}</span>
       </div>
       {% endif %}{% endfor %}
       </div>
-      <a href="/angebote/" style="display:flex;align-items:center;justify-content:space-between;text-decoration:none;color:var(--accent);font-weight:600;font-size:14.5px;padding-top:14px">Alle Angebote ansehen <span>→</span></a>
+      <a href="/angebote/" style="display:flex;align-items:center;justify-content:space-between;text-decoration:none;color:var(--accent-text);font-weight:600;font-size:14.5px;padding-top:14px">Alle Angebote ansehen <span>→</span></a>
+    </div>
+    {# Ohne aktuelle Angebote (offers.validUntil abgelaufen) zeigt main.js stattdessen den Partyservice. #}
+    <div data-offers-expired hidden style="background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 22px 50px rgba(0,0,0,.32);width:100%;max-width:420px;justify-self:end;color:#1c1b18">
+      <img src="/assets/images/alte-website/party1.jpg" alt="Wurstplatte aus dem Partyservice" width="800" height="600" loading="lazy" style="display:block;width:100%;height:200px;object-fit:cover">
+      <div style="padding:20px 24px">
+        <div style="font-family:'Newsreader',serif;font-size:22px;font-weight:600;color:#13315c;margin-bottom:6px">Partyservice für Ihr Fest</div>
+        <p style="margin:0;font-size:15px;line-height:1.55;color:#4a463d">Warme Speisen, kalte Platten und Buffets — Sie wählen mit uns zusammen aus.</p>
+        <a href="/partyservice/" style="display:flex;align-items:center;justify-content:space-between;text-decoration:none;color:var(--accent-text);font-weight:600;font-size:14.5px;padding-top:14px">Zum Partyservice <span>→</span></a>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- Werte-Leiste (verlinkt zu den Unterseiten) -->
 <section style="background:#fffdf8;border-bottom:1px solid #ece1cd">
-  <div style="max-width:1200px;margin:0 auto;padding:46px 28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:34px">
+  <div style="max-width:1200px;margin:0 auto;padding:46px 28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:34px">
     {% for v in values %}
     <a href="{{ v.href }}" class="value-card">
       <div style="width:32px;height:3px;background:var(--accent);border-radius:2px;margin-bottom:15px"></div>
       <h3 style="font-family:'Newsreader',serif;font-size:21px;font-weight:600;color:#13315c;margin:0 0 6px">{{ v.title }}</h3>
-      <p style="margin:0 0 12px;font-size:15px;line-height:1.5;color:#7a715f">{{ v.text }}</p>
-      <span style="font-size:13px;font-weight:600;color:var(--accent)">Mehr erfahren →</span>
+      <p style="margin:0 0 12px;font-size:15px;line-height:1.5;color:#6f6553">{{ v.text }}</p>
+      <span style="font-size:13px;font-weight:600;color:var(--accent-text)">Mehr erfahren →</span>
     </a>
     {% endfor %}
   </div>
@@ -71,13 +82,13 @@ description: "Metzgerei Menhorn in Ehingen seit 1950: Wurstwaren nach überliefe
 
 <!-- Öffnungszeiten -->
 <section style="max-width:1200px;margin:0 auto;padding:84px 28px">
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:48px;align-items:start">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:48px;align-items:start">
     <div>
-      <span style="display:inline-block;text-transform:uppercase;letter-spacing:.2em;font-size:13px;font-weight:700;color:var(--accent);margin-bottom:16px">Öffnungszeiten</span>
+      <span style="display:inline-block;text-transform:uppercase;letter-spacing:.2em;font-size:13px;font-weight:700;color:var(--accent-text);margin-bottom:16px">Öffnungszeiten</span>
       <h2 style="font-family:'Newsreader',serif;font-weight:500;font-size:clamp(28px,3.4vw,40px);line-height:1.08;color:#13315c;margin:0 0 22px">Wann wir für Sie da sind</h2>
       <span data-openstatus style="display:inline-flex;align-items:center;gap:9px;font-size:14px;font-weight:600;color:#4a463d;background:#fffdf8;border:1px solid #ece1cd;border-radius:999px;padding:8px 14px"><span data-openstatus-dot style="width:9px;height:9px;border-radius:50%;background:#b07a52"></span><span data-openstatus-text>Aktuell geschlossen</span></span>
       <div style="margin-top:22px">
-        <a href="/kontakt/" style="display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:var(--accent);font-weight:600;font-size:16px">Anfahrt &amp; Kontakt →</a>
+        <a href="/kontakt/" style="display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:var(--accent-text);font-weight:600;font-size:16px">Anfahrt &amp; Kontakt →</a>
       </div>
     </div>
     <div style="background:#fffdf8;border:1px solid #ece1cd;border-radius:18px;overflow:hidden">
@@ -91,4 +102,17 @@ description: "Metzgerei Menhorn in Ehingen seit 1950: Wurstwaren nach überliefe
       {% endfor %}
     </div>
   </div>
+</section>
+
+<!-- Teaser Theken-Spiel -->
+<section style="max-width:1200px;margin:0 auto;padding:0 28px 84px">
+  <a href="/spiel/" style="display:flex;flex-wrap:wrap;align-items:center;gap:24px 36px;text-decoration:none;background:#0a1f3d;border-radius:20px;padding:24px;color:#f3eee2">
+    <img src="/assets/images/spiel-teaser.png" alt="Szene aus dem Theken-Spiel: Metzger, Waage und Kundschaft im Pixel-Look" width="320" height="200" loading="lazy" style="flex:0 1 320px;min-width:0;max-width:100%;height:auto;image-rendering:pixelated;border-radius:10px;display:block">
+    <span style="flex:1 1 260px;display:block">
+      <span style="display:block;text-transform:uppercase;letter-spacing:.2em;font-size:13px;font-weight:700;color:#7fd0ec;margin-bottom:10px">Theken-Spiel</span>
+      <span style="display:block;font-family:'Newsreader',serif;font-size:clamp(25px,3vw,34px);line-height:1.1;color:#fff;margin-bottom:10px">„Derf's a weng mehr sei?“</span>
+      <span style="display:block;font-size:16px;line-height:1.55;color:rgba(243,238,226,.85);margin-bottom:14px">Schneiden Sie aufs Gramm genau? Probieren Sie es hinter unserer Pixel-Theke aus.</span>
+      <span style="font-weight:600;color:#7fd0ec">Jetzt spielen →</span>
+    </span>
+  </a>
 </section>

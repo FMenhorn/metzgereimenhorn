@@ -66,6 +66,17 @@ collections:
                   - { label: Freitag, value: 5 }
                   - { label: Samstag, value: 6 }
                   - { label: Sonntag, value: 0 }
+          - name: closures
+            label: "Betriebsurlaub & Sonderschließtage"
+            label_singular: Schließzeit
+            widget: list
+            required: false
+            summary: "{{fields.text}}: {{fields.from}} – {{fields.to}}"
+            hint: "Erscheint ab 14 Tage vorher als Hinweis auf Startseite und Kontakt. Gesetzliche Feiertage sind schon berücksichtigt."
+            fields:
+              - { name: text, label: "Grund (z. B. Betriebsurlaub)", widget: string, default: "Betriebsurlaub" }
+              - { name: from, label: "Erster geschlossener Tag", widget: datetime, format: "YYYY-MM-DD", date_format: "DD.MM.YYYY", time_format: false, picker_utc: true }
+              - { name: to, label: "Letzter geschlossener Tag", widget: datetime, format: "YYYY-MM-DD", date_format: "DD.MM.YYYY", time_format: false, picker_utc: true }
           - { name: phone, label: "Telefon (Anzeige)", widget: string }
           - { name: phoneTel, label: "Telefon für Anruf-Link (+49…, ohne Leerzeichen)", widget: string }
           - { name: fax, label: Fax, widget: string }

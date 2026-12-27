@@ -55,6 +55,7 @@
       ]
     }
   ],
+  "closures": [],
   "mapEmbedUrl": "https://www.openstreetmap.org/export/embed.html?bbox=10.53022%2C49.08357%2C10.54522%2C49.09057&layer=mapnik&marker=49.0870748%2C10.5377235",
   "mapUrl": "https://maps.google.com/?cid=4579411342075333784",
   "mapLargeUrl": "https://www.openstreetmap.org/?mlat=49.0870748&mlon=10.5377235#map=17/49.0870748/10.5377235"

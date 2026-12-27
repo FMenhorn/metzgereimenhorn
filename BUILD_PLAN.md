@@ -97,6 +97,6 @@ Deploy: Push nach GitHub → Netlify baut & veröffentlicht automatisch.
 - ✅ Impressum & Datenschutz von der alten Site übernommen (ohne Google Analytics).
 - ✅ Datenschutzerklärung um Hosting (Netlify), Cookies/Fonts und Betroffenenrechte ergänzt.
   ▢ Vor Go-live rechtlich gegenlesen lassen (z. B. eRecht24-Generator zum Abgleich).
-  ▢ DPF-Zertifizierung von Netlify nach dem 17.12.2026 erneut prüfen
+  ✅ DPF-Zertifizierung von Netlify am 27.12.2026 geprüft: aktiv, Rezertifizierung in Prüfung — Anfang 2027 nochmal ansehen
     (https://www.dataprivacyframework.gov/list).
 - ▢ Neue Wochenangebote im CMS eintragen.

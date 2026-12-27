@@ -2,6 +2,7 @@
    wie in der Design-Vorlage. Akzentfarbe zentral als CSS-Custom-Property. */
 :root {
   --accent: #2f6bff;
+  --accent-text: #1f56d8; /* Akzent als Schrift auf hellem Grund: dunkler, damit gut lesbar */
 }
 
 * { box-sizing: border-box; }
@@ -29,12 +30,24 @@ a { color: inherit; }
 /* Header-Navigation: Desktop inline (wie gehabt), Mobil als Hamburger-Menü.
    .site-nav nutzt display:contents, damit Links + Aktionen auf Desktop direkt im
    Header-Flex liegen (Logo | Links | Aktionen). Unter 900px klappt alles ins Menü. */
-.nav-toggle { display: none; }
+.nav-toggle, .nav-call { display: none; }
 .site-nav { display: contents; }
 .site-nav__links { display: flex; align-items: center; gap: 26px; flex-wrap: wrap; }
 .site-nav__actions { display: flex; align-items: center; gap: 18px; flex-shrink: 0; }
 
 @media (max-width: 900px) {
+  .nav-call {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-left: auto;
+    margin-right: -10px;
+    border-radius: 10px;
+    background: var(--accent);
+    color: #fff;
+  }
   .nav-toggle {
     display: flex;
     flex-direction: column;

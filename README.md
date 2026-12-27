@@ -12,7 +12,7 @@ Wochenangeboten, Über uns, Angebote, Partyservice, Kontakt, Impressum, Datensch
   Prämierungen und Partyservice-Speisen ohne Code pflegen; jede Speicherung löst einen neuen Build aus
 
 ## Lokal starten
-Voraussetzung: Node.js 20+
+Voraussetzung: Node.js 24 (wie bei Netlify, siehe `netlify.toml`)
 
 ```bash
 npm install
@@ -27,7 +27,7 @@ Alle Inhalte liegen zentral als JSON in `src/_data/`:
 | Datei | Inhalt |
 |---|---|
 | `site.json` | Name, Adresse, Telefon/Fax/E-Mail, Öffnungszeiten |
-| `offers.json` | Wochenangebote (Zeitraum, „gültig bis“, Artikel) — Startseite **und** `/angebote/`; nach Ablauf erscheint „Neue Angebote folgen in Kürze“ |
+| `offers.json` | Wochenangebote (Zeitraum, „gültig bis“, Artikel) — Startseite **und** `/angebote/`; nach Ablauf zeigt die Startseite den Partyservice, `/angebote/` „Neue Angebote folgen in Kürze“ |
 | `nav.json` | Navigation |
 | `values.json` | Werte-Leiste auf der Startseite |
 | `slides.json` | Slider (Fotos der alten Site, übergangsweise) |

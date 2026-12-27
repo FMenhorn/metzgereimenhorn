@@ -25,10 +25,11 @@ package.json          ← Scripts: dev / build / clean
 src/
   _data/              ← Inhalte (Single Source of Truth)
     site.json         ← Name, Adresse, Tel/Fax/E-Mail, Steuer-Nr., Öffnungszeiten,
-                         Karten-URLs (OSM-Embed, Google-Maps-Link)
+                         Karten-URLs (OSM-Embed, Google-Maps-Link), `closures`
+                         (Betriebsurlaub: text/from/to → Hinweisleiste ab 14 Tage vorher)
     offers.json       ← Wochenangebote (Zeitraum, validUntil JJJJ-MM-TT, Artikel) — speist
                          Startseite + /angebote; nach validUntil blendet main.js sie aus
-                         („Neue Angebote folgen in Kürze“)
+                         (Startseite: Partyservice-Karte; /angebote: „Neue Angebote folgen in Kürze“)
     nav.json          ← Navigationspunkte
     values.json       ← Werte-Leiste (Startseite)
     slides.json       ← Slider (label, tone, image)
@@ -43,11 +44,12 @@ src/
     fonts/            ← Newsreader + Hanken Grotesk (woff2, latin/latin-ext)
     images/           ← Logo; alte-website/ = Übergangsfotos der alten Site
     js/main.js        ← Slider (Crossfade), Mobil-Menü, Live-Öffnungsstatus
-                         (aus window.SITE_HOURS; Feld `days` 0=So…6=Sa), Ausblenden
+                         (aus window.SITE_HOURS; Feld `days` 0=So…6=Sa; kennt bayerische
+                         Feiertage, Heiligabend 14 Uhr und SITE_CLOSURES), Ausblenden
                          abgelaufener Angebote (data-valid-until)
   robots.txt          ← /admin/ gesperrt
   index.njk           ← Startseite: Slider/Hero (Angebote-Karte), Werte-Leiste
-                         (verlinkt zu Unterseiten), Öffnungszeiten — bewusst schlank,
+                         (verlinkt zu Unterseiten), Öffnungszeiten, Spiel-Teaser — bewusst schlank,
                          keine vollen Teaser-Wiederholungen der Unterseiten
   ueber-uns.njk · angebote.njk · partyservice.njk · kontakt.njk
   impressum.njk · datenschutz.njk · 404.njk (→ /404.html, von Netlify genutzt)
@@ -81,7 +83,7 @@ Deploy läuft über Netlify automatisch beim Git-Push (kein manueller Upload).
 - `screenshots/` — High-Fidelity-Referenz je Sektion.
 
 ## Design-Token (Kurz)
-Akzent `--accent: #2f6bff` · Navy `#0f2547`/`#13315c`/`#0a1f3d` · Creme `#f5efe6` ·
+Akzent `--accent: #2f6bff` (als Schrift auf hellem Grund `--accent-text: #1f56d8`) · Navy `#0f2547`/`#13315c`/`#0a1f3d` · Creme `#f5efe6` ·
 Cyan-Eyebrow `#7fd0ec` · Fonts: **Newsreader** (Display/Serif) + **Hanken Grotesk** (UI) —
 **selbst gehostet** (`src/assets/fonts/`, `assets/css/fonts.css`, nur latin/latin-ext), kein
 Google-Fonts-CDN (Datenschutz). Keine externen Requests auf den öffentlichen Seiten einbauen,
@@ -102,8 +104,8 @@ Volle Liste in `docs/DESIGN.md`.
   „zum Großteil in der eigenen Wurstküche hergestellt“.
 
 ## Offene TODOs
-- **Wochenangebote** pflegt der Inhaber per CMS (inkl. „Gültig bis“); bis dahin zeigt die Site
-  „Neue Angebote folgen in Kürze“.
+- **Wochenangebote** pflegt der Inhaber per CMS (inkl. „Gültig bis“); bis dahin zeigt die
+  Startseite den Partyservice und /angebote „Neue Angebote folgen in Kürze“.
 - **Domain-Umzug** auf `metzgerei-menhorn.de` (siehe `BUILD_PLAN.md`): DNS nur für die Website
   ändern, **MX/TXT (E-Mail) nicht anfassen**; danach Sitemap, OG-Tags, LocalBusiness-Daten.
 - **Hochauflösende Fotos** — Slider, Über uns und Partyservice nutzen übergangsweise die kleinen
