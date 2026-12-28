@@ -1,18 +1,4 @@
 {
-  "name": "Metzgerei Friedrich Menhorn",
-  "shortName": "Metzgerei Menhorn",
-  "city": "Ehingen",
-  "eyebrow": "Ehingen · Metzgerhandwerk seit 1950",
-  "address": {
-    "street": "Am Mühlbach 8",
-    "zip": "91725",
-    "city": "Ehingen"
-  },
-  "phone": "(0 98 35) 96 823",
-  "phoneTel": "+49983596823",
-  "fax": "(0 98 35) 96 824",
-  "email": "info@metzgerei-menhorn.de",
-  "taxNumber": "203/250/50099",
   "hours": [
     {
       "day": "Montag",
@@ -55,8 +41,28 @@
       ]
     }
   ],
-  "closures": [],
-  "mapEmbedUrl": "https://www.openstreetmap.org/export/embed.html?bbox=10.53022%2C49.08357%2C10.54522%2C49.09057&layer=mapnik&marker=49.0870748%2C10.5377235",
+  "closures": [
+    {
+      "text": "Betriebsurlaub",
+      "from": "2027-01-04",
+      "to": "2027-01-11"
+    }
+  ],
+  "phone": "(0 98 35) 96 823",
+  "phoneTel": "+49983596823",
+  "fax": "(0 98 35) 96 824",
+  "email": "info@metzgerei-menhorn.de",
+  "taxNumber": "203/250/50099",
   "mapUrl": "https://maps.google.com/?cid=4579411342075333784",
-  "mapLargeUrl": "https://www.openstreetmap.org/?mlat=49.0870748&mlon=10.5377235#map=17/49.0870748/10.5377235"
+  "mapEmbedUrl": "https://www.openstreetmap.org/export/embed.html?bbox=10.53022%2C49.08357%2C10.54522%2C49.09057&layer=mapnik&marker=49.0870748%2C10.5377235",
+  "mapLargeUrl": "https://www.openstreetmap.org/?mlat=49.0870748&mlon=10.5377235#map=17/49.0870748/10.5377235",
+  "address": {
+    "street": "Am Mühlbach 8",
+    "zip": "91725",
+    "city": "Ehingen"
+  },
+  "name": "Metzgerei Friedrich Menhorn",
+  "shortName": "Metzgerei Menhorn",
+  "city": "Ehingen",
+  "eyebrow": "Ehingen · Metzgerhandwerk seit 1950"
 }
