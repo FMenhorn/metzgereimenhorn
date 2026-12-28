@@ -1,33 +1,33 @@
 {
-  "range": "29.06. – 04.07.2026",
-  "validUntil": "2026-12-29",
+  "range": "28.12. – 02.01.2027",
+  "validUntil": "2027-01-02",
   "note": "Solange der Vorrat reicht",
   "unit": "100 g",
   "items": [
     {
-      "name": "Champignonwurst",
-      "desc": "mit Champignoneinlage",
-      "price": "1,55 €"
+      "name": "Apfelleberwurst",
+      "desc": "mit Röstzwiebel",
+      "price": "1,45 €"
     },
     {
-      "name": "Balkanwürstchen",
-      "desc": "traditionell geräuchert",
+      "name": "Eierpastete",
+      "desc": "zu den Festtagen",
       "price": "1,65 €"
     },
     {
-      "name": "Krustenbraten",
-      "desc": "mit knuspriger Grillkruste",
-      "price": "1,69 €"
+      "name": "Göttinger",
+      "desc": "mit Senfkörner",
+      "price": "1,55 €"
     },
     {
-      "name": "Blutwurst",
-      "desc": "traditionell geräuchert",
-      "price": "1,09 €"
+      "name": "Leberkäse",
+      "desc": "fein",
+      "price": "1,32 €"
     },
     {
-      "name": "Grünländer",
-      "desc": "nussig im Geschmack",
-      "price": "1,85 €"
+      "name": "Bayerntaler",
+      "desc": "nach Emmentaler Art",
+      "price": "1,55 €"
     },
     {
       "name": "Schnitzel vom Schwein",
