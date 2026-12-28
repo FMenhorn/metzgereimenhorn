@@ -26,7 +26,8 @@ src/
   _data/              ← Inhalte (Single Source of Truth)
     site.json         ← Name, Adresse, Tel/Fax/E-Mail, Steuer-Nr., Öffnungszeiten,
                          Karten-URLs (OSM-Embed, Google-Maps-Link), `closures`
-                         (Betriebsurlaub: text/from/to → Hinweisleiste ab 14 Tage vorher)
+                         (Betriebsurlaub: text/from/to, optional timeFrom/timeTo für halbe Tage
+                         → Hinweisleiste ab 14 Tage vorher)
     offers.json       ← Wochenangebote (Zeitraum, validUntil JJJJ-MM-TT, Artikel) — speist
                          Startseite + /angebote; nach validUntil blendet main.js sie aus
                          (Startseite: Partyservice-Karte; /angebote: „Neue Angebote folgen in Kürze“)

@@ -71,12 +71,14 @@ collections:
             label_singular: Schließzeit
             widget: list
             required: false
-            summary: "{{fields.text}}: {{fields.from}} – {{fields.to}}"
-            hint: "Erscheint ab 14 Tage vorher als Hinweis auf Startseite und Kontakt. Gesetzliche Feiertage sind schon berücksichtigt."
+            summary: "{{fields.from}} – {{fields.to}} {{fields.text}}"
+            hint: "Erscheint ab 14 Tage vorher als Hinweis auf Startseite und Kontakt. Gesetzliche Feiertage sind schon berücksichtigt. Für einen halben Tag die Uhrzeit angeben, sonst Uhrzeiten leer lassen."
             fields:
-              - { name: text, label: "Grund (z. B. Betriebsurlaub)", widget: string, default: "Betriebsurlaub" }
+              - { name: text, label: "Grund (z. B. Betriebsurlaub; darf leer bleiben)", widget: string, required: false }
               - { name: from, label: "Erster geschlossener Tag", widget: datetime, format: "YYYY-MM-DD", date_format: "DD.MM.YYYY", time_format: false, picker_utc: true }
-              - { name: to, label: "Letzter geschlossener Tag", widget: datetime, format: "YYYY-MM-DD", date_format: "DD.MM.YYYY", time_format: false, picker_utc: true }
+              - { name: to, label: "Letzter geschlossener Tag (bei einem Tag: dasselbe Datum)", widget: datetime, format: "YYYY-MM-DD", date_format: "DD.MM.YYYY", time_format: false, picker_utc: true }
+              - { name: timeFrom, label: "Geschlossen ab Uhrzeit (z. B. 13.00; leer = ganzer Tag)", widget: string, required: false, pattern: ['^([01]?[0-9]|2[0-3])[.:][0-5][0-9]$', "Bitte so eingeben: 13.00"] }
+              - { name: timeTo, label: "Geschlossen bis Uhrzeit (leer = bis Ladenschluss)", widget: string, required: false, pattern: ['^([01]?[0-9]|2[0-3])[.:][0-5][0-9]$', "Bitte so eingeben: 15.00"] }
           - { name: phone, label: "Telefon (Anzeige)", widget: string }
           - { name: phoneTel, label: "Telefon für Anruf-Link (+49…, ohne Leerzeichen)", widget: string }
           - { name: fax, label: Fax, widget: string }

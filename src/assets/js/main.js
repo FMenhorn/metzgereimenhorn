@@ -67,11 +67,21 @@ function holidayName(d) {
   return '';
 }
 
-// Schließzeiten aus dem CMS (site.closures: text, from, to als JJJJ-MM-TT)
+// Uhrzeit "13.00" oder "13:00" → Minuten seit Mitternacht, sonst null
+function timeToMin(t) {
+  var r = /^\s*(\d{1,2})[.:](\d{2})/.exec(t || '');
+  return r ? +r[1] * 60 + +r[2] : null;
+}
+function minToTime(m) { return Math.floor(m / 60) + '.' + String(m % 60).padStart(2, '0'); }
+
+// Schließzeiten aus dem CMS (site.closures: text, from, to als JJJJ-MM-TT; optional
+// timeFrom/timeTo: dann nur in diesem Zeitraum des Tages geschlossen, sonst ganztägig)
 function siteClosures() {
   return (window.SITE_CLOSURES || []).map(function (c) {
     var from = String(c.from || '').slice(0, 10), to = String(c.to || c.from || '').slice(0, 10);
-    return { text: c.text || 'Geschlossen', from: from, to: to };
+    var a = timeToMin(c.timeFrom), b = timeToMin(c.timeTo);
+    return { text: (c.text || '').trim(), from: from, to: to, allDay: a === null && b === null,
+             start: a === null ? 0 : a, end: b === null ? 1440 : b };
   }).filter(function (c) { return /^\d{4}-\d{2}-\d{2}$/.test(c.from) && c.to >= c.from; });
 }
 
@@ -95,11 +105,18 @@ function siteClosures() {
         if (r) intervals.push([+r[1] * 60 + +r[2], +r[3] * 60 + +r[4]]);
       });
     });
-    var closure = siteClosures().filter(function (c) { return today >= c.from && today <= c.to; })[0];
-    var reason = closure ? closure.text : holidayName(now);
-    var open = !reason && intervals.some(function (iv) { return m >= iv[0] && m < iv[1]; });
+    var closures = siteClosures().filter(function (c) { return today >= c.from && today <= c.to; });
+    var fullDay = closures.filter(function (c) { return c.allDay; })[0];
+    var partial = closures.filter(function (c) { return !c.allDay; });
+    var reason = fullDay ? fullDay.text : holidayName(now);
+    var closedToday = !!fullDay || !!reason;
+    var current = intervals.filter(function (iv) { return m >= iv[0] && m < iv[1]; })[0];
+    var open = !closedToday && !!current && !partial.some(function (c) { return m >= c.start && m < c.end; });
+    // Schließt heute früher als üblich? Dann dazuschreiben.
+    var early = open ? partial.filter(function (c) { return c.start > m && c.start < current[1]; }).map(function (c) { return c.start; }).sort(function (a, b) { return a - b; })[0] : undefined;
     if (today.slice(5) === '12-24' && m >= 14 * 60) open = false; // Heiligabend: Ladenschluss 14 Uhr
-    var label = open ? 'Jetzt geöffnet' : reason ? 'Heute geschlossen · ' + reason : 'Aktuell geschlossen';
+    var label = open ? 'Jetzt geöffnet' + (early !== undefined ? ' · schließt um ' + minToTime(early) + ' Uhr' : '')
+      : closedToday ? 'Heute geschlossen' + (reason ? ' · ' + reason : '') : 'Aktuell geschlossen';
     els.forEach(function (el) {
       var text = el.querySelector('[data-openstatus-text]');
       var dot = el.querySelector('[data-openstatus-dot]');
@@ -121,7 +138,10 @@ function siteClosures() {
   var lines = siteClosures().filter(function (c) { return c.to >= today && c.from <= soon; })
     .sort(function (a, b) { return a.from < b.from ? -1 : 1; })
     .map(function (c) {
-      return c.text + ': ' + (c.from === c.to ? 'am ' + de(c.from, true) : 'vom ' + de(c.from, c.from.slice(0, 4) !== c.to.slice(0, 4)) + ' bis ' + de(c.to, true)) + ' geschlossen.';
+      var days = c.from === c.to ? 'am ' + de(c.from, true) : 'vom ' + de(c.from, c.from.slice(0, 4) !== c.to.slice(0, 4)) + ' bis ' + de(c.to, true);
+      var time = c.allDay ? '' : c.end === 1440 ? ' ab ' + minToTime(c.start) + ' Uhr' : c.start === 0 ? ' bis ' + minToTime(c.end) + ' Uhr'
+        : ' von ' + minToTime(c.start) + ' bis ' + minToTime(c.end) + ' Uhr';
+      return (c.text ? c.text + ': ' + days : days.charAt(0).toUpperCase() + days.slice(1)) + time + ' geschlossen.';
     });
   if (!lines.length) return;
   els.forEach(function (el) { el.textContent = lines.join(' '); el.hidden = false; });
