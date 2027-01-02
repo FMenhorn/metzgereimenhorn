@@ -82,14 +82,14 @@ npm run build     # Build → _site/
 ```
 Deploy: Push nach GitHub → Netlify baut & veröffentlicht automatisch.
 
-## Domain-Umzug (wenn fertig)
+## Domain-Umzug (✅ erledigt am 02.01.2027, Hauptadresse www.metzgerei-menhorn.de)
 1. Netlify → Domain management → `metzgerei-menhorn.de` (+ `www`) hinzufügen.
 2. Beim Domain-Anbieter: `A @ → 75.2.60.5` (Wert aus dem Netlify-Dashboard prüfen),
    `CNAME www → <site>.netlify.app`; alte A/AAAA-Einträge entfernen, Weiterleitungen aus.
-   **MX- und TXT-Einträge (E-Mail) nicht ändern.**
+   **MX- und TXT-Einträge sowie `*` (mail./imap./smtp.) nicht ändern.**
 3. HTTPS (Let's Encrypt) in Netlify prüfen, Primary Domain setzen.
-4. Danach: Sitemap, Open-Graph-Tags (Link-Vorschau), LocalBusiness-Strukturdaten mit
-   absoluter Domain ergänzen.
+4. ✅ Sitemap, Open-Graph-Tags (Link-Vorschau), Strukturdaten, Weiterleitungen der alten Adressen.
+5. ▢ Google Search Console einrichten und `/sitemap.xml` einreichen.
 
 ## Offene Punkte (vom Inhaber)
 - Hochauflösende Fotos (Querformat) — übergangsweise Fotos der alten Site eingebunden.

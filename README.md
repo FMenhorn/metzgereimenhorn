@@ -59,7 +59,7 @@ netlify.toml        Netlify-Build-Konfiguration
 ```
 
 ## Status / offene Punkte
-Siehe [`BUILD_PLAN.md`](BUILD_PLAN.md). Kurz: neue Wochenangebote, hochauflösende Fotos, Impressum/Datenschutz gegenlesen, dann
-Domain-Umzug auf `metzgerei-menhorn.de`.
+Siehe [`BUILD_PLAN.md`](BUILD_PLAN.md). Kurz: neue Wochenangebote, hochauflösende Fotos, Impressum/Datenschutz gegenlesen,
+Google Search Console. Live unter <https://www.metzgerei-menhorn.de>.
 
 Schriften sind selbst gehostet (`src/assets/fonts/`) — keine Verbindung zu Google Fonts.

@@ -6,3 +6,34 @@
 
 [build.environment]
   NODE_VERSION = "24"
+
+# Adressen der alten Website (TYPO3) → neue Seiten, damit Google-Treffer und Lesezeichen funktionieren
+[[redirects]]
+  from = "/startseite/*"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/ueber-uns/auszeichnungen/*"
+  to = "/ueber-uns/#praemierungen"
+  status = 301
+
+[[redirects]]
+  from = "/ueber-uns/laden/*"
+  to = "/ueber-uns/"
+  status = 301
+
+[[redirects]]
+  from = "/ueber-uns/produktion/*"
+  to = "/ueber-uns/"
+  status = 301
+
+[[redirects]]
+  from = "/service/*"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/links/*"
+  to = "/"
+  status = 301

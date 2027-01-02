@@ -8,12 +8,25 @@
   <link rel="apple-touch-icon" href="/assets/images/mm-logo-swung-1024.png">
   <title>{{ title }}</title>
   <meta name="description" content="{{ description }}">
-  {% if noindex %}<meta name="robots" content="noindex">{% endif %}
+  {% if noindex %}<meta name="robots" content="noindex">
+  {% elif page.url != "/404.html" %}<link rel="canonical" href="{{ seo.url }}{{ page.url }}">
+  <meta property="og:url" content="{{ seo.url }}{{ page.url }}">{% endif %}
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="{{ site.shortName }}">
+  <meta property="og:title" content="{{ title }}">
+  <meta property="og:description" content="{{ description }}">
+  <meta property="og:image" content="{{ seo.url }}{{ seo.image }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Wursttheke der Metzgerei Menhorn in Ehingen">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="/assets/fonts/newsreader-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/hanken-grotesk-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/fonts.css">
   <link rel="stylesheet" href="/assets/css/main.css">
   {% if pageCss %}<link rel="stylesheet" href="{{ pageCss }}">{% endif %}
+  {% if page.url == "/" or page.url == "/kontakt/" %}<script type="application/ld+json">{{ site | businessLd(seo) | safe }}</script>{% endif %}
 </head>
 <body>
 <div id="top" style="font-family:'Hanken Grotesk',system-ui,sans-serif;color:#1c1b18;background:#f5efe6">

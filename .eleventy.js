@@ -12,6 +12,9 @@ module.exports = function (eleventyConfig) {
   // Simple date filter
   eleventyConfig.addFilter("year", () => new Date().getFullYear());
 
+  // Strukturierte Daten für Google (Start- und Kontaktseite)
+  eleventyConfig.addFilter("businessLd", require("./lib/business-ld.js"));
+
   return {
     dir: {
       input: "src",

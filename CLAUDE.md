@@ -20,8 +20,10 @@ Thema aufgeteilt. Inhalte zentral in `src/_data/` (JSON).
 ## Projektstruktur
 ```
 .eleventy.js          ← Eleventy-Konfig (input src/, output _site/)
-netlify.toml          ← Netlify-Build (npm run build → _site)
+netlify.toml          ← Netlify-Build (npm run build → _site), 301 von Adressen der alten Site
 package.json          ← Scripts: dev / build / clean
+lib/business-ld.js    ← Filter `businessLd`: schema.org-Daten für Google (Start + Kontakt) aus
+                         site.json inkl. Öffnungs- und Schließzeiten
 src/
   _data/              ← Inhalte (Single Source of Truth)
     site.json         ← Name, Adresse, Tel/Fax/E-Mail, Steuer-Nr., Öffnungszeiten,
@@ -31,6 +33,7 @@ src/
     offers.json       ← Wochenangebote (Zeitraum, validUntil JJJJ-MM-TT, Artikel) — speist
                          Startseite + /angebote; nach validUntil blendet main.js sie aus
                          (Startseite: Partyservice-Karte; /angebote: „Neue Angebote folgen in Kürze“)
+    seo.json          ← Domain (`url`), Link-Vorschaubild, Koordinaten — für canonical/OG/Sitemap/LD
     nav.json          ← Navigationspunkte
     values.json       ← Werte-Leiste (Startseite)
     slides.json       ← Slider (label, tone, image)
@@ -48,7 +51,8 @@ src/
                          (aus window.SITE_HOURS; Feld `days` 0=So…6=Sa; kennt bayerische
                          Feiertage, Heiligabend 14 Uhr und SITE_CLOSURES), Ausblenden
                          abgelaufener Angebote (data-valid-until)
-  robots.txt          ← /admin/ gesperrt
+  robots.txt          ← /admin/ gesperrt, Verweis auf Sitemap
+  sitemap.njk         ← /sitemap.xml (alle Seiten ohne `noindex`)
   index.njk           ← Startseite: Slider/Hero (Angebote-Karte), Werte-Leiste
                          (verlinkt zu Unterseiten), Öffnungszeiten, Spiel-Teaser — bewusst schlank,
                          keine vollen Teaser-Wiederholungen der Unterseiten
@@ -113,8 +117,9 @@ E-Mail-Benachrichtigung einrichten. Neue Felder auch in der Datenschutzerklärun
 ## Offene TODOs
 - **Wochenangebote** pflegt der Inhaber per CMS (inkl. „Gültig bis“); bis dahin zeigt die
   Startseite den Partyservice und /angebote „Neue Angebote folgen in Kürze“.
-- **Domain-Umzug** auf `metzgerei-menhorn.de` (siehe `BUILD_PLAN.md`): DNS nur für die Website
-  ändern, **MX/TXT (E-Mail) nicht anfassen**; danach Sitemap, OG-Tags, LocalBusiness-Daten.
+- **Domain** `www.metzgerei-menhorn.de` ist seit 02.01.2027 live (Primary in Netlify, DNS bei ALL-INKL).
+  Bei DNS-Änderungen **MX/TXT und den `*`-Eintrag (mail./imap./smtp. → 85.13.155.244) nicht anfassen**.
+  Offen: Google Search Console einrichten und Sitemap einreichen.
 - **Hochauflösende Fotos** — Slider, Über uns und Partyservice nutzen übergangsweise die kleinen
   Fotos der alten Site (`src/assets/images/alte-website/`); Kontakt-Karte: OpenStreetMap.
 - Texte Über uns/Partyservice stammen von der alten Site, mit dem Inhaber abgeglichen
