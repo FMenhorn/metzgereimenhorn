@@ -33,7 +33,8 @@ src/
     offers.json       ← Wochenangebote (Zeitraum, validUntil JJJJ-MM-TT, Artikel) — speist
                          Startseite + /angebote; nach validUntil blendet main.js sie aus
                          (Startseite: Partyservice-Karte; /angebote: „Neue Angebote folgen in Kürze“)
-    seo.json          ← Domain (`url`), Link-Vorschaubild, Koordinaten — für canonical/OG/Sitemap/LD
+    seo.json          ← Domain (`url`), Link-Vorschaubild, Koordinaten, Google-Bestätigungscode
+                         (`googleVerification`, nicht entfernen) — für canonical/OG/Sitemap/LD
     nav.json          ← Navigationspunkte
     values.json       ← Werte-Leiste (Startseite)
     slides.json       ← Slider (label, tone, image)

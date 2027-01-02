@@ -11,6 +11,7 @@
   {% if noindex %}<meta name="robots" content="noindex">
   {% elif page.url != "/404.html" %}<link rel="canonical" href="{{ seo.url }}{{ page.url }}">
   <meta property="og:url" content="{{ seo.url }}{{ page.url }}">{% endif %}
+  {% if page.url == "/" and seo.googleVerification %}<meta name="google-site-verification" content="{{ seo.googleVerification }}">{% endif %}
   <meta property="og:type" content="website">
   <meta property="og:locale" content="de_DE">
   <meta property="og:site_name" content="{{ site.shortName }}">
